@@ -23,6 +23,35 @@
   ],
   "single_extruder_multi_material": "1"
  },
+ "Anycubic Kobra 3 Max V2 0.4 nozzle": {
+  "extruder_offset": [
+   "0x0"
+  ],
+  "nozzle_diameter": [
+   "0.4"
+  ],
+  "nozzle_type": [
+   "hardened_steel"
+  ],
+  "nozzle_volume": [
+   "71.9"
+  ],
+  "printable_area": [
+   "0x0",
+   "426x0",
+   "426x420",
+   "0x420"
+  ],
+  "printable_height": "501",
+  "printer_model": "Anycubic Kobra 3 Max V2",
+  "printer_settings_id": "Anycubic Kobra 3 Max V2 0.4 nozzle",
+  "printer_structure": "i3",
+  "printer_technology": "FFF",
+  "retraction_length": [
+   "0.8"
+  ],
+  "single_extruder_multi_material": "1"
+ },
  "Anycubic Kobra 3 V2 0.4 nozzle": {
   "enable_long_retraction_when_cut": "0",
   "extruder_offset": [
@@ -1822,6 +1851,37 @@
   ],
   "single_extruder_multi_material": "1"
  },
+ "Prusa MK4S MMU3 HF0.4 nozzle": {
+  "extruder_offset": [
+   "0x0"
+  ],
+  "nozzle_diameter": [
+   "0.4"
+  ],
+  "nozzle_type": [
+   "undefine"
+  ],
+  "printable_area": [
+   "0x0",
+   "250x0",
+   "250x210",
+   "0x210"
+  ],
+  "printable_height": "220",
+  "printer_extruder_id": [
+   "1"
+  ],
+  "printer_extruder_variant": [
+   "Direct Drive Standard"
+  ],
+  "printer_model": "Prusa MK4S MMU3 HF",
+  "printer_settings_id": "Prusa MK4S MMU3 HF0.4 nozzle",
+  "printer_technology": "FFF",
+  "retraction_length": [
+   "0.7"
+  ],
+  "single_extruder_multi_material": "1"
+ },
  "Prusa XL 0.4 nozzle": {
   "extruder_offset": [
    "0x0"
@@ -1921,6 +1981,36 @@
   "printable_height": "256",
   "printer_model": "Qidi Q2C",
   "printer_settings_id": "Qidi Q2C 0.4 nozzle",
+  "printer_structure": "corexy",
+  "printer_technology": "FFF",
+  "retraction_length": [
+   "0.8"
+  ],
+  "single_extruder_multi_material": "1"
+ },
+ "Qidi X-Max 4 0.4 nozzle": {
+  "enable_long_retraction_when_cut": "2",
+  "extruder_offset": [
+   "0x0"
+  ],
+  "nozzle_diameter": [
+   "0.4"
+  ],
+  "nozzle_type": [
+   "hardened_steel"
+  ],
+  "nozzle_volume": [
+   "150"
+  ],
+  "printable_area": [
+   "0x0",
+   "390x0",
+   "390x390",
+   "0x390"
+  ],
+  "printable_height": "340",
+  "printer_model": "Qidi X-Max 4",
+  "printer_settings_id": "Qidi X-Max 4 0.4 nozzle",
   "printer_structure": "corexy",
   "printer_technology": "FFF",
   "retraction_length": [

@@ -1,5 +1,11 @@
 # Historique des versions — Mange-3MF
 
+## 0.7.3 — 28/11/2026
+
+- **OrcaSlicer 2.5.3** (demandé par Dragg : « vérifie si c'est compatible au nouvel Orca 2.5.3 ») : vérifié avec son code et ses profils. Rien ne change pour les plugins, les projets 3MF ni les réglages que le plugin écrit ; Orca 2.5.3 reconnaît même mieux tes préréglages de filament à l'ouverture d'un projet converti. Les profils des imprimantes des tests sont ceux d'Orca 2.5.3 : 76 imprimantes, avec la Prusa MK4S MMU3 HF, l'Anycubic Kobra 3 Max V2 et la Qidi X-Max 4 (une buse et une boîte à couleurs).
+- **Les onglets et le menu d'Orca nommés comme dans Orca**, dans les 23 langues : en 0.7.2, onze langues les appelaient autrement qu'Orca (par exemple « Preparant » au lieu de « Preparació » en catalan, « Arkiv » au lieu de « Fil » en suédois, « Previsualizar » au lieu de « Previsualización » en espagnol). Corrigé en catalan, tchèque, basque, coréen, lituanien, russe, suédois, thaï, turc, vietnamien et espagnol ; en polonais et en ukrainien, l'onglet est maintenant cité tel quel.
+- Tests : 835 vérifications ; `test_lang.py` compare les noms des onglets « Préparer » et « Aperçu » et du menu « Fichier › Ouvrir un projet » à ceux de la traduction d'Orca 2.5.3, dans chaque langue.
+
 ## 0.7.2 — 28/11/2026
 
 - **Les 23 langues d'OrcaSlicer** (demandé par Dragg : « une version avec plusieurs langues ») : l'onglet, le panneau de Préparer, les notifications et les noms des fichiers par plaque existent maintenant aussi en chinois simplifié et traditionnel, japonais, coréen, russe, ukrainien, polonais, tchèque, portugais du Brésil, néerlandais, suédois, turc, hongrois, catalan, basque, lituanien, thaï et vietnamien, en plus du français, de l'anglais, de l'allemand, de l'espagnol et de l'italien. Traductions faites par Claude, avec les mots de l'interface d'Orca dans chaque langue (menu Fichier › Ouvrir un projet, onglets Préparer et Aperçu, plaques, préréglages) : les corrections sont bienvenues.

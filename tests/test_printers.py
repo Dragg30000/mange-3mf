@@ -1,4 +1,5 @@
-"""Mange-3MF 0.7.0 / 0.7.1 : toutes les imprimantes (0.7.1 : Flashforge et d'autres marques verifiees). Les reglages de test sont faits des vrais profils d'imprimante
+"""Mange-3MF 0.7.0 / 0.7.1 : toutes les imprimantes (0.7.1 : Flashforge et d'autres marques verifiees ; 0.7.3 : profils d'Orca 2.5.3,
+76 imprimantes). Les reglages de test sont faits des vrais profils d'imprimante
 d'OrcaSlicer (tests/printers_orca.json : modele, buses, plateau, volume de buse...), avec les filaments et le
 traitement de l'exemple U1. Les Bambu Lab H3C et P3C ne sont pas encore dans Orca : elles sont imitees."""
 import importlib, json, os, shutil, sys, tempfile, zipfile

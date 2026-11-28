@@ -51,6 +51,40 @@ bad = [(lang, k) for lang in langs for k, v in m.TEXTS[lang].items() if v.count(
        or any(w in m.TEXTS["en"][k] and w not in v and not (w == "Ctrl+O" and "Strg+O" in v)   # clavier allemand
               for w in ("Mange-3MF", "multiACE", "Ctrl+O", "Dragg"))]
 ok(not bad, "balises <b> et noms propres gardes (%s)" % bad[:5])
+# mots de l'interface d'Orca 2.5.3 dans chaque langue (localization/i18n/<langue>/OrcaSlicer.po, sans « & » ni « (F) ») :
+# onglets Preparer et Apercu, menu Fichier › Ouvrir un projet. Les textes qui les nomment disent les memes mots.
+ORCA_UI = {
+    "fr": ("Préparer", "Aperçu", "Fichier", "Ouvrir un projet"),
+    "en": ("Prepare", "Preview", "File", "Open Project"),
+    "de": ("Vorbereiten", "Vorschau", "Datei", "Projekt öffnen"),
+    "es": ("Preparar", "Previsualización", "Archivo", "Abrir proyecto"),
+    "it": ("Prepara", "Anteprima", "File", "Apri progetto"),
+    "ca": ("Preparació", "Previsualització", "Arxiu", "Obrir Projecte"),
+    "cs": ("Připravit", "Náhled", "Soubor", "Otevřít projekt"),
+    "eu": ("Prestatu", "Aurrebista", "Fitxategia", "Proiektua ireki"),
+    "hu": ("Előkészítés", "Előnézet", "Fájl", "Projekt megnyitása"),
+    "ja": ("準備", "プレビュー", "ファイル", "プロジェクトを開く"),
+    "ko": ("준비 하기", "미리 보기", "파일", "프로젝트 열기"),
+    "lt": ("Paruošimas", "Peržiūra", "Failas", "Atidaryti projektą"),
+    "nl": ("Voorbereiden", "Voorvertoning", "Bestand", "Project openen"),
+    "pl": ("Przygotowanie", "Podgląd", "Plik", "Otwórz projekt"),
+    "pt": ("Preparar", "Pré-visualizar", "Arquivo", "Abrir Projeto"),
+    "ru": ("Подготовка", "Просмотр нарезки", "Файл", "Открыть проект"),
+    "sv": ("Förbered", "Förhandsvisning", "Fil", "Öppna Projekt"),
+    "th": ("เตรียมพิมพ์", "พรีวิว", "ไฟล์", "เปิดโปรเจกต์"),
+    "tr": ("Hazırlık", "Ön İzleme", "Dosya", "Projeyi aç"),
+    "uk": ("Підготовка", "Перегляд", "Файл", "Відкрити проєкт"),
+    "vi": ("Chuẩn bị", "Xem trước", "File", "Mở dự án"),
+    "zh_CN": ("准备", "预览", "文件", "打开项目"),
+    "zh_TW": ("準備", "預覽", "檔案", "開啟專案"),
+}
+bad = []
+for lang, (prepare, preview, file_menu, open_project) in ORCA_UI.items():
+    t = m.TEXTS[lang]
+    bad += [(lang, k) for k in ("pn_mode_panel", "pn_shown") if prepare not in t[k] or preview not in t[k]]
+    bad += [(lang, "pn_show")] if prepare not in t["pn_show"] else []
+    bad += [(lang, k) for k in ("pn_menu", "step_open", "open_hint") if file_menu not in t[k] or open_project not in t[k]]
+ok(sorted(ORCA_UI) == sorted(langs) and not bad, "onglets et menu nommes comme dans Orca, dans les 23 langues (%s)" % bad)
 
 print("== textes demandes par le code et par la page")
 code = SRC[:SRC.index("TEXTS = {")] + SRC[SRC.index("DEFAULT_LANG = "):SRC.index('PAGE = r"""')] + SRC[SRC.index("def page_html"):]
