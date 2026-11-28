@@ -4,7 +4,7 @@
   <a href="../../releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Dragg30000/mange-3mf?label=version&color=22b3a5"></a>
   <img alt="OrcaSlicer 2.5" src="https://img.shields.io/badge/OrcaSlicer-2.5-22b3a5">
   <img alt="Printers: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic and more" src="https://img.shields.io/badge/printers-U1%20%7C%20Bambu%20Lab%20%7C%20Prusa%20%7C%20Flashforge%20%7C%20Creality%20%7C%20Anycubic%20%7C%20%E2%80%A6-1E5BD8">
-  <img alt="5 languages" src="https://img.shields.io/badge/lang-EN%20%7C%20FR%20%7C%20DE%20%7C%20ES%20%7C%20IT-6A1B9A">
+  <img alt="23 languages, all of Orca's" src="https://img.shields.io/badge/lang-23%20languages%2C%20all%20of%20Orca%E2%80%99s-6A1B9A">
   <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8b919b"></a>
   <a href="https://ko-fi.com/dragg"><img alt="Buy Dragg a coffee on Ko-fi" src="https://img.shields.io/badge/Ko--fi-buy%20Dragg%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white"></a>
 </p>
@@ -43,7 +43,7 @@ It adds a **Mange-3MF** tab to OrcaSlicer, and the U1, our mascot, waits for you
 - 🧠 **Your choices remembered**: pick another profile for a color once, it comes back next time for the same color and material.
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports (type, support filament); otherwise your settings decide.
 - ➕ **Extra colors**: add filaments the model doesn't use, ready to paint or recolor a part in Orca.
-- 🌍 **5 languages**: English, French, German, Spanish and Italian. The tab follows Orca's language, or pick one at the top right.
+- 🌍 **23 languages, all of Orca's**: English, French, German, Spanish, Italian, Chinese (simplified, or traditional for Taiwan, Hong Kong and Macao), Japanese, Korean, Russian, Ukrainian, Polish, Czech, Portuguese (Brazil), Dutch, Swedish, Turkish, Hungarian, Catalan, Basque, Lithuanian, Thai and Vietnamese. The tab follows Orca's language, or pick one at the top right.
 - 🍽️ **Right there in Prepare**: open a 3MF that isn't set up for your printer and the U1 shows up beside the plate, offers to eat it, lets you pick colors and profiles, and converts it on the spot. Prefer a notification, or nothing? One setting.
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews during the analysis, then burps the model's colors. Converted files are signed with your printer's name: `… - P1S-by-Dragg.3mf`, `… - U1-by-Dragg.3mf`.
 
@@ -84,11 +84,11 @@ On a tool changer, Orca keeps at least one filament per head, and it can paint 1
 
 ## 🧪 Status
 
-Beta **0.7.1**: every printer in Orca (0.7.1 checks Flashforge and many more brands with their real Orca profiles), settings saved per printer, purge like Orca, All in one color. 691 automated checks outside Orca (`python tests/run_all.py`; two sample 3MFs are needed and are not published, see [tests/samples/PROVENANCE.md](tests/samples/PROVENANCE.md)), with the real printer profiles of 73 printers from Orca (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…), plus the tab and the Prepare panel rendered in Chrome. Earlier versions have run in a real Orca 2.5.1 for the U1; for other printers, feedback is welcome. The Bambu Lab H3C and P3C are ready for the day Orca has their profiles (not yet in Orca 2.5.1). Resin (SLA) projects and already-sliced files (`.gcode.3mf`, `.bgcode`) are refused. Full history in [CHANGELOG.md](CHANGELOG.md) (French).
+Beta **0.7.2**: every printer in Orca (Flashforge and many more brands checked with their real Orca profiles), settings saved per printer, purge like Orca, All in one color, and since 0.7.2 all 23 of Orca's languages. 831 automated checks outside Orca (`python tests/run_all.py`; two sample 3MFs are needed and are not published, see [tests/samples/PROVENANCE.md](tests/samples/PROVENANCE.md)), with the real printer profiles of 73 printers from Orca (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…), plus the tab and the Prepare panel rendered in Chrome (the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). Earlier versions have run in a real Orca 2.5.1 for the U1; for other printers, feedback is welcome. The Bambu Lab H3C and P3C are ready for the day Orca has their profiles (not yet in Orca 2.5.1). Resin (SLA) projects and already-sliced files (`.gcode.3mf`, `.bgcode`) are refused. Full history in [CHANGELOG.md](CHANGELOG.md) (French).
 
 ## 🌍 Translations
 
-Every text of the plugin and of the tab lives in one table, `TEXTS`, at the top of `mange_3mf_any.py`. English, French, German, Spanish and Italian are in; corrections are welcome. To add your language, copy the `"en"` block, translate each text (keep the `{0}`, `{1}`… placeholders and the HTML) and open a pull request. `tests/test_lang.py` checks that nothing is missing.
+Every text of the plugin and of the tab lives in one table, `TEXTS`, at the top of `mange_3mf_any.py`. All 23 of OrcaSlicer's languages are in. German, Spanish, Italian and the 18 languages added in 0.7.2 were translated by Claude, with the words of Orca's own interface in each language (menus, tabs, plates): corrections from native speakers are very welcome. Fix the text in your language's block (keep the `{0}`, `{1}`… placeholders and the HTML) and open a pull request, or open an issue. `tests/test_lang.py` checks that nothing is missing.
 
 ## 🐞 Bugs & ideas
 

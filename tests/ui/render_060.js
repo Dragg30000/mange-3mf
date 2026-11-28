@@ -31,7 +31,7 @@ const fmt = (s, ...a) => s.replace(/\{(\d+)\}/g, (_, i) => a[+i]);
   };
   await recv(Object.assign({}, state, { choices: 1 })); await recv(rec);
   const opts = await page.evaluate(() => [...document.querySelectorAll('#lang option')].map(o => o.value).join(','));
-  if (opts !== 'auto,fr,en,de,es,it') fail('cinq langues dans la liste', opts);
+  if (opts !== 'auto,fr,en,de,es,it,ca,cs,eu,hu,ja,ko,lt,nl,pl,pt,ru,sv,th,tr,uk,vi,zh_CN,zh_TW') fail('les 23 langues dans la liste', opts);
   const prusa = await page.evaluate(() => [...document.querySelectorAll('#recent .li')].map(li => ({ nm: li.querySelector('.nm').textContent,
     mt: li.querySelector('.mt').textContent, st: li.querySelector('.st b').textContent, off: li.classList.contains('off') })));
   const pr = prusa.find(x => /Printables/.test(x.nm));

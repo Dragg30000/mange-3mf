@@ -115,7 +115,7 @@ footer b{font-weight:700;color:#22b3a5}
   <div class="side after"><h2>Converted by Mange-3MF</h2><p>7 colors, 7 filaments, your own settings</p><div class="spools">${col}</div></div>
 </div>
 <div class="crumbs"><i style="left:6px;top:12px;width:16px;height:14px"></i><i style="left:40px;top:58px;width:11px;height:10px"></i><i style="left:20px;top:250px;width:13px;height:12px"></i><i style="left:48px;top:300px;width:8px;height:8px"></i></div>
-<footer><span>Free plugin for OrcaSlicer 2.5: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 5 languages.</span><b>v${VERSION}</b></footer>
+<footer><span>Free plugin for OrcaSlicer 2.5: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 23 languages.</span><b>v${VERSION}</b></footer>
 </div></body></html>`;
 }
 
@@ -159,7 +159,7 @@ function readyPage() {
     `<div class="langs"><div><span>English</span><div class="lang">${crop('1_reglages_et_fichiers.png', 0, 70, 1000, 142, 550)}</div></div>
      <div><span>Français</span><div class="lang">${crop('fr_1_reglages_et_fichiers.png', 0, 70, 1000, 142, 550)}</div></div></div>`;
   return shot('Ready to open, in your language',
-    'The project lands next to the original: open it in Orca and print. The tab follows Orca’s language: English, French, German, Spanish or Italian.',
+    'The project lands next to the original: open it in Orca and print. The tab speaks all 23 of Orca’s languages, from English to Japanese.',
     right, `.langs{display:flex;gap:18px}
 .langs span{display:block;margin:0 0 10px 4px;font-size:26px;font-weight:700;color:#22b3a5}
 .lang{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2c3747;background:#262629}`);
@@ -229,7 +229,7 @@ h1{font-size:${big ? 124 : 112}px;line-height:.9;font-weight:800;font-stretch:92
 </style></head><body><div class="canvas"><div class="in">
 <div class="top">${logo(big ? 170 : 150)}<div><h1>Mange-3MF</h1><p class="tag">Eats any 3MF. Spits out a project for your printer.</p></div></div>
 <div class="row"><div class="gray">${gray}</div><span class="arrow">→</span>${col}</div>
-${big ? '<p class="foot">Free plugin for OrcaSlicer 2.5:<br>Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 5 languages</p>' : ''}
+${big ? '<p class="foot">Free plugin for OrcaSlicer 2.5:<br>Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 23 languages</p>' : ''}
 </div></div></body></html>`;
 }
 

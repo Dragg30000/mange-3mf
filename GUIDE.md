@@ -7,9 +7,9 @@
 **Eats any 3MF and spits out an OrcaSlicer project ready for your printer**: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… every filament printer in Orca.
 MakerWorld / Bambu Studio projects, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer and its forks, plain 3MFs from CAD tools: exactly the model's colors (one filament per color), the painting and the plates are kept, and **your** settings are used.
 
-- Version: **0.7.0** (2026-11-27) — see [CHANGELOG.md](CHANGELOG.md) (in French)
+- Version: **0.7.2** (2026-11-28) — see [CHANGELOG.md](CHANGELOG.md) (in French)
 - For: OrcaSlicer 2.5 (Python plugins), all its filament printers: tool changers, one nozzle with a color box, several nozzles, a single spool ([§ 5](#5-every-printer))
-- Languages: English, French, German, Spanish, Italian (Orca's language by default, selectable in the tab)
+- Languages: all 23 of Orca's, from English to Japanese (Orca's language by default, selectable in the tab: [§ 4.5](#45-language-of-the-tab))
 - Author: Dragg with his friend Claude — GPL-3.0 license ([LICENSE](LICENSE))
 - Community plugin, unofficial, not affiliated with Snapmaker, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo or OrcaSlicer. **Use at your own risk**: always check the converted project before printing.
 - Code, releases and bugs: [github.com/Dragg30000/mange-3mf](https://github.com/Dragg30000/mange-3mf)
@@ -150,7 +150,7 @@ Before printing, check in Orca:
 
 ### 4.5 Language of the tab
 
-The tab follows Orca's language: English, French, German, Spanish or Italian like Orca, English for other languages. The list at the top right of the tab (**Auto / Français / English / Deutsch / Español / Italiano**) lets you pick another one; the choice is kept. Everything switches at once, even the analysis on screen (the profiles you picked by hand are kept). Orca notifications and the names of per-plate files (`… - U1-by-Dragg - plate 2.3mf`, `… - U1-by-Dragg - plaque 2.3mf`, `… - Platte 2.3mf`…) follow too.
+The tab follows Orca's language, in all 23 of them: English, French, German, Spanish, Italian, Chinese (simplified, or traditional for Taiwan, Hong Kong and Macao), Japanese, Korean, Russian, Ukrainian, Polish, Czech, Portuguese (Brazil), Dutch, Swedish, Turkish, Hungarian, Catalan, Basque, Lithuanian, Thai and Vietnamese (English for any other language). The list at the top right of the tab (**Auto**, then each language in its own name: Français, English, Deutsch, 日本語, Русский…) lets you pick another one; the choice is kept. Everything switches at once, even the analysis on screen (the profiles you picked by hand are kept). Orca notifications and the names of per-plate files (`… - U1-by-Dragg - plate 2.3mf`, `… - U1-by-Dragg - plaque 2.3mf`, `… - Platte 2.3mf`…) follow too. German, Spanish, Italian and the 18 languages added in 0.7.2 were translated by Claude, with the words of Orca's own interface in each language: corrections are welcome.
 
 ### 4.6 The U1 beside the plate
 
@@ -227,7 +227,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 
 ## 7. Known limits
 
-- **Version 0.7.1**: tested outside OrcaSlicer, with the real printer profiles of 73 printers from Orca (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (a real MakerWorld 3MF, a real PrusaSlicer project, Bambu Studio, PrusaSlicer, Snapmaker Orca and CAD projects built for the tests, Orca 2.5.1-style settings and presets with nozzle variants, a fake OrcaSlicer, the tab and the panel rendered in Chrome in English and French). Version 0.4.0 has run in a real Orca 2.5.1 (tab, analysis, clean profile names); so has 0.5.0 (new interface, analysis, profile choice), then the Prepare panel. Conversion with more than 4 filaments, and for printers other than the U1, are still to be tried on a real printer: feedback is welcome. Bambu Lab H3C and P3C: ready when Orca has their profiles.
+- **Version 0.7.2**: tested outside OrcaSlicer, with the real printer profiles of 73 printers from Orca (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (a real MakerWorld 3MF, a real PrusaSlicer project, Bambu Studio, PrusaSlicer, Snapmaker Orca and CAD projects built for the tests, Orca 2.5.1-style settings and presets with nozzle variants, a fake OrcaSlicer, the tab and the panel rendered in Chrome in English and French, the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). The 0.7.2 translations have not been proofread by native speakers yet. Version 0.4.0 has run in a real Orca 2.5.1 (tab, analysis, clean profile names); so has 0.5.0 (new interface, analysis, profile choice), then the Prepare panel. Conversion with more than 4 filaments, and for printers other than the U1, are still to be tried on a real printer: feedback is welcome. Bambu Lab H3C and P3C: ready when Orca has their profiles.
 - **PrusaSlicer** projects: uncommon per-object settings (fuzzy skin…) are not carried over, a warning names them; resin (SLA) projects are refused. The PrusaSlicer conversion is still to be tried in a real Orca.
 - **Already sliced** files (`.gcode.3mf`, `.bgcode`): refused, they don't contain the model.
 - **Materials**: if neither your profiles nor Orca's profiles for your printer have the model's material, the plugin warns you but doesn't create a profile.

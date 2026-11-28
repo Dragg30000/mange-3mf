@@ -126,7 +126,7 @@ fs.mkdirSync(outDir, { recursive: true });
   await page.click('#convert');
   const cv = (await sent()).find(x => x.command === 'convert');
   if (!cv || cv.files[0].slots.length !== 1 || cv.files[0].slots[0].src.length !== 3) fail('conversion : une case, trois couleurs', cv);
-  for (const l of ['de', 'es', 'it', 'en']) {
+  for (const l of ['de', 'es', 'it', 'ru', 'ja', 'zh_CN', 'th', 'en']) {
     await page.selectOption('#lang', l);
     const got = await page.evaluate(() => ({ row: document.querySelector('#analysis .tr .tx b').textContent, sub: document.querySelector('.bar [data-t=sub]').textContent }));
     if (got.row !== fmt(L[l].all_colors, 3) || got.sub !== L[l].sub) fail('langue ' + l, got);

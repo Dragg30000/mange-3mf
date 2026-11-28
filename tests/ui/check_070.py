@@ -39,7 +39,7 @@ def prepare(lang):
     base = fake_template().config
     storage = os.path.join(tmp, "storage")
     orca, st, cur = fake_orca.install(storage, base, dock=True)
-    st["language"] = {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "it": "it_IT"}[lang]
+    st["language"] = {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "it": "it_IT"}.get(lang) or lang  # zh_CN, ru...
     sys.modules.pop("mange_3mf_any", None)
     m = importlib.import_module("mange_3mf_any")
 

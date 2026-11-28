@@ -14,7 +14,9 @@ def fields(text):
 
 print("== table des textes")
 langs = list(m.TEXTS)
-ok(langs == ["fr", "en", "de", "es", "it"] and m.DEFAULT_LANG in m.TEXTS, "langues : %s" % langs)
+ALL = ["fr", "en", "de", "es", "it", "ca", "cs", "eu", "hu", "ja", "ko", "lt", "nl", "pl", "pt", "ru", "sv", "th", "tr",
+       "uk", "vi", "zh_CN", "zh_TW"]                  # les 23 langues d'Orca 2.5
+ok(langs == ALL and m.DEFAULT_LANG in m.TEXTS, "langues : %s" % langs)
 ref = set(m.TEXTS["fr"])
 for lang in langs:
     keys = set(m.TEXTS[lang])
@@ -37,6 +39,18 @@ for key in ref:
 ok(not bad, "memes valeurs {0} {1}... dans chaque langue, textes formatables (%s)" % bad[:5])
 ok(all(m.TEXTS[lang]["lang_name"] for lang in langs), "nom de chaque langue")
 ok(not any("%s" in t or "%d" in t for lang in langs for t in m.TEXTS[lang].values()), "pas de %s / %d oublies")
+ok(len({m.TEXTS[lang]["lang_name"] for lang in langs}) == len(langs), "noms de langue tous differents")
+few = sorted(lang for lang in langs if (m.TEXTS[lang]["color2"], m.TEXTS[lang]["plate2"]) != (m.TEXTS[lang]["colorN"], m.TEXTS[lang]["plateN"]))
+ok(few == ["cs", "lt", "pl", "ru", "uk"], "mot apres 2 a 4 (color2, plate2) different seulement en %s" % few)
+ok(all(m.TEXTS[lang]["color2"] != m.TEXTS[lang]["colorN"] and m.TEXTS[lang]["plate2"] != m.TEXTS[lang]["plateN"] for lang in few),
+   "  pour les couleurs et les plaques")
+bad = [(lang, k) for lang in langs for k in ("out_plate1", "out_plateN")
+       if not re.fullmatch(r"\{0\} - \{2\} - \S+ \{1\}\.3mf", m.TEXTS[lang][k])]
+ok(not bad, "noms par plaque « {0} - {2} - mot {1}.3mf » partout (%s)" % bad)
+bad = [(lang, k) for lang in langs for k, v in m.TEXTS[lang].items() if v.count("<b>") != m.TEXTS["en"][k].count("<b>")
+       or any(w in m.TEXTS["en"][k] and w not in v and not (w == "Ctrl+O" and "Strg+O" in v)   # clavier allemand
+              for w in ("Mange-3MF", "multiACE", "Ctrl+O", "Dragg"))]
+ok(not bad, "balises <b> et noms propres gardes (%s)" % bad[:5])
 
 print("== textes demandes par le code et par la page")
 code = SRC[:SRC.index("TEXTS = {")] + SRC[SRC.index("DEFAULT_LANG = "):SRC.index('PAGE = r"""')] + SRC[SRC.index("def page_html"):]
@@ -60,7 +74,8 @@ ok(None not in keys and not missing, "%d noms de couleur, tous traduits (%s)" % 
 print("== page de l'onglet")
 for lang in langs:
     html = m.page_html(lang)
-    ok('<html lang="%s">' % lang in html and '"__LANG__"' not in html and "__TEXTS__" not in html, "page en %s" % lang)
+    ok('<html lang="%s">' % lang.replace("_", "-") in html and 'var lang="%s"' % lang in html and '"__LANG__"' not in html
+       and "__TEXTS__" not in html, "page en %s" % lang)
     j = html.index("var L=") + len("var L=")
     blob = html[j:html.index(";\nvar nav", j)]
     ok("</" not in blob and json.loads(blob) == m.TEXTS, "  textes dans la page (JSON sans « </ »)")
@@ -74,7 +89,7 @@ missing = sorted(k for k in used if k not in ref)
 ok(len(used) > 30 and not missing, "%d textes utilises par le panneau, tous traduits (manquants %s)" % (len(used), missing))
 for lang in langs:
     html = m.panel_html(lang)
-    ok('<html lang="%s">' % lang in html and not any(x in html for x in ("__LANG__", "__TEXTS__", "__FONT__", "__U1CSS__", "__U1SVG__")),
+    ok('<html lang="%s">' % lang.replace("_", "-") in html and not any(x in html for x in ("__LANG__", "__TEXTS__", "__FONT__", "__U1CSS__", "__U1SVG__")),
        "panneau en %s" % lang)
     j = html.index("var L=") + len("var L=")
     blob = html[j:html.index(";\nvar nav", j)]
@@ -88,7 +103,14 @@ print("== langue d'Orca ou du systeme")
 for code_, want in (("fr_FR", "fr"), ("fr-CA", "fr"), ("FR", "fr"), ("French_France", "fr"), ("fr_FR.UTF-8", "fr"),
                     ("en_US", "en"), ("en-GB", "en"), ("de_DE", "de"), ("German_Germany", "de"), ("es_ES", "es"),
                     ("es-MX", "es"), ("Spanish_Spain", "es"), ("it_IT", "it"), ("Italian_Italy", "it"),
-                    ("zh_CN", "en"), ("", "en"), (None, "en"), ("C", "en")):
+                    ("zh_CN", "zh_CN"), ("zh-Hans-CN", "zh_CN"), ("zh", "zh_CN"), ("Chinese (Simplified)_China", "zh_CN"),
+                    ("zh_TW", "zh_TW"), ("zh-Hant-TW", "zh_TW"), ("zh_HK", "zh_TW"), ("zh_TW.UTF-8", "zh_TW"),
+                    ("Chinese (Traditional)_Taiwan", "zh_TW"), ("pt_BR", "pt"), ("pt-PT", "pt"), ("Portuguese_Brazil", "pt"),
+                    ("ja_JP", "ja"), ("Japanese_Japan", "ja"), ("ko_KR", "ko"), ("ru_RU", "ru"), ("Russian_Russia", "ru"),
+                    ("uk_UA", "uk"), ("pl_PL", "pl"), ("cs_CZ", "cs"), ("Czech_Czechia", "cs"), ("nl_NL", "nl"),
+                    ("Dutch_Netherlands", "nl"), ("sv_SE", "sv"), ("tr_TR", "tr"), ("hu_HU", "hu"), ("ca_ES", "ca"),
+                    ("eu_ES", "eu"), ("Basque_Spain", "eu"), ("lt_LT", "lt"), ("th_TH", "th"), ("vi_VN", "vi"),
+                    ("nb_NO", "en"), ("Norwegian_Norway", "en"), ("", "en"), (None, "en"), ("C", "en")):
     ok(m.lang_of(code_) == want, "%r -> %s" % (code_, m.lang_of(code_)))
 ok(m.current_language() == "fr", "langue du systeme des tests : fr (LANGUAGE=fr_FR)")
 
@@ -103,7 +125,7 @@ loc = m.relocalize(data)
 ok(loc == {"a": ["Plate 2 “unnamed”: too large for your bed (300 x 200 mm).", "red", 3, None], "b": {"c": "in Downloads"}},
    "dict et listes retraduits : %s" % loc)
 ok(all(type(x) is str for x in (loc["a"][0], loc["a"][1], loc["b"]["c"])), "  chaines ordinaires (JSON)")
-m.set_language("zh")
+m.set_language("nb")
 ok(m.current_language() == "en", "langue inconnue -> anglais")
 for lang, want in (("de", "Platte 2 „ohne Namen“: zu groß für dein Druckbett (300 x 200 mm)."),
                    ("es", "Placa 2 “sin nombre”: demasiado grande para tu cama (300 x 200 mm)."),
@@ -136,6 +158,20 @@ ok(m.output_name(src2, [src2.plates[0]], False) == "Pokeballs - U1-by-Dragg.3mf"
 src3 = m.Source3MF(open(path, "rb").read(), "Pokeballs - U1-by-Dragg - plate 2.3mf")
 ok(m.output_name(src3, [src3.plates[0]], False) == "Pokeballs - U1-by-Dragg.3mf", "suffixe U1-by-Dragg pas double")
 ok(m.output_name(src3, [src3.plates[1]], True) == "Pokeballs - U1-by-Dragg - plate 2.3mf", "suffixe U1-by-Dragg pas double (plaque)")
+for old in ("Pokeballs - U1-by-Dragg - столы 1-2.3mf", "Pokeballs - P1S-by-Dragg - 打印板 2.3mf", "Pokeballs - U1-by-Dragg - เพลต 3.3mf",
+            "Pokeballs - U1-by-Dragg - płyty 1-3.3mf", "Pokeballs - U1-by-Dragg - Plaques 1-2.3mf"):
+    src4 = m.Source3MF(open(path, "rb").read(), old)
+    ok(m.output_name(src4, [src4.plates[0]], False) == "Pokeballs - U1-by-Dragg.3mf", "signature d'avant retiree : %s" % old)
+src4 = m.Source3MF(open(path, "rb").read(), "Pokeballs - Part 2.3mf")
+ok(m.output_name(src4, [src4.plates[0]], False) == "Pokeballs - Part 2 - U1-by-Dragg.3mf", "nom du modele garde : « - Part 2 »")
+for lang, want in (("ru", " - U1-by-Dragg - столы 1-2.3mf"), ("ja", " - U1-by-Dragg - プレート 1-2.3mf"),
+                   ("zh_TW", " - U1-by-Dragg - 列印板 1-2.3mf")):
+    m.set_language(lang)
+    got = m.output_name(src, [src.plates[0], src.plates[1]], True)
+    ok(got.endswith(want), "nom pour 2 plaques en %s : %s" % (lang, got))
+    again = m.Source3MF(open(path, "rb").read(), got)
+    ok(m.output_name(again, [again.plates[0]], False) == "Pokeballs - U1-by-Dragg.3mf", "  et retire a la conversion suivante")
+m.set_language("en")
 try:
     m.Source3MF(b"hello", "x.3mf"); ok(False, "archive refusee")
 except m.ConvertError as e:

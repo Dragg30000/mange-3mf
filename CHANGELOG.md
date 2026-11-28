@@ -1,5 +1,13 @@
 # Historique des versions — Mange-3MF
 
+## 0.7.2 — 28/11/2026
+
+- **Les 23 langues d'OrcaSlicer** (demandé par Dragg : « une version avec plusieurs langues ») : l'onglet, le panneau de Préparer, les notifications et les noms des fichiers par plaque existent maintenant aussi en chinois simplifié et traditionnel, japonais, coréen, russe, ukrainien, polonais, tchèque, portugais du Brésil, néerlandais, suédois, turc, hongrois, catalan, basque, lituanien, thaï et vietnamien, en plus du français, de l'anglais, de l'allemand, de l'espagnol et de l'italien. Traductions faites par Claude, avec les mots de l'interface d'Orca dans chaque langue (menu Fichier › Ouvrir un projet, onglets Préparer et Aperçu, plaques, préréglages) : les corrections sont bienvenues.
+- **La langue d'Orca reconnue** : chinois traditionnel pour Taïwan, Hong Kong et Macao, simplifié sinon ; portugais du Brésil pour le portugais ; aussi les noms de langue de Windows (« Chinese (Simplified)_China »…). La liste en haut à droite de l'onglet montre chaque langue écrite dans sa langue.
+- **Le bon pluriel** en russe, ukrainien, polonais, tchèque et lituanien : « 1 цвет, 3 цвета, 5 цветов ».
+- La signature d'une conversion d'avant est retirée du nom du fichier, quelle que soit la langue du mot « plaque » (« … - U1-by-Dragg - столы 1-2.3mf »).
+- Tests : 831 vérifications, dont `test_lang.py` (213 : les 23 langues complètes, mêmes valeurs `{0}`, balises et noms gardés, langue d'Orca et de Windows, noms des fichiers). Dans Chrome, `check_070.py` passe aussi en russe, japonais, chinois simplifié et traditionnel, thaï, lituanien et hongrois.
+
 ## 0.7.1 — 28/11/2026
 
 - **Flashforge, et bien d'autres marques vérifiées** (demandé par Dragg : « flashforge aussi stp et trouve d'autres ») : les 71 marques d'Orca 2.5.1 passées en revue ; les imprimantes à plusieurs couleurs sont essayées avec leurs vrais profils d'Orca (73 imprimantes, 33 en 0.7.0) :
