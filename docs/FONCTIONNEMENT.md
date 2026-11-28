@@ -18,7 +18,7 @@ Un seul fichier Python, sans dépendance hors bibliothèque standard, en section
 | plan | `make_plan` : une case par couleur, ordre des cases, profil proposé pour chaque couleur |
 | construction | `build_project_config` (réglages du projet pour N filaments) et `build_output` (3MF converti) |
 | API | `analyze`, `check_plan`, `convert` (utilisées par l'onglet et les tests) |
-| onglet | page HTML (`PAGE` : 4 vues, accueil, analyse en cours, analyse, fichier prêt, et la fenêtre Réglages, voir § 9 quinquies ; `page_html` y met `TEXTS` et la langue), icône de l'onglet (`ICON_SVG` : la U1 en couleur, ses 4 têtes et un 3MF dans la bouche, 24 × 24, dessinée pour les 20 px d'Orca depuis la 0.7.4 ; formes simples que nanosvg dessine, sans découpe ni texte, et aucune couleur que le mode sombre d'Orca remplace ; même dessin que `docs/visuals/logo/mange3mf_tab_icon.svg`) et `Converter` |
+| onglet | page HTML (`PAGE` : 4 vues, accueil, analyse en cours, analyse, fichier prêt, et la fenêtre Réglages, voir § 9 quinquies ; `page_html` y met `TEXTS` et la langue), icône de l'onglet (`ICON_SVG` : la U1 en couleur, ses 4 têtes et un 3MF dans la bouche, 24 × 24, dessinée pour les 20 px d'Orca depuis la 0.7.5 ; formes simples que nanosvg dessine, sans découpe ni texte, et aucune couleur que le mode sombre d'Orca remplace ; même dessin que `docs/visuals/logo/mange3mf_tab_icon.svg`) et `Converter` |
 | panneau | page du panneau de Préparer (`PANEL_PAGE`, voir § 9 sexies ; `panel_html` y met les textes qu'elle utilise, la police et la U1 de l'onglet) et `Panel` (`PANEL`) |
 | enregistrement | capacité « onglet » (`orca.pages.PagesPluginCapabilityBase`) et déclaration des droits |
 

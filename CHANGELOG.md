@@ -1,7 +1,8 @@
 # Historique des versions — Mange-3MF
 
-## 0.7.4 — 28/11/2026
+## 0.7.5 — 28/11/2026
 
+- Même contenu que la 0.7.4, poussée sur GitHub le même soir sans release : elle prend le numéro 0.7.5.
 - **Une icône en couleur dans l'onglet d'Orca** (demandé par Dragg : « tu peux aussi mettre une image ? », en voyant celle d'OrcaGen) : la U1 en couleur, avec ses 4 têtes (noir, jaune, rouge, blanc), ses gros yeux et un 3MF dans la bouche, à la place de la U1 au trait blanc. Dessinée exprès pour les 20 px de l'onglet (25, 30 ou 40 px quand Windows agrandit l'affichage) et vérifiée avec le moteur de dessin d'Orca 2.5.3, sur l'onglet choisi ou non. Rien d'autre ne change dans le plugin.
 - Visuels 02, 03 et 04 refaits avec la nouvelle icône dans la barre d'onglets, 01 avec le numéro de version.
 - Tests : 839 vérifications ; `test_plugin.py` vérifie que l'icône n'utilise que des formes qu'Orca sait dessiner et aucune des couleurs que son mode sombre remplace.
