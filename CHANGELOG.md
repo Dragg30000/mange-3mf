@@ -1,5 +1,11 @@
 # Historique des versions — Mange-3MF
 
+## 0.7.4 — 28/11/2026
+
+- **Une icône en couleur dans l'onglet d'Orca** (demandé par Dragg : « tu peux aussi mettre une image ? », en voyant celle d'OrcaGen) : la U1 en couleur, avec ses 4 têtes (noir, jaune, rouge, blanc), ses gros yeux et un 3MF dans la bouche, à la place de la U1 au trait blanc. Dessinée exprès pour les 20 px de l'onglet (25, 30 ou 40 px quand Windows agrandit l'affichage) et vérifiée avec le moteur de dessin d'Orca 2.5.3, sur l'onglet choisi ou non. Rien d'autre ne change dans le plugin.
+- Visuels 02, 03 et 04 refaits avec la nouvelle icône dans la barre d'onglets, 01 avec le numéro de version.
+- Tests : 839 vérifications ; `test_plugin.py` vérifie que l'icône n'utilise que des formes qu'Orca sait dessiner et aucune des couleurs que son mode sombre remplace.
+
 ## 0.7.3 — 28/11/2026
 
 - **OrcaSlicer 2.5.3** (demandé par Dragg : « vérifie si c'est compatible au nouvel Orca 2.5.3 ») : vérifié avec son code et ses profils. Rien ne change pour les plugins, les projets 3MF ni les réglages que le plugin écrit ; Orca 2.5.3 reconnaît même mieux tes préréglages de filament à l'ouverture d'un projet converti. Les profils des imprimantes des tests sont ceux d'Orca 2.5.3 : 76 imprimantes, avec la Prusa MK4S MMU3 HF, l'Anycubic Kobra 3 Max V2 et la Qidi X-Max 4 (une buse et une boîte à couleurs).

@@ -29,9 +29,23 @@ ok(isinstance(tab, orca.pages.PagesPluginCapabilityBase), "c'est un onglet")
 ok(tab.get_name() == "Mange-3MF", "nom de l'onglet : %s" % tab.get_name())
 icon = tab.get_icon()
 ok(icon.endswith(".svg") and os.path.isfile(icon) and "<svg" in open(icon, encoding="utf-8").read(), "icone : %s" % icon)
-svg = ET.fromstring(open(icon, encoding="utf-8").read())
-ok(svg.get("viewBox") == "0 0 24 24" and svg.get("stroke") == "#FEFEFE" and len(svg) >= 5,
-   "icone de l'onglet : la U1, 24 x 24, une couleur (%d elements)" % len(svg))
+svg_text = open(icon, encoding="utf-8").read()
+svg = ET.fromstring(svg_text)
+SVGNS = "{http://www.w3.org/2000/svg}"
+tags = {e.tag.replace(SVGNS, "") for e in svg.iter()}
+ok(svg.get("viewBox") == "0 0 24 24" and len(svg) >= 5 and tags <= {"svg", "g", "rect", "circle", "ellipse", "path"},
+   "icone de l'onglet : la U1, 24 x 24, formes que nanosvg (Orca) dessine : %s" % ", ".join(sorted(tags)))
+ok(not any(e.get(a) for e in svg.iter() for a in ("clip-path", "mask", "filter", "style")),
+   "icone de l'onglet : ni decoupe, ni masque, ni filtre, ni style (nanosvg ne les lit pas)")
+# couleurs qu'Orca remplace dans ses icones (BitmapCache::load_svg) : mode sombre, puis mode clair
+replaced = ["#262E30", "#323A3D", "#808080", "#CECECE", "#6B6B6B", "#909090", "#00FF00", "#009688",
+            "#F1F1F1", "#DBDBDB", "#F0F0F1", "#949494"]
+ok(not [c for c in replaced if c.lower() in svg_text.lower()], "icone de l'onglet : aucune couleur qu'Orca remplace")
+ok(all(c in svg_text for c in ("#1B1D21", "#FFC83A", "#E5483F", "#F4F4F4")),
+   "icone de l'onglet : les 4 tetes de la U1 en couleur (noir, jaune, rouge, blanc)")
+tab_file = os.path.join(os.path.dirname(os.path.abspath(m.__file__)), "docs", "visuals", "logo", "mange3mf_tab_icon.svg")
+ok(not os.path.isfile(tab_file) or open(tab_file, encoding="utf-8").read().strip() == m.ICON_SVG.strip(),
+   "icone de l'onglet = docs/visuals/logo/mange3mf_tab_icon.svg")
 head = re.search(r'^# version = "([^"]+)"', open(m.__file__, encoding="utf-8").read(), re.M)
 ok(head is not None and head.group(1) == m.VERSION,
    "version de l'en-tete lue par Orca (%s) = version de l'onglet (%s)" % (head and head.group(1), m.VERSION))

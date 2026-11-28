@@ -5,7 +5,7 @@
 # name = "Mange-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.7.3"
+# version = "0.7.4"
 # ///
 """Mange-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.7.3"
+VERSION = "0.7.4"
 PLUGIN_NAME = "Mange-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -12601,13 +12601,22 @@ def panel_html(lang=None):
             .replace("__U1SVG__", _page_part('<template id="u1t">', "</template>", True)))
 
 
-ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FEFEFE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M5.4 6V4.1h2.2V6M9 6V4.1h2.2V6M12.6 6V4.1h2.2V6M16.2 6V4.1h2.2V6"/>
-<rect x="3.5" y="6" width="17" height="15" rx="3.5"/>
-<circle cx="9" cy="10.4" r="2"/><circle cx="15" cy="10.4" r="2"/>
-<rect x="6.5" y="13.6" width="11" height="4.9" rx="1.5"/>
-<path d="M8.2 13.6l.8 1.5.8-1.5M14.2 13.6l.8 1.5.8-1.5"/>
-<circle cx="9.5" cy="10.8" r=".55" fill="#FEFEFE" stroke="none"/><circle cx="14.5" cy="10.8" r=".55" fill="#FEFEFE" stroke="none"/></svg>"""
+# Icone de l'onglet : la U1 en couleur (ses 4 tetes, un 3MF dans la bouche), dessinee pour les 20 px d'Orca.
+# Orca la dessine avec nanosvg : formes simples, sans clipPath, masque, filtre ni texte, et aucune des
+# couleurs que son mode sombre remplace (#262E30, #909090, #009688...).
+ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<g stroke="#141920" stroke-width="1" stroke-linejoin="round">
+<rect x="4.1" y="2.3" width="3.5" height="3.8" rx=".8" fill="#1B1D21"/><rect x="8.2" y="2.3" width="3.5" height="3.8" rx=".8" fill="#FFC83A"/>
+<rect x="12.3" y="2.3" width="3.5" height="3.8" rx=".8" fill="#E5483F"/><rect x="16.4" y="2.3" width="3.5" height="3.8" rx=".8" fill="#F4F4F4"/>
+<rect x="2.6" y="5" width="18.8" height="17" rx="4" fill="#E3E7EC" stroke-width="1.2"/>
+<circle cx="8.7" cy="9.5" r="2.7" fill="#FFFFFF"/><circle cx="15.3" cy="9.5" r="2.7" fill="#FFFFFF"/>
+<rect x="5.5" y="13.4" width="13" height="6.6" rx="1.8" fill="#2B1D22"/>
+</g>
+<circle cx="9.3" cy="10.1" r="1.3" fill="#141920"/><circle cx="14.7" cy="10.1" r="1.3" fill="#141920"/>
+<path d="M8.2 19.5a3.8 1.6 0 0 1 7.6 0z" fill="#F07A8E"/>
+<g transform="rotate(-12 12 16.4)"><rect x="10" y="14" width="4" height="4.8" rx=".5" fill="#FFFFFF" stroke="#141920" stroke-width=".6"/><rect x="10" y="16.3" width="4" height="1.2" fill="#22B3A5"/></g>
+<path d="M6.8 13.9l.9 1.9.9-1.9zM15.4 13.9l.9 1.9.9-1.9z" fill="#FFFFFF"/>
+</svg>"""
 
 
 class Converter:
