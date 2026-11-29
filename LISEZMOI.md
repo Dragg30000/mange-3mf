@@ -24,6 +24,10 @@ Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, Orc
 - Code, versions et bugs : [github.com/Dragg30000/munch-3mf](https://github.com/Dragg30000/munch-3mf)
 - Le plugin te plaît ? [Offre un café à Dragg sur Ko-fi](https://ko-fi.com/dragg) ☕
 
+🎬 **Toutes les fonctionnalités en 2 min 30** (vidéo en anglais, avec musique) :
+
+https://github.com/user-attachments/assets/5a6d2d16-0f6b-48fa-9376-32d3bfab96b2
+
 ---
 
 ## Sommaire

@@ -17,6 +17,10 @@
 
 ---
 
+<p align="center"><b>🎬 Every feature in 2½ minutes</b></p>
+
+https://github.com/user-attachments/assets/5a6d2d16-0f6b-48fa-9376-32d3bfab96b2
+
 <p align="center"><img src="docs/visuals/hungry_u1.gif" alt="The hungry U1 eats 3MF files: crunch, chomp, burp, and spits out a project for your printer" width="800"></p>
 
 ![Every printer in Orca: tool changers, one nozzle with a color box, several nozzles, a single spool](docs/visuals/07_printers.jpg)
