@@ -1,4 +1,6 @@
-// Fusion de couleurs de la 0.8.1 dans Chrome (messages reels du plugin, check_081.py) : onglet puis panneau de Preparer.
+// Fusion de couleurs de la 0.8.1 / 0.8.2 dans Chrome (messages reels du plugin, check_081.py) : onglet puis panneau de Preparer.
+// 0.8.2 : proposition sur la couleur et la matiere (profils differents compris), bouton « Fusionner » et son choix sous la ligne,
+// paire separee a la main plus proposee.
 // Usage : node render_081.js <page.html> <panel.html> <dossier_donnees> <dossier_captures> [chemin_chrome]
 // Ecrit dans le dossier des donnees sent.json : les plans envoyes a la conversion (convertis ensuite par check_081.py).
 const { chromium } = require('playwright-core');
@@ -55,6 +57,16 @@ fs.mkdirSync(outDir, { recursive: true });
   await page.waitForTimeout(1900);
   await page.screenshot({ path: path.join(outDir, '1_onglet_proposition.png'), fullPage: true });
   await page.locator('#notesWrap').screenshot({ path: path.join(outDir, '1b_avant_de_convertir.png') });
+  const setPick = (pg, css, c) => pg.evaluate(([css, c]) => { const e = document.querySelector(css); e.value = c; e.dispatchEvent(new Event('change', { bubbles: true })); }, [css, c]);
+  if ((await page.locator('#analysis button.mgb').count()) !== 7) fail('onglet 0.8.2 : un bouton « ' + T.merge_btn + ' » par couleur du modèle');
+  await setPick(page, 'input.pick[data-cf="0"][data-cs="' + WHITE + '"]', '#000000');
+  nt = await notes();
+  const offerWN = fmt(T.merge_offer, WHITE + 1, NOIR + 1);
+  if (S0[WHITE].base === S0[NOIR].base || !nt.some(x => x.txt.indexOf(offerWN) >= 0) || nt.filter(x => x.btn).length !== 2)
+    fail('onglet 0.8.2 : blanc recoloré en noir (autre profil, même matière) : « ' + offerWN + ' »', nt);
+  await page.click('#analysis a.reset[data-rf="0"][data-rs="' + WHITE + '"]');
+  nt = await notes();
+  if (nt.some(x => x.txt.indexOf(offerWN) >= 0) || nt.filter(x => x.btn).length !== 1) fail('onglet 0.8.2 : couleur du modèle remise, plus de proposition', nt);
 
   // « Les fusionner » : le 2e bleu rejoint le 1er (apres les tetes : les lignes suivantes remontent)
   await page.click('#notes button.mrg');
@@ -70,6 +82,35 @@ fs.mkdirSync(outDir, { recursive: true });
   const leg = await page.evaluate(() => [...document.querySelectorAll('#legend span')].map(x => x.textContent));
   if (leg.length !== 6 || !leg.some(x => x.indexOf(' + ') > 0)) fail('onglet : legende « bleu + bleu »', leg);
   await page.locator('#s3').screenshot({ path: path.join(outDir, '2_onglet_fusionnees.png') });
+  await page.click('#analysis a.split[data-ms="' + blue + '"][data-mk="1"]');
+  r = (await rows())[0]; nt = await notes();
+  if (r.length !== 7 || r[twin].mg.length || r[blue].mg.length || nt.some(x => x.btn)) fail('onglet 0.8.2 : 2e bleu séparé, plus proposé', { r, nt });
+  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + twin + '"]');
+  const chips = await page.evaluate(() => ({ chips: [...document.querySelectorAll('.mgc button.mgt')].map(b => +b.getAttribute('data-mt')), lb: document.querySelector('.mgc .lb') && document.querySelector('.mgc .lb').textContent,
+    focus: document.activeElement && document.activeElement.classList.contains('mgt'), open: document.querySelector('button.mgb.on') && document.querySelector('button.mgb.on').getAttribute('aria-expanded') }));
+  if (!same(chips.chips, [0, 1, 2, 3, 4, 6]) || chips.lb !== T.grp_merge || !chips.focus || chips.open !== 'true')
+    fail('onglet 0.8.2 : « ' + T.merge_btn + ' » ouvre le choix des autres couleurs', chips);
+  await page.locator('#s3').screenshot({ path: path.join(outDir, '2b_onglet_bouton_fusionner.png') });
+  await page.click('.mgc button.mgx');
+  if (await page.locator('.mgc').count() || !(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('mgb')))) fail('onglet 0.8.2 : Annuler ferme le choix');
+  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + twin + '"]');
+  await page.keyboard.press('Escape');
+  if (await page.locator('.mgc').count() || !(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('mgb')))) fail('onglet 0.8.2 : Échap ferme le choix');
+  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + twin + '"]');
+  await page.click('.mgc button.mgt[data-mt="' + blue + '"]');
+  r = (await rows())[0]; lp = await lastPlan();
+  if (r.length !== 6 || r[blue].mg.length !== 1 || (await page.locator('.mgc').count()) || !same(lp.files[0].slots[blue].src, src(blue).concat(src(twin))))
+    fail('onglet 0.8.2 : 2e bleu fusionné par le bouton', { r, lp });
+  // capture pour le mode d'emploi : une ligne fusionnee et le choix ouvert sur la derniere couleur
+  const narrow = await page.evaluate(() => { const b = document.querySelector('#analysis button.mgb'); return b.getBoundingClientRect().width <= 36 && getComputedStyle(b.querySelector('span')).display === 'none'; });
+  if (!narrow) fail('onglet 0.8.2 : à 1280 px, bouton sans le mot (place pour le profil)');
+  await page.setViewportSize({ width: 1600, height: 900 });
+  const wideLbl = await page.evaluate(() => getComputedStyle(document.querySelector('#analysis button.mgb span')).display !== 'none');
+  if (!wideLbl) fail('onglet 0.8.2 : à 1600 px, bouton avec le mot « ' + T.merge_btn + ' »');
+  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + (r.length - 1) + '"]');
+  await page.locator('#s3').screenshot({ path: path.join(outDir, '2c_onglet_doc.png') });
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 900 });
 
   // « Fusionner avec » sur une tete : une case libre garde la place
   await page.locator('select[data-f="0"][data-s="' + YELLOW + '"]').selectOption('m' + WHITE);
@@ -119,8 +160,10 @@ fs.mkdirSync(outDir, { recursive: true });
   await recv(an);
   r = (await rows())[0];
   if (r.length !== 6 || r[WHITE].mg.length !== 1) fail('onglet : retour a un fichier, blanc et rose ensemble', r);
-  // les deux bleus a nouveau, puis Convertir : le plan fusionne part a la conversion
-  await page.click('#notes button.mrg');
+  // les deux bleus a nouveau (separes a la main plus haut : plus proposes, donc par le bouton), puis Convertir
+  if ((await notes()).some(x => x.btn)) fail('onglet 0.8.2 : paire séparée à la main reproposée', await notes());
+  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + twin + '"]');
+  await page.click('.mgc button.mgt[data-mt="' + blue + '"]');
   r = (await rows())[0];
   if (r.length !== 5) fail('onglet : 5 filaments avant la conversion', r);
   await page.click('#convert');
@@ -129,6 +172,22 @@ fs.mkdirSync(outDir, { recursive: true });
   out.tab = cv.files; out.tab_want = { filaments: 5, slot: blue, color: '#1E5BD8' };
   out.tabPlan = (await lastPlan()).files;
   if (errors.length) fail('onglet : erreurs de script', errors);
+  // 0.8.2 : meme couleur mais autre matiere (rose recolore en bleu avec un profil PETG) : pas proposee ; en PLA : proposee
+  const pg2 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await pg2.addInitScript(bridge);
+  await pg2.goto('file://' + path.resolve(pageFile));
+  const anX = JSON.parse(JSON.stringify(an)); anX.token = 'petg-test';
+  anX.profiles.push({ name: 'Generic PETG', group: 'system', base: 'PETG', type: 'PETG', vendor: 'Generic' });
+  await pg2.evaluate(m => window.__recv(m), state); await pg2.evaluate(m => window.__recv(m), anX);
+  await pg2.locator('select[data-f="0"][data-s="' + PINK + '"]').selectOption(String(anX.profiles.length - 1));
+  await setPick(pg2, 'input.pick[data-cf="0"][data-cs="' + PINK + '"]', '#1E5BD8');
+  const n2 = () => pg2.evaluate(() => [...document.querySelectorAll('#notes > div')].filter(d => d.querySelector('button.mrg')).map(d => d.textContent));
+  let o2 = await n2();
+  if (o2.length !== 1 || o2[0].indexOf(offer) < 0) fail('onglet 0.8.2 : rose en PETG recoloré en bleu : pas proposé', o2);
+  await pg2.locator('select[data-f="0"][data-s="' + PINK + '"]').selectOption(String(S0[blue].base));
+  o2 = await n2();
+  if (o2.length !== 2 || !o2.some(x => x.indexOf(fmt(T.merge_offer, blue + 1, PINK + 1)) >= 0)) fail('onglet 0.8.2 : rose en PLA recoloré en bleu : proposé', o2);
+  await pg2.close();
 
   // ---- panneau de Preparer
   const pan = await browser.newPage({ viewport: { width: 340, height: 900 }, deviceScaleFactor: 2 });
@@ -162,6 +221,24 @@ fs.mkdirSync(outDir, { recursive: true });
   if (!pp || !same(pp.files[0].slots[blue].src, src(blue).concat(src(twin))) || pp.files[0].slots[blue].color !== '#1E5BD8' || pp.files[0].slots.length !== 6)
     fail('panneau : plan fusionne envoye', pp);
   await pan.screenshot({ path: path.join(outDir, '4_panneau_fusionnees.png'), fullPage: true });
+  if ((await pan.locator('#map button.mgb').count()) !== 6) fail('panneau 0.8.2 : un bouton « ' + T.merge_btn + ' » par couleur du modèle');
+  await pan.click('#map button.spl[data-s="' + blue + '"][data-k="1"]');
+  pr2 = await prows(); pn = await pnotes();
+  if (pr2.filter(model).length !== 7 || pr2.some(x => x.mg) || pn.some(x => x.btn)) fail('panneau 0.8.2 : 2e bleu séparé, plus proposé', { pr2, pn });
+  await pan.click('#map button.mgb[data-s="' + twin + '"]');
+  const pch = await pan.evaluate(() => ({ chips: [...document.querySelectorAll('#map .mgc button.mgt')].map(b => +b.getAttribute('data-t')),
+    focus: document.activeElement && document.activeElement.classList.contains('mgt') }));
+  if (!same(pch.chips, [0, 1, 2, 3, 4, 6]) || !pch.focus) fail('panneau 0.8.2 : « ' + T.merge_btn + ' » ouvre le choix', pch);
+  await pan.screenshot({ path: path.join(outDir, '4b_panneau_bouton_fusionner.png'), fullPage: true });
+  await pan.click('#map .mgc button.mgx');
+  if (await pan.locator('#map .mgc').count()) fail('panneau 0.8.2 : Annuler ferme le choix');
+  await pan.click('#map button.mgb[data-s="' + twin + '"]');
+  await pan.keyboard.press('Escape');
+  if (await pan.locator('#map .mgc').count() || !(await pan.evaluate(() => document.activeElement && document.activeElement.classList.contains('mgb')))) fail('panneau 0.8.2 : Échap ferme le choix');
+  await pan.click('#map button.mgb[data-s="' + twin + '"]');
+  await pan.click('#map .mgc button.mgt[data-t="' + blue + '"]');
+  pr2 = await prows(); pp = await plast();
+  if (pr2.filter(model).length !== 6 || pr2.filter(x => x.mg).length !== 1 || !same(pp.files[0].slots[blue].src, src(blue).concat(src(twin)))) fail('panneau 0.8.2 : fusion par le bouton', { pr2, pp });
   // sur une tete : la case libre rejoint « tes bobines » ; puis separer
   await pan.locator('#map select[data-f="0"][data-s="' + YELLOW + '"]').selectOption('m' + WHITE);
   pr2 = await prows();

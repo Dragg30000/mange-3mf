@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.8.2 — 29/11/2026
+
+- **Bouton « Fusionner »** sur chaque couleur du modèle (demandé par Dragg : « rajoute un bouton ou détecte quand même couleur et demande fusionner », après avoir trouvé « Fusionner avec » tout en bas d'une longue liste de profils). À côté du profil, il ouvre sous la ligne les autres couleurs du fichier : un clic en choisit une, Annuler ou Échap referme. Dans l'onglet, le mot « Fusionner » s'affiche quand la fenêtre est assez large (sinon l'icône seule, pour laisser la place au profil) ; dans le panneau de Préparer, c'est l'icône à droite de chaque couleur. « Fusionner avec » reste aussi au bout de la liste des profils.
+- **Proposé sur la couleur et la matière** : « Les fusionner » apparaît maintenant pour deux couleurs presque identiques de la même matière, même quand leurs profils sont différents (par exemple un blanc recoloré en noir à côté du noir). Deux couleurs de matières différentes (un noir en PLA et un noir en PETG pour les interfaces de support) ne sont pas proposées, et deux couleurs que tu viens de séparer non plus. Texte « (même couleur, même matière) » dans les 23 langues.
+- 2 textes de plus dans les 23 langues (le bouton et son aide).
+- Tests : 879 vérifications ; dans Chrome, `check_081.py` vérifie aussi le bouton et son choix, la proposition selon la matière et la paire séparée (onglet et panneau, 12 langues) ; les autres vérifications dans Chrome passent toujours. Capture `11_fusion` refaite.
+
 ## 0.8.1 — 29/11/2026
 
 - **Fusionner des couleurs** (demandé par Dragg : « rajout possibilité de fusionner », en voyant un modèle dont deux couleurs allaient sur la même bobine) : plusieurs couleurs du modèle peuvent maintenant aller sur **un seul filament**. Au bout de la liste des profils de chaque couleur, **« Fusionner avec »** propose les autres couleurs du fichier : la couleur rejoint la ligne choisie, qui garde son profil et sa couleur et montre « + bleu (séparer) ». Sur une tête de la U1 (ou un emplacement de la boîte d'une imprimante à une buse), une case libre garde la place de la couleur partie, pour que les autres restent sur leur bobine ; au-delà, les lignes suivantes remontent. **« séparer »** la remet à sa place, avec le profil proposé par l'analyse.

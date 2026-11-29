@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.8.1"
+# version = "0.8.2"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.8.1"
+VERSION = "0.8.2"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -302,8 +302,10 @@ TEXTS = {
         "add_color": "+ Ajouter une couleur",
         "grp_merge": "Fusionner avec",
         "merge_split": "séparer",
-        "merge_offer": "Les couleurs {0} et {1} sont pareilles (même couleur, même profil).",
+        "merge_offer": "Les couleurs {0} et {1} sont pareilles (même couleur, même matière).",
         "merge_do": "Les fusionner",
+        "merge_btn": "Fusionner",
+        "merge_btn_t": "Mettre cette couleur sur le filament d'une autre couleur",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -643,8 +645,10 @@ TEXTS = {
         "add_color": "+ Add a color",
         "grp_merge": "Merge with",
         "merge_split": "split",
-        "merge_offer": "Colors {0} and {1} are the same (same color, same profile).",
+        "merge_offer": "Colors {0} and {1} are the same (same color, same material).",
         "merge_do": "Merge them",
+        "merge_btn": "Merge",
+        "merge_btn_t": "Put this color on another color's filament",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -979,8 +983,10 @@ TEXTS = {
         "add_color": "+ Farbe hinzufügen",
         "grp_merge": "Zusammenführen mit",
         "merge_split": "trennen",
-        "merge_offer": "Die Farben {0} und {1} sind gleich (gleiche Farbe, gleiches Profil).",
+        "merge_offer": "Die Farben {0} und {1} sind gleich (gleiche Farbe, gleiches Material).",
         "merge_do": "Zusammenführen",
+        "merge_btn": "Zusammenführen",
+        "merge_btn_t": "Diese Farbe auf das Filament einer anderen Farbe legen",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1316,8 +1322,10 @@ TEXTS = {
         "add_color": "+ Añadir un color",
         "grp_merge": "Fusionar con",
         "merge_split": "separar",
-        "merge_offer": "Los colores {0} y {1} son iguales (mismo color, mismo perfil).",
+        "merge_offer": "Los colores {0} y {1} son iguales (mismo color, mismo material).",
         "merge_do": "Fusionar",
+        "merge_btn": "Fusionar",
+        "merge_btn_t": "Poner este color en el filamento de otro color",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1654,8 +1662,10 @@ TEXTS = {
         "add_color": "+ Aggiungi un colore",
         "grp_merge": "Unisci con",
         "merge_split": "separa",
-        "merge_offer": "I colori {0} e {1} sono uguali (stesso colore, stesso profilo).",
+        "merge_offer": "I colori {0} e {1} sono uguali (stesso colore, stesso materiale).",
         "merge_do": "Unisci",
+        "merge_btn": "Unisci",
+        "merge_btn_t": "Mettere questo colore sul filamento di un altro colore",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -1990,8 +2000,10 @@ TEXTS = {
         "add_color": "+ Afegeix un color",
         "grp_merge": "Fusiona amb",
         "merge_split": "separa",
-        "merge_offer": "Els colors {0} i {1} són iguals (mateix color, mateix perfil).",
+        "merge_offer": "Els colors {0} i {1} són iguals (mateix color, mateix material).",
         "merge_do": "Fusiona",
+        "merge_btn": "Fusiona",
+        "merge_btn_t": "Posa aquest color al filament d'un altre color",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2332,8 +2344,10 @@ TEXTS = {
         "add_color": "+ Přidat barvu",
         "grp_merge": "Sloučit s",
         "merge_split": "oddělit",
-        "merge_offer": "Barvy {0} a {1} jsou stejné (stejná barva, stejný profil).",
+        "merge_offer": "Barvy {0} a {1} jsou stejné (stejná barva, stejný materiál).",
         "merge_do": "Sloučit",
+        "merge_btn": "Sloučit",
+        "merge_btn_t": "Dát tuto barvu na filament jiné barvy",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2667,8 +2681,10 @@ TEXTS = {
         "add_color": "+ Gehitu kolore bat",
         "grp_merge": "Batu honekin",
         "merge_split": "bereizi",
-        "merge_offer": "{0}. eta {1}. koloreak berdinak dira (kolore bera, profil bera).",
+        "merge_offer": "{0}. eta {1}. koloreak berdinak dira (kolore bera, material bera).",
         "merge_do": "Batu",
+        "merge_btn": "Batu",
+        "merge_btn_t": "Kolore hau beste kolore baten filamentuan jarri",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -3016,8 +3032,10 @@ TEXTS = {
         "add_color": "+ Szín hozzáadása",
         "grp_merge": "Összevonás ezzel",
         "merge_split": "szétválasztás",
-        "merge_offer": "A(z) {0}. és a(z) {1}. szín egyforma (ugyanaz a szín, ugyanaz a profil).",
+        "merge_offer": "A(z) {0}. és a(z) {1}. szín egyforma (ugyanaz a szín, ugyanaz az anyag).",
         "merge_do": "Összevonás",
+        "merge_btn": "Összevonás",
+        "merge_btn_t": "Ez a szín menjen egy másik szín filamentjére",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3359,8 +3377,10 @@ TEXTS = {
         "add_color": "+ 色を追加",
         "grp_merge": "統合先",
         "merge_split": "分ける",
-        "merge_offer": "色 {0} と {1} は同じです（同じ色、同じプロファイル）。",
+        "merge_offer": "色 {0} と {1} は同じです（同じ色、同じ材料）。",
         "merge_do": "統合する",
+        "merge_btn": "統合",
+        "merge_btn_t": "この色を別の色のフィラメントにまとめる",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3695,8 +3715,10 @@ TEXTS = {
         "add_color": "+ 색 추가",
         "grp_merge": "다음 색과 합치기",
         "merge_split": "나누기",
-        "merge_offer": "{0}번 색과 {1}번 색이 같아요 (같은 색, 같은 프로필).",
+        "merge_offer": "{0}번 색과 {1}번 색이 같아요 (같은 색, 같은 재료).",
         "merge_do": "합치기",
+        "merge_btn": "합치기",
+        "merge_btn_t": "이 색을 다른 색의 필라멘트에 넣기",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -4028,8 +4050,10 @@ TEXTS = {
         "add_color": "+ Pridėti spalvą",
         "grp_merge": "Sujungti su",
         "merge_split": "atskirti",
-        "merge_offer": "{0} ir {1} spalvos vienodos (ta pati spalva, tas pats profilis).",
+        "merge_offer": "{0} ir {1} spalvos vienodos (ta pati spalva, ta pati medžiaga).",
         "merge_do": "Sujungti",
+        "merge_btn": "Sujungti",
+        "merge_btn_t": "Dėti šią spalvą ant kitos spalvos gijos",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4368,8 +4392,10 @@ TEXTS = {
         "add_color": "+ Kleur toevoegen",
         "grp_merge": "Samenvoegen met",
         "merge_split": "splitsen",
-        "merge_offer": "De kleuren {0} en {1} zijn gelijk (zelfde kleur, zelfde profiel).",
+        "merge_offer": "De kleuren {0} en {1} zijn gelijk (zelfde kleur, zelfde materiaal).",
         "merge_do": "Samenvoegen",
+        "merge_btn": "Samenvoegen",
+        "merge_btn_t": "Deze kleur op het filament van een andere kleur zetten",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4710,8 +4736,10 @@ TEXTS = {
         "add_color": "+ Dodaj kolor",
         "grp_merge": "Połącz z",
         "merge_split": "rozdziel",
-        "merge_offer": "Kolory {0} i {1} są takie same (ten sam kolor, ten sam profil).",
+        "merge_offer": "Kolory {0} i {1} są takie same (ten sam kolor, ten sam materiał).",
         "merge_do": "Połącz",
+        "merge_btn": "Połącz",
+        "merge_btn_t": "Przenieś ten kolor na filament innego koloru",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -5047,8 +5075,10 @@ TEXTS = {
         "add_color": "+ Adicionar uma cor",
         "grp_merge": "Juntar com",
         "merge_split": "separar",
-        "merge_offer": "As cores {0} e {1} são iguais (mesma cor, mesmo perfil).",
+        "merge_offer": "As cores {0} e {1} são iguais (mesma cor, mesmo material).",
         "merge_do": "Juntar",
+        "merge_btn": "Juntar",
+        "merge_btn_t": "Colocar esta cor no filamento de outra cor",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5384,8 +5414,10 @@ TEXTS = {
         "add_color": "+ Добавить цвет",
         "grp_merge": "Объединить с",
         "merge_split": "разделить",
-        "merge_offer": "Цвета {0} и {1} одинаковые (тот же цвет, тот же профиль).",
+        "merge_offer": "Цвета {0} и {1} одинаковые (тот же цвет, тот же материал).",
         "merge_do": "Объединить",
+        "merge_btn": "Объединить",
+        "merge_btn_t": "Поставить этот цвет на филамент другого цвета",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5718,8 +5750,10 @@ TEXTS = {
         "add_color": "+ Lägg till en färg",
         "grp_merge": "Slå ihop med",
         "merge_split": "dela upp",
-        "merge_offer": "Färgerna {0} och {1} är likadana (samma färg, samma profil).",
+        "merge_offer": "Färgerna {0} och {1} är likadana (samma färg, samma material).",
         "merge_do": "Slå ihop",
+        "merge_btn": "Slå ihop",
+        "merge_btn_t": "Lägg den här färgen på en annan färgs filament",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -6053,8 +6087,10 @@ TEXTS = {
         "add_color": "+ เพิ่มสี",
         "grp_merge": "รวมกับ",
         "merge_split": "แยก",
-        "merge_offer": "สี {0} และ {1} เหมือนกัน (สีเดียวกัน โปรไฟล์เดียวกัน)",
+        "merge_offer": "สี {0} และ {1} เหมือนกัน (สีเดียวกัน วัสดุเดียวกัน)",
         "merge_do": "รวม",
+        "merge_btn": "รวม",
+        "merge_btn_t": "ใส่สีนี้ในเส้นพลาสติกของสีอื่น",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6374,8 +6410,10 @@ TEXTS = {
         "add_color": "+ Renk ekle",
         "grp_merge": "Şu renkle birleştir",
         "merge_split": "ayır",
-        "merge_offer": "{0} ve {1} numaralı renkler aynı (aynı renk, aynı profil).",
+        "merge_offer": "{0} ve {1} numaralı renkler aynı (aynı renk, aynı malzeme).",
         "merge_do": "Birleştir",
+        "merge_btn": "Birleştir",
+        "merge_btn_t": "Bu rengi başka bir rengin filamentine koy",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6712,8 +6750,10 @@ TEXTS = {
         "add_color": "+ Додати колір",
         "grp_merge": "Об'єднати з",
         "merge_split": "розділити",
-        "merge_offer": "Кольори {0} і {1} однакові (той самий колір, той самий профіль).",
+        "merge_offer": "Кольори {0} і {1} однакові (той самий колір, той самий матеріал).",
         "merge_do": "Об'єднати",
+        "merge_btn": "Об'єднати",
+        "merge_btn_t": "Поставити цей колір на філамент іншого кольору",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -7048,8 +7088,10 @@ TEXTS = {
         "add_color": "+ Thêm màu",
         "grp_merge": "Gộp với",
         "merge_split": "tách ra",
-        "merge_offer": "Màu {0} và {1} giống nhau (cùng màu, cùng profile).",
+        "merge_offer": "Màu {0} và {1} giống nhau (cùng màu, cùng vật liệu).",
         "merge_do": "Gộp lại",
+        "merge_btn": "Gộp",
+        "merge_btn_t": "Đặt màu này vào filament của màu khác",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7381,8 +7423,10 @@ TEXTS = {
         "add_color": "+ 添加颜色",
         "grp_merge": "合并到",
         "merge_split": "拆开",
-        "merge_offer": "颜色 {0} 和 {1} 相同（颜色相同，预设相同）。",
+        "merge_offer": "颜色 {0} 和 {1} 相同（颜色相同，材料相同）。",
         "merge_do": "合并",
+        "merge_btn": "合并",
+        "merge_btn_t": "把这种颜色放到另一种颜色的耗材上",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7700,8 +7744,10 @@ TEXTS = {
         "add_color": "+ 新增顏色",
         "grp_merge": "合併到",
         "merge_split": "拆開",
-        "merge_offer": "顏色 {0} 和 {1} 相同（顏色相同，預設相同）。",
+        "merge_offer": "顏色 {0} 和 {1} 相同（顏色相同，材料相同）。",
         "merge_do": "合併",
+        "merge_btn": "合併",
+        "merge_btn_t": "把這個顏色放到另一個顏色的線材上",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -11832,6 +11878,12 @@ input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swa
 a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
 .tr .cn .mg .dot{width:10px;height:10px;vertical-align:-1px;margin:0 4px 0 1px}
 .notes button.mrg{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
+.prof .mgb{flex:none;width:34px;padding:0;color:var(--muted)}.prof .mgb svg{width:15px;height:15px;flex:none}.prof .mgb span{display:none}
+@media (min-width:1500px){.prof .mgb{width:auto;padding:0 11px}.prof .mgb span{display:inline}}   /* le mot « Fusionner » quand la place le permet */
+.prof .mgb:hover,.prof .mgb.on{color:var(--teal);border-color:var(--teal)}
+.mgc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.mgc .lb{color:var(--muted);font-size:12.5px;margin-right:2px}
+.mgc button{height:30px;padding:0 10px;gap:7px;font-weight:500}.mgc button .dot{width:11px;height:11px}
+.mgc button.mgx{border-color:transparent;color:var(--muted);text-decoration:underline}.mgc button.mgx:hover{color:var(--fg)}
 .changed{color:var(--teal)}
 /* result: 3 steps */
 .gest{display:flex;flex-direction:column;gap:8px}
@@ -12215,11 +12267,11 @@ function freeAt(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
  while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}
  f.slots.forEach(function(s,k){s.n=k+1})}
 /* la ligne from rejoint la ligne to (un seul filament) : le profil et la couleur de to restent */
-function mergeRows(a,f,from,to){var x=f.slots[from],y=f.slots[to];if(!isModel(x)||!isModel(y)||x===y)return;
+function mergeRows(a,f,from,to){var x=f.slots[from],y=f.slots[to];S.mgOpen=null;if(!isModel(x)||!isModel(y)||x===y)return;
  y.src=y.src.concat(x.src);freeAt(a,f,from)}
 function canSplit(a,f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(a.max_filaments||16)}
 /* « separer » : la couleur k d'une ligne fusionnee retrouve sa ligne, avec le profil propose par l'analyse */
-function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];if(!x||k<1)return;
+function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];S.mgOpen=null;if(!x||k<1)return;noOffer(a)[pairKey(sl,x)]=1;
  sl.src=sl.src.filter(function(i){return x.src.indexOf(i)<0});
  var r=copyAtom(x),h=x.home,nx=f.slots.filter(function(s){return!s.extra}).length;
  if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r);
@@ -12227,11 +12279,23 @@ function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];if(!x||k<1)retur
 /* couleurs pareilles : meme profil et couleur presque identique ; [fichier, ligne gardee, ligne a fusionner] */
 function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
  for(var i=0;i<6;i+=2)if(Math.abs(parseInt(c1.substr(i,2),16)-parseInt(c2.substr(i,2),16))>10)return false;return true}
-function twins(a){var out=[];if(a.one_color)return out;
+/* matiere imprimee d'une ligne : celle de son profil, sinon celle du modele */
+function matOf(a,sl){var b=(a.profiles[sl.base]||{}).base;return b&&b!="?"?b:(sl.ftype||"?")}
+/* paires separees a la main : plus proposees pour ce 3MF */
+function pairKey(x,y){return[x.src[0],y.src[0]].sort(function(u,v){return u-v}).join("|")}
+function noOffer(a){if(S.noTok!=a.token){S.noTok=a.token;S.noPairs={}}return S.noPairs}
+function twins(a){var out=[],skip=noOffer(a);if(a.one_color)return out;
  a.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModel(s))rows.push(i)});
   rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
-   if(x.base==y.base&&near(slotCol(a,x),slotCol(a,y))){out.push([fi,i,j]);break}}})});return out}
+   if(matOf(a,x)==matOf(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
 /* « Fusionner avec », au bout de la liste des profils d'une couleur du modele : les autres couleurs du fichier */
+var MERGE_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v3.2c0 1.7 1.2 3 2.9 3.4L8 9.1l2.1-.5C11.8 8.2 13 6.9 13 5.2V2M8 9.1V14M5.6 11.7 8 14l2.4-2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* bouton « Fusionner » d'une couleur du modele (au moins deux couleurs, pas « Tout en une couleur ») et, ouvert,
+   le choix de la couleur qui la prend sur son filament */
+function canMerge(a,f,sl){return!a.one_color&&isModel(sl)&&f.slots.filter(isModel).length>1}
+function mgChooser(a,f,fi,si){var sl=f.slots[si],h='<div class="mgc" role="group" aria-label="'+esc(t("grp_merge"))+'"><span class="lb">'+esc(t("grp_merge"))+'</span>';
+ f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))h+='<button class="mgt" data-mf="'+fi+'" data-ms="'+si+'" data-mt="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc(y.n+" · "+cap1(rowName(f,y)))+'</span></button>'});
+ return h+'<button class="mgx">'+esc(t("cancel"))+'</button></div>'}
 function mergeOpts(a,f,sl){if(a.one_color||!isModel(sl))return"";var o="";
  f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))o+='<option value="m'+j+'">'+esc(y.n+" · "+cap1(rowName(f,y)))+'</option>'});
  return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
@@ -12253,7 +12317,9 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
    var nm=free?t(sl.pad?"pad_name":"extra_name"):sl.merged?t("all_colors",sl.merged):sl.name,sub=free?t(sl.pad?"pad_sub":"extra_sub"):sl.merged?t("all_colors_sub"):[sl.type,sl.preset].filter(Boolean).join(", ");
    h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'" value="'+esc(String(col).slice(0,7))+'" title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
     +'<span class="pl">'+(free?'—':esc(platesOf(ps,sl).join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+mergeOpts(a,f,sl)+'</select>'
-    +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'+warn+'</div></div>'});
+    +(canMerge(a,f,sl)?'<button class="mgb'+(S.mgOpen==fi+":"+si?' on':'')+'" data-mf="'+fi+'" data-ms="'+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+'" aria-expanded="'+(S.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'<span>'+esc(t("merge_btn"))+'</span></button>':'')
+    +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
+    +(S.mgOpen==fi+":"+si&&canMerge(a,f,sl)?mgChooser(a,f,fi,si):'')+warn+'</div></div>'});
   var pk=a.printer&&a.printer.kind&&a.printer.kind!="tools"?"pads_box_":"pads_";   /* tetes de la U1, ou emplacements de ta boite */
   if(pads.length)h+='<div class="muted small" style="margin-top:6px">'+esc(pads.length>1?t(pk+"many",pads.slice(0,-1).join(", "),pads[pads.length-1]):t(pk+"one",pads[0]))+'</div>';
   if(nex)h+='<div class="muted small" style="margin-top:6px">'+esc(t("extras_note"))+'</div>';
@@ -12287,6 +12353,11 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
   if(v.charAt(0)=="m")mergeRows(a,f,si,+v.slice(1));else f.slots[si].base=+v;renderAnalysis(a)}});
  each("button.mrg",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-mj"),+b.getAttribute("data-mi"));renderAnalysis(a)}});
  each("a.split",function(x){x.onclick=function(){splitRow(a,a.files[+x.getAttribute("data-mf")],+x.getAttribute("data-ms"),+x.getAttribute("data-mk"));renderAnalysis(a)}});
+ /* bouton « Fusionner » : ouvre le choix sous la ligne ; une couleur choisie prend celle-ci sur son filament */
+ each("button.mgb",function(b){b.onclick=function(){var k=b.getAttribute("data-mf")+":"+b.getAttribute("data-ms");S.mgOpen=S.mgOpen==k?null:k;S.mgFocus=!!S.mgOpen;renderAnalysis(a)}});
+ each("button.mgt",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-ms"),+b.getAttribute("data-mt"));renderAnalysis(a)}});
+ each("button.mgx",function(b){b.onclick=function(){var k=S.mgOpen;S.mgOpen=null;renderAnalysis(a);var o=k&&document.querySelector('button.mgb[data-mf="'+k.split(":")[0]+'"][data-ms="'+k.split(":")[1]+'"]');if(o)o.focus()}});
+ if(S.mgFocus){S.mgFocus=false;var c=document.querySelector(".mgc button");if(c)c.focus()}
  each("input.pick",function(inp){inp.onchange=function(){var sl=a.files[+inp.getAttribute("data-cf")].slots[+inp.getAttribute("data-cs")],v=inp.value.toUpperCase(),was=sl.pick;delete sl.pick;if(v!=String(slotCol(a,sl)).slice(0,7).toUpperCase())sl.pick=v;else if(!was)return;renderAnalysis(a)}});
  each("button.addc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(f.slots.length>=(a.max_filaments||16))return;
   f.slots.push({n:f.slots.length+1,src:[],extra:true,base:nextBase(a,f),pick:null});renderAnalysis(a)}});
@@ -12374,7 +12445,9 @@ function openSet(){S.memForgot=false;renderMem();$("dlg").classList.remove("hidd
 function closeSet(){$("dlg").classList.add("hidden")}
 $("openSet").onclick=openSet;$("editSet").onclick=openSet;$("dlgClose").onclick=closeSet;$("dlgX").onclick=closeSet;
 $("dlg").onclick=function(e){if(e.target===$("dlg"))closeSet()};
-document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!$("dlg").classList.contains("hidden"))closeSet()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!$("dlg").classList.contains("hidden"))closeSet();
+ else if(e.key=="Escape"&&S.mgOpen&&S.an){var k=S.mgOpen.split(":");S.mgOpen=null;renderAnalysis(S.an);
+  var o=document.querySelector('button.mgb[data-mf="'+k[0]+'"][data-ms="'+k[1]+'"]');if(o)o.focus()}});
 function renderPmode(){each('input[name=pmode]',function(r){r.checked=r.value==S.pmode})}
 /* memoire des choix : profils changes a la main, repris la fois suivante pour la meme couleur */
 function renderMem(){var n=S.choices||0;$("memMsg").textContent=S.memForgot&&!n?t("mem_forgot"):(n?t("mem_count",n):"");$("forget").disabled=!n}
@@ -12386,7 +12459,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
  else if(m.command=="choices"){S.choices=m.n;renderMem()}
- else if(m.command=="analysis"){(m.files||[]).forEach(initAtoms);
+ else if(m.command=="analysis"){(m.files||[]).forEach(initAtoms);S.mgOpen=null;
   if(m.relabel){if(S.an&&S.an.token==m.token){keepBases(S.an,m);renderAnalysis(m,false)}return}
   if(S.skip>0){S.skip--;return}
   S.runTok=null;
@@ -12394,7 +12467,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   if(S.an&&S.an.token==m.token){carryMerges(S.an,m,!!m.kept);if(!m.kept)carryExtras(S.an,m)}
   S.busy=false;S.copied=false;S.res=null;status();renderAnalysis(m,!m.kept);view("an");burpDots(U.mini,modelCols(m));
   if(U.on){u1Set(U.mini,"idle full");eatBurp(m)}else u1Flash(U.mini,"burp",1800)}
- else if(m.command=="plan"){if(S.an&&m.token==S.an.token&&!S.conv&&applyPlan(S.an,m.files)){lastPlan=S.an.token+"|"+JSON.stringify(planOf(S.an));renderAnalysis(S.an)}}
+ else if(m.command=="plan"){if(S.an&&m.token==S.an.token&&!S.conv&&applyPlan(S.an,m.files)){S.mgOpen=null;lastPlan=S.an.token+"|"+JSON.stringify(planOf(S.an));renderAnalysis(S.an)}}
  else if(m.command=="built"){send({command:"write",token:m.token})}
  else if(m.command=="result"){
   if(m.relabel){if(S.res)renderResult(m);return}
@@ -12519,6 +12592,11 @@ body[data-v=drag] .zone{border-color:var(--teal);color:var(--fg);background:var(
 .map button.spl{display:inline;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--teal);font-weight:400;font-size:12px;text-decoration:underline}
 .map button.spl:hover{color:#2bc4b5}
 .notes button.mrg{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
+.map button.mgb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mgb svg{width:14px;height:14px}
+.map button.mgb:hover,.map button.mgb.on{color:var(--teal);border-color:var(--teal)}
+.map .mgc{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 2px 4px;color:var(--muted);font-size:12px}
+.map .mgc button{display:inline-flex;width:auto;height:26px;padding:0 8px;gap:5px;font-size:12px;font-weight:500;border-radius:6px}.map .mgc .dot{width:10px;height:10px}
+.map .mgc button.mgx{border-color:transparent;color:var(--muted);text-decoration:underline;padding:0 4px}.map .mgc button.mgx:hover{color:var(--fg)}
 .map .sup{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:13px;line-height:1.35;cursor:pointer}
 .map .sup input{width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:var(--teal)}
 .map .sup small{display:block;color:var(--muted);font-size:12px}
@@ -12632,9 +12710,9 @@ function freeAtP(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
  if(i<pos)f.slots[i]={src:[],base:padBase(a,i),pick:null,pad:true,extra:false};else f.slots.splice(i,1);
  var min=(pr.kind||"tools")=="tools"?(pr.heads||a.heads||1):1;
  while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}}
-function mergeP(a,f,from,to){var x=f.slots[from],y=f.slots[to];if(!isModelP(x)||!isModelP(y)||x===y)return;y.src=y.src.concat(x.src);freeAtP(a,f,from)}
+function mergeP(a,f,from,to){var x=f.slots[from],y=f.slots[to];P.mgOpen=null;if(!isModelP(x)||!isModelP(y)||x===y)return;y.src=y.src.concat(x.src);freeAtP(a,f,from)}
 function canSplitP(f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(P.an.max_filaments||16)}
-function splitP(fi,si,k){var f=P.files[fi],s=f.slots[si],x=ptsOf(fi,s)[k];if(!x||k<1)return;
+function splitP(fi,si,k){var f=P.files[fi],s=f.slots[si],x=ptsOf(fi,s)[k];P.mgOpen=null;if(!x||k<1)return;noOffer()[pairKey(s,x)]=1;
  s.src=s.src.filter(function(i){return x.src.indexOf(i)<0});
  var r={src:x.src.slice(),base:x.base,pick:null,pad:false,extra:false,merged:0},h=x.home,nx=f.slots.filter(function(z){return!z.extra}).length;
  if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r)}
@@ -12643,10 +12721,20 @@ function mergedCol(fi,s){if(ptsOf(fi,s).length<2)return null;var m=fil(P.an,s.sr
 function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
  for(var i=0;i<6;i+=2)if(Math.abs(parseInt(c1.substr(i,2),16)-parseInt(c2.substr(i,2),16))>10)return false;return true}
 /* couleurs pareilles (meme profil, couleur presque identique) : [fichier, ligne gardee, ligne a fusionner] */
-function twinsP(){var a=P.an,out=[];if(a.one_color)return out;
+/* matiere imprimee : celle du profil, sinon celle du modele ; paires separees a la main plus proposees */
+function matOfP(a,s){var b=(a.profiles[s.base]||{}).base;return b&&b!="?"?b:(fil(a,s.src[0]).base||"?")}
+function pairKey(x,y){return[x.src[0],y.src[0]].sort(function(u,v){return u-v}).join("|")}
+function noOffer(){var a=P.an;if(P.noTok!=a.token){P.noTok=a.token;P.noPairs={}}return P.noPairs}
+function twinsP(){var a=P.an,out=[],skip=noOffer();if(a.one_color)return out;
  P.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModelP(s))rows.push(i)});
   rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
-   if(x.base==y.base&&near(slotCol(a,x),slotCol(a,y))){out.push([fi,i,j]);break}}})});return out}
+   if(matOfP(a,x)==matOfP(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
+var MERGE_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v3.2c0 1.7 1.2 3 2.9 3.4L8 9.1l2.1-.5C11.8 8.2 13 6.9 13 5.2V2M8 9.1V14M5.6 11.7 8 14l2.4-2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* bouton « Fusionner » (comme l'onglet) et, ouvert, le choix de la couleur qui prend celle-ci */
+function canMergeP(fi,s){return!P.an.one_color&&isModelP(s)&&P.files[fi].slots.filter(isModelP).length>1}
+function mgChooserP(fi,si){var a=P.an,f=P.files[fi],s=f.slots[si],h='<div class="mgc" role="group" aria-label="'+esc(t("grp_merge"))+'"><span>'+esc(t("grp_merge"))+'</span>';
+ f.slots.forEach(function(y,j){if(y!==s&&isModelP(y))h+='<button class="mgt" data-f="'+fi+'" data-s="'+si+'" data-t="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</span></button>'});
+ return h+'<button class="mgx" data-f="'+fi+'">'+esc(t("cancel"))+'</button></div>'}
 function mergeOptsP(fi,s){if(P.an.one_color||!isModelP(s))return"";var f=P.files[fi],o="";
  f.slots.forEach(function(y,j){if(y!==s&&isModelP(y))o+='<option value="m'+j+'">'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</option>'});
  return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
@@ -12707,7 +12795,9 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
     +'<span class="nm">'+esc(free?t(s.pad?"pad_name":"extra_name"):s.merged?cap1(t("all_colors",s.merged)):cap1(m.name))+'</span>'
     +(s.pick?'<button class="rst" '+at+si+'" title="'+esc(t(free?"color_reset_prof":"color_reset"))+'" aria-label="'+esc(t(free?"color_reset_prof":"color_reset"))+'">↺</button>':'')
     +'<select '+at+si+'" aria-label="'+esc(t("th_profile"))+' '+n+'">'+profOpts(s.base)+mergeOptsP(fi,s)+'</select>'
+    +(canMergeP(fi,s)?'<button class="mgb'+(P.mgOpen==fi+":"+si?' on':'')+'" '+at+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+' '+n+'" aria-expanded="'+(P.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'</button>':'')
     +(s.extra?'<button class="rmc" '+at+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
+    +(P.mgOpen==fi+":"+si&&canMergeP(fi,s)?mgChooserP(fi,si):'')
     +pt.slice(1).map(function(x,k){var xm=fil(a,x.src[0]);return '<div class="m mg"><span>+</span>'+dot(xm.color)+'<span>'+esc(cap1(xm.name))+'</span>'
      +(canSplitP(f,x)?'<button class="spl" '+at+si+'" data-k="'+(k+1)+'">'+esc(t("merge_split"))+'</button>':'')+'</div>'}).join("")
     +wb.map(function(b){return '<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",b,p.base))+'</span></div>'}).join("")
@@ -12769,9 +12859,9 @@ orca.onMessage(function(m){if(!m||!m.command)return;var c=m.command,v=P.v,mine=!
   else if(mine&&(v=="an"||v=="done")){P.text=m.text;view("conv")}}   /* l'onglet convertit ce que montre le panneau */
  else if(c=="analysis"){
   if(m.relabel){if(mine){P.an=m;if(v=="an")render(true)}return}
-  if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa)carryMergesP(oa,of,m,P.files,!!m.kept);
+  if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa)carryMergesP(oa,of,m,P.files,!!m.kept);P.mgOpen=null;
    P.padsOpen={};P.res=null;P.text="";P.tok=m.token;view("an",!!m.replay||(mine&&v=="an"))}}
- else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;if(v=="an")render(true)}}}
+ else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;P.mgOpen=null;if(v=="an")render(true)}}}
  else if(c=="built"){send({command:"write",token:m.token})}
  else if(c=="result"){
   if(m.relabel){if(P.res){P.res=m;if(v=="done")render(true)}return}
@@ -12796,7 +12886,12 @@ $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  else if(b.classList.contains("rmc")){f.slots.splice(+b.getAttribute("data-s"),1);edited()}
  else if(b.classList.contains("rst")){var s=slotAt(b);if(s){s.pick=null;edited()}}
  else if(b.classList.contains("spl")){splitP(fi,+b.getAttribute("data-s"),+b.getAttribute("data-k"));edited()}
+ else if(b.classList.contains("mgb")){var k=fi+":"+b.getAttribute("data-s");P.mgOpen=P.mgOpen==k?null:k;render(true);var c=P.mgOpen&&document.querySelector("#map .mgc button");if(c)c.focus()}
+ else if(b.classList.contains("mgt")){mergeP(P.an,f,+b.getAttribute("data-s"),+b.getAttribute("data-t"));edited()}
+ else if(b.classList.contains("mgx")){var o=P.mgOpen;P.mgOpen=null;render(true);var ob=o&&document.querySelector('#map button.mgb[data-f="'+o.split(":")[0]+'"][data-s="'+o.split(":")[1]+'"]');if(ob)ob.focus()}
  else if(b.classList.contains("padg")){P.padsOpen[fi]=1;render(true)}});
+document.addEventListener("keydown",function(e){if(e.key!="Escape"||!P.mgOpen||P.v!="an")return;var k=P.mgOpen.split(":");P.mgOpen=null;render(true);
+ var o=document.querySelector('#map button.mgb[data-f="'+k[0]+'"][data-s="'+k[1]+'"]');if(o)o.focus()});
 $("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg");if(!b||P.v!="an"||!P.an)return;var f=P.files[+b.getAttribute("data-f")];
  if(f){mergeP(P.an,f,+b.getAttribute("data-j"),+b.getAttribute("data-i"));edited()}});
 $("copy").onclick=function(){var f=P.res&&P.res.files[0];if(f){copy(f.path);flash($("copy"))}};
