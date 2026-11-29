@@ -1,4 +1,4 @@
-// Rend l'onglet de Mange-3MF dans Chrome avec un faux pont « orca » et des donnees de test,
+// Rend l'onglet de Munch-3MF dans Chrome avec un faux pont « orca » et des donnees de test,
 // verifie chaque ecran et chaque action, puis enregistre les captures de la documentation.
 // Usage : node render_page.js <page.html> <dossier_donnees> <dossier_captures> [chemin_chrome]
 const { chromium } = require('playwright-core');
@@ -341,7 +341,7 @@ const fail = (msg, x) => { console.error(msg, x === undefined ? '' : JSON.string
   const switched = await page.evaluate(() => ({ h2: document.querySelector('#s4 h2').textContent, map: document.querySelector('#s3 h2').textContent, html: document.documentElement.lang,
     sent: window.__sent.slice(-1)[0], options: Array.from(document.querySelectorAll('#lang option')).map(o => o.value), view: document.body.getAttribute('data-v') }));
   if (switched.h2 !== L[other].h_open || switched.map !== L[other].h_map || switched.html !== other || !switched.sent || switched.sent.command !== 'lang'
-      || switched.sent.lang !== other || switched.options.join(',') !== 'auto,fr,en,de,es,it' || switched.view !== 'an') fail('changement de langue incorrect', switched);
+      || switched.sent.lang !== other || switched.options.length !== 24 || switched.options.slice(0, 6).join(',') !== 'auto,fr,en,de,es,it' || switched.view !== 'an') fail('changement de langue incorrect', switched);
   await page.selectOption('#lang', lang0);
 
   // lien Ko-fi : copie, sans quitter l'onglet

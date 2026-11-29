@@ -1,4 +1,4 @@
-// Visuels de Mange-3MF pour Orca Cloud et GitHub (docs/visuals) : pages HTML rendues par Chrome, a partir
+// Visuels de Munch-3MF pour Orca Cloud et GitHub (docs/visuals) : pages HTML rendues par Chrome, a partir
 // des captures de docs/captures (refaites par make_captures.py).
 // Usage : node tests/ui/make_visuals.js [chemin_chrome] [noms,...]   (npm install dans tests/ui ; noms : ne refaire que ces visuels, ex. github_social_preview)
 const { chromium } = require('playwright-core');
@@ -72,7 +72,7 @@ h1,h2,p{margin:0}
 
 function frame(inner, tab) {   // la page dans un onglet d'Orca
   return `<div class="frame"><div class="bar"><span>Prepare</span><span>Preview</span><span>Device</span>
-    <span class="on">${tabIcon(26)}${tab || 'Mange-3MF'}</span></div>${inner}</div>`;
+    <span class="on">${tabIcon(26)}${tab || 'Munch-3MF'}</span></div>${inner}</div>`;
 }
 const FRAME_CSS = `
 .frame{border-radius:16px;overflow:hidden;border:1px solid #2c3747;background:#262629;box-shadow:0 36px 90px rgba(0,0,0,.55)}
@@ -109,10 +109,10 @@ figcaption{margin-top:8px;font-size:24px;font-weight:600;color:#7f8a9a}
 footer{position:absolute;left:120px;right:120px;bottom:70px;display:flex;justify-content:space-between;align-items:baseline;font-size:30px;color:#8f9aab}
 footer b{font-weight:700;color:#22b3a5}
 </style></head><body><div class="canvas">
-<header>${logo(210)}<div><h1>Mange-3MF</h1><p class="tag">Eats any 3MF. Spits out a project for your printer.</p></div></header>
+<header>${logo(210)}<div><h1>Munch-3MF</h1><p class="tag">Eats any 3MF. Spits out a project for your printer.</p></div></header>
 <div class="duel">
   <div class="side before"><h2>Opened as is in Orca</h2><p>4 × Generic ABS, colors 5 to 7 lost</p><div class="spools">${gray}</div></div>
-  <div class="side after"><h2>Converted by Mange-3MF</h2><p>7 colors, 7 filaments, your own settings</p><div class="spools">${col}</div></div>
+  <div class="side after"><h2>Converted by Munch-3MF</h2><p>7 colors, 7 filaments, your own settings</p><div class="spools">${col}</div></div>
 </div>
 <div class="crumbs"><i style="left:6px;top:12px;width:16px;height:14px"></i><i style="left:40px;top:58px;width:11px;height:10px"></i><i style="left:20px;top:250px;width:13px;height:12px"></i><i style="left:48px;top:300px;width:8px;height:8px"></i></div>
 <footer><span>Free plugin for OrcaSlicer 2.5: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 23 languages.</span><b>v${VERSION}</b></footer>
@@ -130,7 +130,7 @@ h1{font-size:92px;line-height:.98;font-weight:800;font-stretch:92%;letter-spacin
 .right{position:absolute;left:720px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:34px}
 ${extraCss || ''}
 </style></head><body><div class="canvas">
-<div class="mark">${logo(46)}Mange-3MF</div>
+<div class="mark">${logo(46)}Munch-3MF</div>
 <div class="text"><h1>${title}</h1><p class="sub">${sub}</p></div>
 <div class="right">${right}</div>
 </div></body></html>`;
@@ -227,7 +227,7 @@ h1{font-size:${big ? 124 : 112}px;line-height:.9;font-weight:800;font-stretch:92
 .gray{opacity:.75;display:flex;gap:${big ? 14 : 12}px}
 .foot{font-size:${big ? 27 : 24}px;color:#8f9aab}
 </style></head><body><div class="canvas"><div class="in">
-<div class="top">${logo(big ? 170 : 150)}<div><h1>Mange-3MF</h1><p class="tag">Eats any 3MF. Spits out a project for your printer.</p></div></div>
+<div class="top">${logo(big ? 170 : 150)}<div><h1>Munch-3MF</h1><p class="tag">Eats any 3MF. Spits out a project for your printer.</p></div></div>
 <div class="row"><div class="gray">${gray}</div><span class="arrow">→</span>${col}</div>
 ${big ? '<p class="foot">Free plugin for OrcaSlicer 2.5:<br>Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic… in 23 languages</p>' : ''}
 </div></div></body></html>`;

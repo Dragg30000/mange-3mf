@@ -1,4 +1,4 @@
-"""Outils communs aux tests de Mange-3MF (sans OrcaSlicer)."""
+"""Outils communs aux tests de Munch-3MF (sans OrcaSlicer)."""
 import json, os, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))

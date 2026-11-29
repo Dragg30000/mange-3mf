@@ -1,7 +1,7 @@
-<p align="center"><img src="docs/visuals/github_banner.png" alt="Mange-3MF: eats any 3MF, spits out a project for your printer" width="100%"></p>
+<p align="center"><img src="docs/visuals/github_banner.png" alt="Munch-3MF: eats any 3MF, spits out a project for your printer" width="100%"></p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Dragg30000/mange-3mf?label=version&color=22b3a5"></a>
+  <a href="../../releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Dragg30000/munch-3mf?label=version&color=22b3a5"></a>
   <img alt="OrcaSlicer 2.5" src="https://img.shields.io/badge/OrcaSlicer-2.5-22b3a5">
   <img alt="Printers: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic and more" src="https://img.shields.io/badge/printers-U1%20%7C%20Bambu%20Lab%20%7C%20Prusa%20%7C%20Flashforge%20%7C%20Creality%20%7C%20Anycubic%20%7C%20%E2%80%A6-1E5BD8">
   <img alt="23 languages, all of Orca's" src="https://img.shields.io/badge/lang-23%20languages%2C%20all%20of%20Orca%E2%80%99s-6A1B9A">
@@ -9,7 +9,9 @@
   <a href="https://ko-fi.com/dragg"><img alt="Buy Dragg a coffee on Ko-fi" src="https://img.shields.io/badge/Ko--fi-buy%20Dragg%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white"></a>
 </p>
 
-<p align="center"><b>Opened a MakerWorld or Printables model in OrcaSlicer and lost the colors, or got the author's printer and filaments?<br>Mange-3MF brings it back for your printer: one filament per color, with your own settings.</b></p>
+<p align="center"><b>Opened a MakerWorld or Printables model in OrcaSlicer and lost the colors, or got the author's printer and filaments?<br>Munch-3MF brings it back for your printer: one filament per color, with your own settings.</b></p>
+
+<p align="center"><sub>Formerly called Mange-3MF.</sub></p>
 
 <p align="center">📖 <a href="GUIDE.md"><b>Full user guide</b></a> &nbsp;·&nbsp; 🇫🇷 <a href="LISEZMOI.md">Mode d'emploi complet en français</a></p>
 
@@ -27,9 +29,9 @@ Open a 3MF made with another slicer or for another printer (Bambu Studio for Mak
 - On a Bambu Lab, Prusa, Flashforge, Anycubic or Elegoo, the author's printer, process and filaments come with the model, and you set everything again by hand.
 - The nozzle and the plate change, and parts can jump to another plate or off the bed.
 
-## ✨ What Mange-3MF does
+## ✨ What Munch-3MF does
 
-It adds a **Mange-3MF** tab to OrcaSlicer, and the U1, our mascot, waits for you beside the plate in Prepare. Open or drop a 3MF and you get a real OrcaSlicer project for your printer:
+It adds a **Munch-3MF** tab to OrcaSlicer, and the U1, our mascot, waits for you beside the plate in Prepare. Open or drop a 3MF and you get a real OrcaSlicer project for your printer:
 
 - 🖨️ **Every printer in Orca**: tool changers and IDEX (Snapmaker U1, Prusa XL, CORE One INDX, Flashforge Creator 5, Snapmaker J1, UltiMaker S5…), one nozzle with a color box (Bambu Lab AMS, Prusa MMU3, Flashforge AD5X IFS, Creality CFS, Anycubic ACE Pro, Qidi Box, Elegoo…), several nozzles (Bambu Lab H2D, H2C, X2D), or a single spool. Your settings are saved per printer: switch between them in one click.
 - 🎨 **Exactly the model's colors**: one file, one filament per color. 7 colors give 7 filaments, nothing split or merged. Each color goes to the head or the box slot whose spool looks most like it.
@@ -53,7 +55,7 @@ It adds a **Mange-3MF** tab to OrcaSlicer, and the U1, our mascot, waits for you
 
 **Install**
 
-- **Orca Cloud** (easiest, with updates): in Orca's **Plugins** window, find "Mange-3MF" in Orca Cloud and subscribe.
+- **Orca Cloud** (easiest, with updates): in Orca's **Plugins** window, find "Munch-3MF" in Orca Cloud and subscribe.
 - **By hand**: download `mange_3mf_any.py` from the [latest release](../../releases/latest), then in Orca: **Plugins › Install a plugin › Install local plugin**. Accept the permissions (your **Downloads** folder, background threads). To update, install the new file the same way.
 
 **Use**
@@ -84,7 +86,7 @@ On a tool changer, Orca keeps at least one filament per head, and it can paint 1
 
 ## 🧪 Status
 
-Beta **0.7.5**: every printer in Orca (Flashforge and many more brands checked with their real Orca profiles), settings saved per printer, purge like Orca, All in one color, all 23 of Orca's languages; checked against the code and profiles of OrcaSlicer 2.5.3. 835 automated checks outside Orca (`python tests/run_all.py`; two sample 3MFs are needed and are not published, see [tests/samples/PROVENANCE.md](tests/samples/PROVENANCE.md)), with the real printer profiles of 76 printers from Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…), plus the tab and the Prepare panel rendered in Chrome (the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). Earlier versions have run in a real Orca 2.5.1 for the U1; for other printers, feedback is welcome. The Bambu Lab H3C and P3C are ready for the day Orca has their profiles (not yet in Orca 2.5.3). Resin (SLA) projects and already-sliced files (`.gcode.3mf`, `.bgcode`) are refused. Full history in [CHANGELOG.md](CHANGELOG.md) (French).
+Beta **0.8.0**: every printer in Orca (Flashforge and many more brands checked with their real Orca profiles), settings saved per printer, purge like Orca, All in one color, all 23 of Orca's languages; checked against the code and profiles of OrcaSlicer 2.5.3. 835 automated checks outside Orca (`python tests/run_all.py`; two sample 3MFs are needed and are not published, see [tests/samples/PROVENANCE.md](tests/samples/PROVENANCE.md)), with the real printer profiles of 76 printers from Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…), plus the tab and the Prepare panel rendered in Chrome (the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). Earlier versions have run in a real Orca 2.5.1 for the U1; for other printers, feedback is welcome. The Bambu Lab H3C and P3C are ready for the day Orca has their profiles (not yet in Orca 2.5.3). Resin (SLA) projects and already-sliced files (`.gcode.3mf`, `.bgcode`) are refused. Full history in [CHANGELOG.md](CHANGELOG.md) (French).
 
 ## 🌍 Translations
 
@@ -96,7 +98,7 @@ Open an [issue](../../issues/new/choose) with your plugin and Orca versions, you
 
 ## ☕ Support
 
-Mange-3MF is free. If it saves you time, you can [buy Dragg a coffee on Ko-fi](https://ko-fi.com/dragg). The **Copy link** button is also at the top of the tab.
+Munch-3MF is free. If it saves you time, you can [buy Dragg a coffee on Ko-fi](https://ko-fi.com/dragg). The **Copy link** button is also at the top of the tab.
 
 ## 🔒 Privacy
 

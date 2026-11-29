@@ -49,7 +49,7 @@ bad = [(lang, k) for lang in langs for k in ("out_plate1", "out_plateN")
 ok(not bad, "noms par plaque « {0} - {2} - mot {1}.3mf » partout (%s)" % bad)
 bad = [(lang, k) for lang in langs for k, v in m.TEXTS[lang].items() if v.count("<b>") != m.TEXTS["en"][k].count("<b>")
        or any(w in m.TEXTS["en"][k] and w not in v and not (w == "Ctrl+O" and "Strg+O" in v)   # clavier allemand
-              for w in ("Mange-3MF", "multiACE", "Ctrl+O", "Dragg"))]
+              for w in ("Munch-3MF", "multiACE", "Ctrl+O", "Dragg"))]
 ok(not bad, "balises <b> et noms propres gardes (%s)" % bad[:5])
 # mots de l'interface d'Orca 2.5.3 dans chaque langue (localization/i18n/<langue>/OrcaSlicer.po, sans « & » ni « (F) ») :
 # onglets Preparer et Apercu, menu Fichier › Ouvrir un projet. Les textes qui les nomment disent les memes mots.

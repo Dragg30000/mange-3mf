@@ -1,7 +1,7 @@
-<p align="center"><img src="docs/visuals/github_banner.png" alt="Mange-3MF : mange n'importe quel 3MF et le recrache en projet pour ton imprimante" width="100%"></p>
+<p align="center"><img src="docs/visuals/github_banner.png" alt="Munch-3MF : mange n'importe quel 3MF et le recrache en projet pour ton imprimante" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/Dragg30000/mange-3mf/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/Dragg30000/mange-3mf?label=version&color=22b3a5"></a>
+  <a href="https://github.com/Dragg30000/munch-3mf/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/Dragg30000/munch-3mf?label=version&color=22b3a5"></a>
   <img alt="OrcaSlicer 2.5" src="https://img.shields.io/badge/OrcaSlicer-2.5-22b3a5">
   <img alt="Imprimantes : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic…" src="https://img.shields.io/badge/imprimantes-U1%20%7C%20Bambu%20Lab%20%7C%20Prusa%20%7C%20Flashforge%20%7C%20Creality%20%7C%20Anycubic%20%7C%20%E2%80%A6-1E5BD8">
   <img alt="23 langues, toutes celles d'Orca" src="https://img.shields.io/badge/langues-23%2C%20toutes%20celles%20d%E2%80%99Orca-6A1B9A">
@@ -9,19 +9,19 @@
   <a href="https://ko-fi.com/dragg"><img alt="Offre un café à Dragg sur Ko-fi" src="https://img.shields.io/badge/Ko--fi-offre%20un%20caf%C3%A9%20%C3%A0%20Dragg-FF5E5B?logo=ko-fi&logoColor=white"></a>
 </p>
 
-# Mange-3MF — plugin OrcaSlicer
+# Munch-3MF — plugin OrcaSlicer
 
 > 🇬🇧 English: [user guide](GUIDE.md) · [overview](README.md)
 
 **Mange n'importe quel 3MF et le recrache en projet OrcaSlicer prêt pour ton imprimante** : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… toutes les imprimantes à filament d'Orca.
 Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer et ses variantes, 3MF de logiciels de CAO : exactement les couleurs du modèle (un filament par couleur), la peinture et les plaques sont gardées, et ce sont **tes** réglages qui sont utilisés.
 
-- Version : **0.7.5** (28/11/2026) — voir [CHANGELOG.md](CHANGELOG.md)
+- Version : **0.8.0** (29/11/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
 - Pour : OrcaSlicer 2.5 (plugins Python), toutes ses imprimantes à filament : changeurs d'outils, une buse avec une boîte à couleurs, plusieurs buses, une seule bobine ([§ 5](#5-toutes-les-imprimantes))
 - Langues : les 23 langues d'Orca, du français au japonais (la langue d'Orca par défaut, au choix dans l'onglet : [§ 4.5](#45-langue-de-longlet))
 - Auteur : Dragg avec son ami Claude — licence GPL-3.0 ([LICENSE](LICENSE))
 - Plugin communautaire, non officiel, sans lien avec Snapmaker, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo ou OrcaSlicer. **À utiliser à tes risques et périls** : vérifie toujours le projet converti avant d'imprimer.
-- Code, versions et bugs : [github.com/Dragg30000/mange-3mf](https://github.com/Dragg30000/mange-3mf)
+- Code, versions et bugs : [github.com/Dragg30000/munch-3mf](https://github.com/Dragg30000/munch-3mf)
 - Le plugin te plaît ? [Offre un café à Dragg sur Ko-fi](https://ko-fi.com/dragg) ☕
 
 ---
@@ -56,7 +56,7 @@ Pourquoi : Orca ne reconnaît comme « ses » projets que les 3MF signés Bambu 
 
 ## 2. Ce que fait le plugin
 
-Mange-3MF ajoute à OrcaSlicer un **onglet « Mange-3MF »**, et un **panneau à côté du plateau** (Préparer et Aperçu) où la U1, la mascotte, réclame les 3MF pas réglés pour ton imprimante ([§ 4.6](#46-la-u1-à-côté-du-plateau)). Il lit le 3MF d'origine **sans passer par l'ouverture d'Orca** et fabrique un vrai projet OrcaSlicer :
+Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à côté du plateau** (Préparer et Aperçu) où la U1, la mascotte, réclame les 3MF pas réglés pour ton imprimante ([§ 4.6](#46-la-u1-à-côté-du-plateau)). Il lit le 3MF d'origine **sans passer par l'ouverture d'Orca** et fabrique un vrai projet OrcaSlicer :
 
 - **toutes les imprimantes d'Orca** : changeur d'outils et IDEX (U1, Prusa XL, CORE One INDX, Flashforge Creator 5, Snapmaker J1…), une buse et une boîte à couleurs (Bambu Lab AMS, Prusa MMU3, Flashforge AD5X avec l'IFS, Creality CFS, Anycubic ACE Pro, Qidi Box, Elegoo…), plusieurs buses (Bambu Lab H2D…), une seule bobine ; tes réglages sont mémorisés par imprimante ([§ 5](#5-toutes-les-imprimantes)) ;
 - **exactement les couleurs du modèle** : un seul fichier avec toutes les plaques et **un filament par couleur** (7 couleurs donnent 7 filaments). Rien n'est découpé en plusieurs fichiers, aucune couleur n'est fusionnée ;
@@ -73,21 +73,21 @@ Mange-3MF ajoute à OrcaSlicer un **onglet « Mange-3MF »**, et un **panneau à
 - **purge** (imprimante à une buse) : calculée d'après les couleurs du projet converti, comme Orca quand tu changes une couleur ;
 - **une seule bobine** : « Tout en une couleur » met toutes les pièces et la peinture sur ton filament.
 
-![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Mange-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
+![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 
 Le fichier converti est écrit à côté de l'original (ou dans le dossier de ton choix), signé du nom de ton imprimante, par exemple `Mon modèle - U1-by-Dragg.3mf` ou `Mon modèle - P1S-by-Dragg.3mf`. Tu l'ouvres ensuite avec **Fichier › Ouvrir un projet (Ctrl+O)** : un plugin Orca ne peut pas ouvrir un projet lui-même.
 
 ## 3. Installation et mise à jour
 
-**Depuis Orca Cloud** (le plus simple, avec les mises à jour) : dans la fenêtre **Plugins** d'Orca, cherche « Mange-3MF » parmi les plugins d'Orca Cloud et abonne-toi.
+**Depuis Orca Cloud** (le plus simple, avec les mises à jour) : dans la fenêtre **Plugins** d'Orca, cherche « Munch-3MF » parmi les plugins d'Orca Cloud et abonne-toi.
 
 **À la main** :
 
-1. Télécharge `mange_3mf_any.py` (dernière version sur [GitHub › Releases](https://github.com/Dragg30000/mange-3mf/releases/latest)). Dans OrcaSlicer, ouvre le menu **Plugins**. Dans la fenêtre Plugins : **Installer un plugin › Installer un plugin local**, puis choisis `mange_3mf_any.py`.
+1. Télécharge `mange_3mf_any.py` (dernière version sur [GitHub › Releases](https://github.com/Dragg30000/munch-3mf/releases/latest)). Dans OrcaSlicer, ouvre le menu **Plugins**. Dans la fenêtre Plugins : **Installer un plugin › Installer un plugin local**, puis choisis `mange_3mf_any.py`.
 2. Orca affiche les droits demandés par le plugin, accepte-les :
    - lire et écrire dans ton dossier **Téléchargements**, pour lister les 3MF téléchargés et y écrire les fichiers convertis ;
    - lancer des **fils d'exécution** : l'analyse et la conversion tournent en arrière-plan pour ne pas figer Orca.
-3. L'onglet **« Mange-3MF »** apparaît au bout de la barre d'onglets, après Préparer, Aperçu, Appareil…
+3. L'onglet **« Munch-3MF »** apparaît au bout de la barre d'onglets, après Préparer, Aperçu, Appareil…
 
 **Mise à jour** (par exemple depuis la 0.1.0) : installe le nouveau fichier de la même façon. Orca prévient que le plugin est déjà installé : choisis d'écraser l'ancien. La 0.1.0 se lançait depuis la fenêtre Plugins (bouton ▶) ; depuis la 0.2.0, c'est un onglet.
 
@@ -97,7 +97,7 @@ Pour un 3MF rangé ailleurs que dans Téléchargements, Orca te demandera l'auto
 
 ### 4.1 Mémoriser tes réglages (une seule fois)
 
-Mets Orca sur ton imprimante et tes réglages habituels : imprimante (buse, High flow / Standard), profil de traitement, type de plaque et tes profils de filament (ceux de tes bobines, dans l'ordre de ta boîte : ce sont les profils proposés pour les couleurs des modèles). Le plus simple : ouvre un de tes projets. Puis, dans l'onglet Mange-3MF, clique **Réglages** en haut de l'onglet (ou **Modifier** à côté de tes réglages), puis **« Mémoriser les réglages actuels d'Orca »**. Le plugin enregistre une copie de ces réglages et s'en sert à chaque conversion.
+Mets Orca sur ton imprimante et tes réglages habituels : imprimante (buse, High flow / Standard), profil de traitement, type de plaque et tes profils de filament (ceux de tes bobines, dans l'ordre de ta boîte : ce sont les profils proposés pour les couleurs des modèles). Le plus simple : ouvre un de tes projets. Puis, dans l'onglet Munch-3MF, clique **Réglages** en haut de l'onglet (ou **Modifier** à côté de tes réglages), puis **« Mémoriser les réglages actuels d'Orca »**. Le plugin enregistre une copie de ces réglages et s'en sert à chaque conversion.
 
 L'accueil de l'onglet les montre comme sur l'imprimante : sur un changeur d'outils, une carte par tête (T1 à T4 sur la U1) avec sa buse et la couleur de sa bobine, les filaments en plus « via multiACE » ; sinon tes bobines reliées à ta buse, ou à tes buses (gauche et droite sur une H2D). Puis l'imprimante, le profil et la plaque.
 
@@ -119,7 +119,7 @@ Toujours dans la fenêtre Réglages, **« Fichiers convertis »** choisit où le
 - ou **glisse un 3MF** sur l'onglet : la U1 dessinée dans « Le 3MF à manger » ouvre la bouche, l'avale, le mâche pendant l'analyse, puis rote les couleurs du modèle (un fichier qui n'est pas un 3MF, elle le recrache). Un clic sur elle ouvre le choix d'un fichier. Un clic pendant le spectacle le coupe ; les animations s'arrêtent si Windows est réglé pour réduire les animations ;
 - ou colle le chemin d'un 3MF sous la U1 (dans l'Explorateur : clic droit sur le fichier › « Copier en tant que chemin d'accès »), puis **Analyser** ;
 - ou **Parcourir…** (glisser-déposer et Parcourir : fichiers jusqu'à 500 Mo ; un gros fichier est lu par morceaux, la page affiche « Lecture de … (3/7) ») ;
-- ou **ouvre-le directement dans Orca** : la U1 apparaît à côté du plateau et propose de le manger ([§ 4.6](#46-la-u1-à-côté-du-plateau)). Si tu as choisi « une notification », c'est une **notification** qui propose « Préparer la conversion dans l'onglet Mange-3MF » : un clic lance l'analyse, et une deuxième notification te dit quand elle est prête. Il ne reste qu'à ouvrir l'onglet (un plugin ne peut pas l'afficher tout seul).
+- ou **ouvre-le directement dans Orca** : la U1 apparaît à côté du plateau et propose de le manger ([§ 4.6](#46-la-u1-à-côté-du-plateau)). Si tu as choisi « une notification », c'est une **notification** qui propose « Préparer la conversion dans l'onglet Munch-3MF » : un clic lance l'analyse, et une deuxième notification te dit quand elle est prête. Il ne reste qu'à ouvrir l'onglet (un plugin ne peut pas l'afficher tout seul).
 
 ![La U1 a faim : « Miam ! Lâche-le… »](docs/captures/4_glouton.png)
 
@@ -237,7 +237,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 7. Limites connues
 
-- **Version 0.7.5** : vérifiée avec le code et les profils d'OrcaSlicer 2.5.3 ; testée hors d'OrcaSlicer, avec les vrais profils de 76 imprimantes d'Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (vrai 3MF MakerWorld, vrai projet PrusaSlicer, projets Bambu Studio, PrusaSlicer, Snapmaker Orca et CAO fabriqués pour les tests, réglages et préréglages façon Orca 2.5.1 avec variantes de buse, faux OrcaSlicer, onglet et panneau rendus dans Chrome en français et en anglais, l'onglet aussi en russe, japonais, chinois, thaï, lituanien et hongrois). Les traductions de la 0.7.2 n'ont pas encore été relues par des gens qui parlent ces langues (les noms des onglets et du menu d'Orca sont ceux de sa traduction depuis la 0.7.3). La 0.4.0 a tourné dans un vrai Orca 2.5.1 (onglet, analyse, noms de profils propres) ; la 0.5.0 aussi (nouvelle interface, analyse, choix des profils), puis le panneau de Préparer. La conversion à plus de 4 filaments, et pour les imprimantes autres que la U1, restent à essayer sur une vraie imprimante : les retours sont bienvenus. Bambu Lab H3C et P3C : prêtes quand Orca aura leurs profils.
+- **Version 0.8.0** : vérifiée avec le code et les profils d'OrcaSlicer 2.5.3 ; testée hors d'OrcaSlicer, avec les vrais profils de 76 imprimantes d'Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (vrai 3MF MakerWorld, vrai projet PrusaSlicer, projets Bambu Studio, PrusaSlicer, Snapmaker Orca et CAO fabriqués pour les tests, réglages et préréglages façon Orca 2.5.1 avec variantes de buse, faux OrcaSlicer, onglet et panneau rendus dans Chrome en français et en anglais, l'onglet aussi en russe, japonais, chinois, thaï, lituanien et hongrois). Les traductions de la 0.7.2 n'ont pas encore été relues par des gens qui parlent ces langues (les noms des onglets et du menu d'Orca sont ceux de sa traduction depuis la 0.7.3). La 0.4.0 a tourné dans un vrai Orca 2.5.1 (onglet, analyse, noms de profils propres) ; la 0.5.0 aussi (nouvelle interface, analyse, choix des profils), puis le panneau de Préparer. La conversion à plus de 4 filaments, et pour les imprimantes autres que la U1, restent à essayer sur une vraie imprimante : les retours sont bienvenus. Bambu Lab H3C et P3C : prêtes quand Orca aura leurs profils.
 - Projets **PrusaSlicer** : les réglages par objet peu courants (peau floue…) ne sont pas repris, une alerte les nomme ; les projets pour imprimante résine (SLA) sont refusés. La conversion PrusaSlicer reste à essayer dans un vrai Orca.
 - Fichiers **déjà tranchés** (`.gcode.3mf`, `.bgcode`) : refusés, ils ne contiennent pas le modèle.
 - **Matières** : si ni tes profils ni ceux d'Orca pour ton imprimante n'ont la matière du modèle, le plugin te prévient mais ne crée pas de profil.
@@ -262,10 +262,10 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 | Le panneau prend trop de place | Change sa taille ou sa place : Orca les garde. Ou choisis **une notification** ou **rien** en bas du panneau. |
 | « projet PrusaSlicer pour une imprimante résine », « déjà tranché » | Voir [§ 7](#7-limites-connues). |
 | Un profil revient tout seul pour une couleur | C'est la mémoire des choix (« ton choix de la dernière fois ») : choisis le bon profil, il sera retenu à la place, ou **Réglages** › « Oublier mes choix de profils ». |
-| L'onglet n'apparaît pas | Vérifie dans la fenêtre Plugins que Mange-3MF est chargé et activé. S'il y a beaucoup d'onglets de plugins, les derniers passent dans le menu ▾ au bout de la barre (le nombre visible se règle dans les préférences d'Orca). |
+| L'onglet n'apparaît pas | Vérifie dans la fenêtre Plugins que Munch-3MF est chargé et activé. S'il y a beaucoup d'onglets de plugins, les derniers passent dans le menu ▾ au bout de la barre (le nombre visible se règle dans les préférences d'Orca). |
 | Noms de profils à rallonge « …(un projet.3mf) » | Ce sont des copies qu'Orca crée quand les réglages d'un projet diffèrent de tes préréglages. Depuis la 0.4.0, le plugin écrit les valeurs de tes préréglages d'Orca : Orca les reconnaît. Pour nettoyer tes réglages mémorisés, ouvre un de tes projets propres (ou choisis tes préréglages dans Orca), puis **Réglages** › « Mémoriser les réglages actuels d'Orca ». |
 | « Dossier introuvable » | Le chemin collé dans **Réglages** › « Fichiers convertis » n'existe pas : vérifie-le (sans guillemets ni nom de fichier au bout). |
-| Couleurs ou pièces bizarres dans le projet converti | Ouvre une [issue sur GitHub](https://github.com/Dragg30000/mange-3mf/issues) avec le lien du modèle (MakerWorld…) et une capture de l'onglet. Le plugin note les erreurs dans `erreurs.log`, dans son dossier de stockage (sous `%APPDATA%\OrcaSlicer\orca_plugins\`). |
+| Couleurs ou pièces bizarres dans le projet converti | Ouvre une [issue sur GitHub](https://github.com/Dragg30000/munch-3mf/issues) avec le lien du modèle (MakerWorld…) et une capture de l'onglet. Le plugin note les erreurs dans `erreurs.log`, dans son dossier de stockage (sous `%APPDATA%\OrcaSlicer\orca_plugins\`). |
 
 ## 9. Contenu du dossier
 
@@ -285,4 +285,4 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 10. Soutenir le projet
 
-Mange-3MF est gratuit. S'il te fait gagner du temps, tu peux offrir un café à Dragg sur **[Ko-fi](https://ko-fi.com/dragg)** ☕ (« Copier le lien » en haut de l'onglet). Les retours aident tout autant : une [issue](https://github.com/Dragg30000/mange-3mf/issues) avec le lien d'un modèle qui se convertit mal, une capture, une idée.
+Munch-3MF est gratuit. S'il te fait gagner du temps, tu peux offrir un café à Dragg sur **[Ko-fi](https://ko-fi.com/dragg)** ☕ (« Copier le lien » en haut de l'onglet). Les retours aident tout autant : une [issue](https://github.com/Dragg30000/munch-3mf/issues) avec le lien d'un modèle qui se convertit mal, une capture, une idée.

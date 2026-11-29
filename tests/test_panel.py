@@ -66,7 +66,7 @@ n_notes = len(st["notes"])
 opened(DRAGON)
 ok(len(st["panels"]) == 1, "panneau cree")
 p = st["panels"][0]
-ok(p.k["dock"] == "right" and p.k["title"] == "Mange-3MF" and p.k["width"] >= 320, "a droite du plateau, titre « Mange-3MF »")
+ok(p.k["dock"] == "right" and p.k["title"] == "Munch-3MF" and p.k["width"] >= 320, "a droite du plateau, titre « Munch-3MF »")
 page = p.k["html"]
 ok('<html lang="fr">' in page and '<template id="u1t">' in page and "orca.postMessage" in page and "dragover" in page
    and '"pn_eat"' in page and "M3D" in page, "page du panneau : la U1 de l'onglet, sa police, glisser-deposer, textes")

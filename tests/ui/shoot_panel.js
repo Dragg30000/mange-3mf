@@ -1,4 +1,4 @@
-// Trois ecrans du panneau de Preparer cote a cote, dans des panneaux comme ceux d'Orca (titre « Mange-3MF », croix) :
+// Trois ecrans du panneau de Preparer cote a cote, dans des panneaux comme ceux d'Orca (titre « Munch-3MF », croix) :
 // la U1 reclame le 3MF, couleurs et profils (une couleur en plus), fichier pret. Pour les modes d'emploi et les visuels.
 // Usage : node shoot_panel.js <panel.html> <dossier_messages> <image_sortie.png> <fr|en> [chemin_chrome]
 const { chromium } = require('playwright-core');
@@ -54,7 +54,7 @@ const W = 340, H = 700;
 .dock .t i{font-style:normal;font-size:15px;color:#BFC1C5}
 .dock img{display:block;width:${W}px;height:${H}px}
 </style></head><body><div class="row" id="row">${imgs.map((src, i) => `<div class="step"><div class="lab"><b>${i + 1}</b>${STEPS[i]}</div>
-<div class="dock"><div class="t"><span>Mange-3MF</span><i>×</i></div><img src="${src}"></div></div>`).join('')}</div></body></html>`;
+<div class="dock"><div class="t"><span>Munch-3MF</span><i>×</i></div><img src="${src}"></div></div>`).join('')}</div></body></html>`;
   const tmp = path.join(os.tmpdir(), 'mange3mf_planche_' + lang + '.html');
   fs.writeFileSync(tmp, html);
   page = await browser.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 });

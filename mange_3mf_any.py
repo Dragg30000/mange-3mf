@@ -2,12 +2,12 @@
 # requires-python = ">=3.12"
 #
 # [tool.orcaslicer.plugin]
-# name = "Mange-3MF (Snapmaker U1)"
+# name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.7.5"
+# version = "0.8.0"
 # ///
-"""Mange-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
+"""Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
 Sources acceptees : projets Bambu Studio (MakerWorld), PrusaSlicer (Printables), Snapmaker Orca,
 OrcaSlicer et ses variantes (Creality, Elegoo, Anycubic...), 3MF sans reglages (avec leurs couleurs,
@@ -29,7 +29,7 @@ Ce que fait la conversion :
   filaments (meme matiere, couleur la plus proche), avec ses reglages Haut debit / Standard ;
 * les couleurs vont si possible dans les cases dont la bobine actuelle est la plus proche.
 
-L'interface est un onglet « Mange-3MF » d'Orca, dans les 23 langues d'Orca (francais, anglais, allemand,
+L'interface est un onglet « Munch-3MF » d'Orca, dans les 23 langues d'Orca (francais, anglais, allemand,
 espagnol, italien, chinois, japonais, coreen, russe, polonais, portugais...) : langue d'Orca, ou au choix dans
 l'onglet ; tous les textes sont dans TEXTS. Quand Orca ouvre un 3MF pas regle pour
 ton imprimante, la U1 (la mascotte) apparait aussi dans un panneau a cote du plateau (Preparer et Apercu) : elle le mange, propose
@@ -58,8 +58,8 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.7.5"
-PLUGIN_NAME = "Mange-3MF"
+VERSION = "0.8.0"
+PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
 
@@ -398,7 +398,7 @@ TEXTS = {
         "pn_later": "Pas maintenant",
         "pn_offer_hint": "Tu pourras changer les profils et ajouter des couleurs avant de convertir.",
         "pn_chew": "Je mâche…",
-        "pn_an_hint": "Clique une pastille pour changer la couleur. Tout se règle aussi dans l'onglet Mange-3MF.",
+        "pn_an_hint": "Clique une pastille pour changer la couleur. Tout se règle aussi dans l'onglet Munch-3MF.",
         "pn_pads_edit": "Choisir le filament de ces cases",
         "pn_pads": "cases libres",
         "pn_keep_1": "ta bobine",
@@ -420,7 +420,7 @@ TEXTS = {
         "pn_opt_notif": "une notification",
         "pn_opt_off": "rien",
         "pn_bye": "D'accord, je me cache.",
-        "pn_bye2": "Pour me remettre : onglet Mange-3MF, Réglages.",
+        "pn_bye2": "Pour me remettre : onglet Munch-3MF, Réglages.",
         # --- messages du plugin
         "when_saved": "mémorisés le {0:02d}/{1:02d} à {3:02d}:{4:02d}",
         "cap_saved": "Réglages de ta {0} mémorisés.",
@@ -474,9 +474,9 @@ TEXTS = {
         "err_convert": "Conversion impossible : {0}",
         "err_storage": "dossier de stockage du plugin indisponible",
         "n_foreign": "« {0} » vient de {1}{2} : couleurs et réglages pas adaptés à ta {3}.",
-        "n_link": "Préparer la conversion dans l'onglet Mange-3MF",
-        "n_ready": "Conversion de « {0} » prête : ouvre l'onglet Mange-3MF.",
-        "n_error": "Mange-3MF : {0}",
+        "n_link": "Préparer la conversion dans l'onglet Munch-3MF",
+        "n_ready": "Conversion de « {0} » prête : ouvre l'onglet Munch-3MF.",
+        "n_error": "Munch-3MF : {0}",
         # --- noms de couleurs
         "col_black": "noir",
         "col_white": "blanc",
@@ -735,7 +735,7 @@ TEXTS = {
         "pn_later": "Not now",
         "pn_offer_hint": "You can change the profiles and add colors before converting.",
         "pn_chew": "Chewing…",
-        "pn_an_hint": "Click a dot to change the color. Everything can also be set in the Mange-3MF tab.",
+        "pn_an_hint": "Click a dot to change the color. Everything can also be set in the Munch-3MF tab.",
         "pn_pads_edit": "Choose the filament for these slots",
         "pn_pads": "free slots",
         "pn_keep_1": "your spool",
@@ -757,7 +757,7 @@ TEXTS = {
         "pn_opt_notif": "a notification",
         "pn_opt_off": "nothing",
         "pn_bye": "OK, I'll hide.",
-        "pn_bye2": "To bring me back: Mange-3MF tab, Settings.",
+        "pn_bye2": "To bring me back: Munch-3MF tab, Settings.",
         # --- plugin messages
         "when_saved": "saved {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
         "cap_saved": "Settings for your {0} saved.",
@@ -811,9 +811,9 @@ TEXTS = {
         "err_convert": "Conversion failed: {0}",
         "err_storage": "plugin storage folder unavailable",
         "n_foreign": "“{0}” comes from {1}{2}: colors and settings are not set up for your {3}.",
-        "n_link": "Prepare the conversion in the Mange-3MF tab",
-        "n_ready": "Conversion of “{0}” is ready: open the Mange-3MF tab.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Prepare the conversion in the Munch-3MF tab",
+        "n_ready": "Conversion of “{0}” is ready: open the Munch-3MF tab.",
+        "n_error": "Munch-3MF: {0}",
         # --- color names
         "col_black": "black",
         "col_white": "white",
@@ -1067,7 +1067,7 @@ TEXTS = {
         "pn_later": "Nicht jetzt",
         "pn_offer_hint": "Du kannst die Profile ändern und Farben hinzufügen, bevor du umwandelst.",
         "pn_chew": "Kaue…",
-        "pn_an_hint": "Klick auf einen Punkt, um die Farbe zu ändern. Alles lässt sich auch im Tab Mange-3MF "
+        "pn_an_hint": "Klick auf einen Punkt, um die Farbe zu ändern. Alles lässt sich auch im Tab Munch-3MF "
                       "einstellen.",
         "pn_pads_edit": "Filament für diese Slots wählen",
         "pn_pads": "freie Slots",
@@ -1090,7 +1090,7 @@ TEXTS = {
         "pn_opt_notif": "eine Benachrichtigung",
         "pn_opt_off": "nichts",
         "pn_bye": "Okay, ich verstecke mich.",
-        "pn_bye2": "Um mich zurückzuholen: Tab Mange-3MF, Einstellungen.",
+        "pn_bye2": "Um mich zurückzuholen: Tab Munch-3MF, Einstellungen.",
         "when_saved": "gespeichert am {0:02d}.{1:02d}. um {3:02d}:{4:02d}",
         "cap_saved": "Einstellungen deiner {0} gespeichert.",
         "cap_current": "Aktuelle Einstellungen für die Umwandlung gespeichert.",
@@ -1143,9 +1143,9 @@ TEXTS = {
         "err_convert": "Umwandlung fehlgeschlagen: {0}",
         "err_storage": "Speicherordner des Plugins nicht verfügbar",
         "n_foreign": "„{0}“ – {1}{2}: Farben und Einstellungen passen nicht zu deiner {3}.",
-        "n_link": "Umwandlung im Tab Mange-3MF vorbereiten",
-        "n_ready": "Die Umwandlung von „{0}“ ist bereit: Öffne den Tab Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Umwandlung im Tab Munch-3MF vorbereiten",
+        "n_ready": "Die Umwandlung von „{0}“ ist bereit: Öffne den Tab Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "Schwarz",
         "col_white": "Weiß",
         "col_lightgrey": "Hellgrau",
@@ -1402,7 +1402,7 @@ TEXTS = {
         "pn_offer_hint": "Puedes cambiar los perfiles y añadir colores antes de convertir.",
         "pn_chew": "Masticando…",
         "pn_an_hint": "Haz clic en un punto para cambiar el color. Todo se puede ajustar también en la "
-                      "pestaña Mange-3MF.",
+                      "pestaña Munch-3MF.",
         "pn_pads_edit": "Elige el filamento de estas ranuras",
         "pn_pads": "ranuras libres",
         "pn_keep_1": "tu bobina",
@@ -1424,7 +1424,7 @@ TEXTS = {
         "pn_opt_notif": "una notificación",
         "pn_opt_off": "nada",
         "pn_bye": "Vale, me escondo.",
-        "pn_bye2": "Para traerme de vuelta: pestaña Mange-3MF, Ajustes.",
+        "pn_bye2": "Para traerme de vuelta: pestaña Munch-3MF, Ajustes.",
         "when_saved": "guardados el {0:02d}/{1:02d} a las {3:02d}:{4:02d}",
         "cap_saved": "Ajustes de tu {0} guardados.",
         "cap_current": "Ajustes actuales guardados para la conversión.",
@@ -1477,9 +1477,9 @@ TEXTS = {
         "err_convert": "La conversión falló: {0}",
         "err_storage": "carpeta de datos del plugin no disponible",
         "n_foreign": "“{0}” viene de {1}{2}: colores y ajustes no adaptados a tu {3}.",
-        "n_link": "Preparar la conversión en la pestaña Mange-3MF",
-        "n_ready": "La conversión de “{0}” está lista: abre la pestaña Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Preparar la conversión en la pestaña Munch-3MF",
+        "n_ready": "La conversión de “{0}” está lista: abre la pestaña Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "negro",
         "col_white": "blanco",
         "col_lightgrey": "gris claro",
@@ -1735,7 +1735,7 @@ TEXTS = {
         "pn_later": "Non ora",
         "pn_offer_hint": "Puoi cambiare i profili e aggiungere colori prima di convertire.",
         "pn_chew": "Mastico…",
-        "pn_an_hint": "Clicca su un punto per cambiare il colore. Tutto si può impostare anche nella scheda Mange-3MF.",
+        "pn_an_hint": "Clicca su un punto per cambiare il colore. Tutto si può impostare anche nella scheda Munch-3MF.",
         "pn_pads_edit": "Scegli il filamento per questi slot",
         "pn_pads": "slot liberi",
         "pn_keep_1": "la tua bobina",
@@ -1757,7 +1757,7 @@ TEXTS = {
         "pn_opt_notif": "una notifica",
         "pn_opt_off": "niente",
         "pn_bye": "Ok, mi nascondo.",
-        "pn_bye2": "Per riportarmi: scheda Mange-3MF, Impostazioni.",
+        "pn_bye2": "Per riportarmi: scheda Munch-3MF, Impostazioni.",
         "when_saved": "salvate il {0:02d}/{1:02d} alle {3:02d}:{4:02d}",
         "cap_saved": "Impostazioni della tua {0} salvate.",
         "cap_current": "Impostazioni attuali salvate per la conversione.",
@@ -1809,9 +1809,9 @@ TEXTS = {
         "err_convert": "Conversione non riuscita: {0}",
         "err_storage": "cartella dati del plugin non disponibile",
         "n_foreign": "“{0}” viene da {1}{2}: colori e impostazioni non adatti alla tua {3}.",
-        "n_link": "Prepara la conversione nella scheda Mange-3MF",
-        "n_ready": "La conversione di “{0}” è pronta: apri la scheda Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Prepara la conversione nella scheda Munch-3MF",
+        "n_ready": "La conversione di “{0}” è pronta: apri la scheda Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "nero",
         "col_white": "bianco",
         "col_lightgrey": "grigio chiaro",
@@ -2069,7 +2069,7 @@ TEXTS = {
         "pn_offer_hint": "Pots canviar els perfils i afegir colors abans de convertir.",
         "pn_chew": "Mastegant…",
         "pn_an_hint": "Fes clic en un punt per canviar el color. També es pot configurar tot a la pestanya "
-                      "Mange-3MF.",
+                      "Munch-3MF.",
         "pn_pads_edit": "Tria el filament d'aquestes ranures",
         "pn_pads": "ranures lliures",
         "pn_keep_1": "la teva bobina",
@@ -2091,7 +2091,7 @@ TEXTS = {
         "pn_opt_notif": "una notificació",
         "pn_opt_off": "res",
         "pn_bye": "D'acord, m'amago.",
-        "pn_bye2": "Per tornar a veure'm: pestanya Mange-3MF, Configuració.",
+        "pn_bye2": "Per tornar a veure'm: pestanya Munch-3MF, Configuració.",
         "when_saved": "desada el {0:02d}/{1:02d} a les {3:02d}:{4:02d}",
         "cap_saved": "Configuració de la teva {0} desada.",
         "cap_current": "Configuració actual desada per a la conversió.",
@@ -2145,9 +2145,9 @@ TEXTS = {
         "err_storage": "la carpeta d'emmagatzematge del connector no està disponible",
         "n_foreign": "Origen de «{0}»: {1}{2}. Els colors i la configuració no estan preparats per a la teva "
                      "{3}.",
-        "n_link": "Prepara la conversió a la pestanya Mange-3MF",
-        "n_ready": "La conversió de «{0}» està a punt: obre la pestanya Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Prepara la conversió a la pestanya Munch-3MF",
+        "n_ready": "La conversió de «{0}» està a punt: obre la pestanya Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "negre",
         "col_white": "blanc",
         "col_lightgrey": "gris clar",
@@ -2406,7 +2406,7 @@ TEXTS = {
         "pn_later": "Teď ne",
         "pn_offer_hint": "Před převodem můžeš změnit profily a přidat barvy.",
         "pn_chew": "Žvýkám…",
-        "pn_an_hint": "Klikni na tečku a změň barvu. Všechno se dá nastavit i v kartě Mange-3MF.",
+        "pn_an_hint": "Klikni na tečku a změň barvu. Všechno se dá nastavit i v kartě Munch-3MF.",
         "pn_pads_edit": "Vyber filament pro tato místa",
         "pn_pads": "volná místa",
         "pn_keep_1": "tvoje cívka",
@@ -2428,7 +2428,7 @@ TEXTS = {
         "pn_opt_notif": "oznámení",
         "pn_opt_off": "nic",
         "pn_bye": "Dobře, schovám se.",
-        "pn_bye2": "Jak mě vrátit: karta Mange-3MF, Nastavení.",
+        "pn_bye2": "Jak mě vrátit: karta Munch-3MF, Nastavení.",
         "when_saved": "uloženo {0:02d}.{1:02d}. v {3:02d}:{4:02d}",
         "cap_saved": "Nastavení tvé {0} uloženo.",
         "cap_current": "Aktuální nastavení uloženo pro převod.",
@@ -2481,9 +2481,9 @@ TEXTS = {
         "err_convert": "Převod selhal: {0}",
         "err_storage": "složka úložiště pluginu není dostupná",
         "n_foreign": "„{0}“ pochází z {1}{2}: barvy a nastavení nejsou upravené pro tvou {3}.",
-        "n_link": "Připravit převod v kartě Mange-3MF",
-        "n_ready": "Převod „{0}“ je připravený: otevři kartu Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Připravit převod v kartě Munch-3MF",
+        "n_ready": "Převod „{0}“ je připravený: otevři kartu Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "černá",
         "col_white": "bílá",
         "col_lightgrey": "světle šedá",
@@ -2740,7 +2740,7 @@ TEXTS = {
         "pn_later": "Orain ez",
         "pn_offer_hint": "Bihurtu aurretik profilak aldatu eta koloreak gehi ditzakezu.",
         "pn_chew": "Murtxikatzen…",
-        "pn_an_hint": "Egin klik puntu batean kolorea aldatzeko. Dena Mange-3MF fitxan ere ezar daiteke.",
+        "pn_an_hint": "Egin klik puntu batean kolorea aldatzeko. Dena Munch-3MF fitxan ere ezar daiteke.",
         "pn_pads_edit": "Aukeratu arteka hauetarako filamentua",
         "pn_pads": "arteka libreak",
         "pn_keep_1": "zure bobina",
@@ -2762,7 +2762,7 @@ TEXTS = {
         "pn_opt_notif": "jakinarazpen bat",
         "pn_opt_off": "ezer ez",
         "pn_bye": "Ados, ezkutatu egingo naiz.",
-        "pn_bye2": "Berriro ekartzeko: Mange-3MF fitxa, Ezarpenak.",
+        "pn_bye2": "Berriro ekartzeko: Munch-3MF fitxa, Ezarpenak.",
         "when_saved": "gordeta: {1:02d}/{0:02d}, {3:02d}:{4:02d}",
         "cap_saved": "Zure {0} inprimagailuaren ezarpenak gordeta.",
         "cap_current": "Uneko ezarpenak gordeta bihurketarako.",
@@ -2817,9 +2817,9 @@ TEXTS = {
         "err_storage": "pluginaren biltegiratze-karpeta ez dago erabilgarri",
         "n_foreign": "«{0}»: jatorria {1}{2}. Koloreak eta ezarpenak ez daude zure {3} inprimagailurako "
                      "prestatuta.",
-        "n_link": "Prestatu bihurketa Mange-3MF fitxan",
-        "n_ready": "«{0}» fitxategiaren bihurketa prest dago: ireki Mange-3MF fitxa.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Prestatu bihurketa Munch-3MF fitxan",
+        "n_ready": "«{0}» fitxategiaren bihurketa prest dago: ireki Munch-3MF fitxa.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "beltza",
         "col_white": "zuria",
         "col_lightgrey": "gris argia",
@@ -3083,7 +3083,7 @@ TEXTS = {
         "pn_later": "Most nem",
         "pn_offer_hint": "Átalakítás előtt módosíthatod a profilokat, és színeket adhatsz hozzá.",
         "pn_chew": "Rágom…",
-        "pn_an_hint": "Kattints egy pöttyre a szín módosításához. Minden a Mange-3MF lapon is beállítható.",
+        "pn_an_hint": "Kattints egy pöttyre a szín módosításához. Minden a Munch-3MF lapon is beállítható.",
         "pn_pads_edit": "Válassz filamentet ezekhez a helyekhez",
         "pn_pads": "szabad helyek",
         "pn_keep_1": "a tekercsed",
@@ -3105,7 +3105,7 @@ TEXTS = {
         "pn_opt_notif": "egy értesítés",
         "pn_opt_off": "semmi",
         "pn_bye": "Rendben, elbújok.",
-        "pn_bye2": "Hogy visszahozz: Mange-3MF lap, Beállítások.",
+        "pn_bye2": "Hogy visszahozz: Munch-3MF lap, Beállítások.",
         "when_saved": "mentve: {2:04d}. {1:02d}. {0:02d}. {3:02d}:{4:02d}",
         "cap_saved": "A(z) {0} nyomtatód beállításai elmentve.",
         "cap_current": "A jelenlegi beállítások elmentve az átalakításhoz.",
@@ -3160,9 +3160,9 @@ TEXTS = {
         "err_storage": "a bővítmény tárolómappája nem érhető el",
         "n_foreign": "„{0}” forrása: {1}{2}. A színek és a beállítások nincsenek a(z) {3} nyomtatódhoz "
                      "igazítva.",
-        "n_link": "Az átalakítás előkészítése a Mange-3MF lapon",
-        "n_ready": "„{0}” átalakítása kész: nyisd meg a Mange-3MF lapot.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Az átalakítás előkészítése a Munch-3MF lapon",
+        "n_ready": "„{0}” átalakítása kész: nyisd meg a Munch-3MF lapot.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "fekete",
         "col_white": "fehér",
         "col_lightgrey": "világosszürke",
@@ -3421,7 +3421,7 @@ TEXTS = {
         "pn_later": "今はしない",
         "pn_offer_hint": "変換の前にプロファイルを変えたり色を追加したりできます。",
         "pn_chew": "もぐもぐ…",
-        "pn_an_hint": "点をクリックすると色を変更できます。すべて Mange-3MF タブでも設定できます。",
+        "pn_an_hint": "点をクリックすると色を変更できます。すべて Munch-3MF タブでも設定できます。",
         "pn_pads_edit": "これらのスロットのフィラメントを選択",
         "pn_pads": "空きスロット",
         "pn_keep_1": "あなたのスプール",
@@ -3443,7 +3443,7 @@ TEXTS = {
         "pn_opt_notif": "通知",
         "pn_opt_off": "何もしない",
         "pn_bye": "わかった、隠れるね。",
-        "pn_bye2": "呼び戻すには：Mange-3MF タブ、設定。",
+        "pn_bye2": "呼び戻すには：Munch-3MF タブ、設定。",
         "when_saved": "{2:04d}/{1:02d}/{0:02d} {3:02d}:{4:02d} に保存",
         "cap_saved": "あなたの {0} の設定を保存しました。",
         "cap_current": "現在の設定を変換用に保存しました。",
@@ -3496,9 +3496,9 @@ TEXTS = {
         "err_convert": "変換に失敗しました：{0}",
         "err_storage": "プラグインの保存フォルダーが使えません",
         "n_foreign": "「{0}」は {1}{2} から来たファイルです：色と設定があなたの {3} 用になっていません。",
-        "n_link": "Mange-3MF タブで変換を準備",
-        "n_ready": "「{0}」の変換の準備ができました：Mange-3MF タブを開いてください。",
-        "n_error": "Mange-3MF：{0}",
+        "n_link": "Munch-3MF タブで変換を準備",
+        "n_ready": "「{0}」の変換の準備ができました：Munch-3MF タブを開いてください。",
+        "n_error": "Munch-3MF：{0}",
         "col_black": "黒",
         "col_white": "白",
         "col_lightgrey": "ライトグレー",
@@ -3752,7 +3752,7 @@ TEXTS = {
         "pn_later": "나중에",
         "pn_offer_hint": "변환하기 전에 프로필을 바꾸고 색을 추가할 수 있어요.",
         "pn_chew": "냠냠 씹는 중…",
-        "pn_an_hint": "점을 클릭하면 색을 바꿀 수 있어요. 모든 것은 Mange-3MF 탭에서도 설정할 수 있어요.",
+        "pn_an_hint": "점을 클릭하면 색을 바꿀 수 있어요. 모든 것은 Munch-3MF 탭에서도 설정할 수 있어요.",
         "pn_pads_edit": "이 슬롯들의 필라멘트 고르기",
         "pn_pads": "빈 슬롯",
         "pn_keep_1": "내 스풀",
@@ -3774,7 +3774,7 @@ TEXTS = {
         "pn_opt_notif": "알림",
         "pn_opt_off": "아무것도 안 함",
         "pn_bye": "알겠어요, 숨을게요.",
-        "pn_bye2": "다시 부르려면: Mange-3MF 탭, 설정.",
+        "pn_bye2": "다시 부르려면: Munch-3MF 탭, 설정.",
         "when_saved": "{2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}에 저장됨",
         "cap_saved": "내 {0}의 설정을 저장했습니다.",
         "cap_current": "현재 설정을 변환용으로 저장했습니다.",
@@ -3827,9 +3827,9 @@ TEXTS = {
         "err_convert": "변환 실패: {0}",
         "err_storage": "플러그인 저장 폴더를 쓸 수 없습니다",
         "n_foreign": "“{0}”은(는) {1}{2}에서 왔습니다: 색과 설정이 내 {3}에 맞지 않습니다.",
-        "n_link": "Mange-3MF 탭에서 변환 준비",
-        "n_ready": "“{0}” 변환이 준비됐습니다: Mange-3MF 탭을 여세요.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Munch-3MF 탭에서 변환 준비",
+        "n_ready": "“{0}” 변환이 준비됐습니다: Munch-3MF 탭을 여세요.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "검정",
         "col_white": "흰색",
         "col_lightgrey": "연회색",
@@ -4083,7 +4083,7 @@ TEXTS = {
         "pn_later": "Ne dabar",
         "pn_offer_hint": "Prieš konvertuodamas gali pakeisti profilius ir pridėti spalvų.",
         "pn_chew": "Kramtau…",
-        "pn_an_hint": "Spustelėk tašką, kad pakeistum spalvą. Viską galima nustatyti ir Mange-3MF skirtuke.",
+        "pn_an_hint": "Spustelėk tašką, kad pakeistum spalvą. Viską galima nustatyti ir Munch-3MF skirtuke.",
         "pn_pads_edit": "Pasirink giją šiems lizdams",
         "pn_pads": "laisvi lizdai",
         "pn_keep_1": "tavo ritė",
@@ -4105,7 +4105,7 @@ TEXTS = {
         "pn_opt_notif": "pranešimas",
         "pn_opt_off": "nieko",
         "pn_bye": "Gerai, pasislėpsiu.",
-        "pn_bye2": "Kad mane grąžintum: Mange-3MF skirtukas, Nustatymai.",
+        "pn_bye2": "Kad mane grąžintum: Munch-3MF skirtukas, Nustatymai.",
         "when_saved": "įrašyta {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
         "cap_saved": "Spausdintuvo {0} nustatymai įrašyti.",
         "cap_current": "Dabartiniai nustatymai įrašyti konvertavimui.",
@@ -4158,9 +4158,9 @@ TEXTS = {
         "err_convert": "Konvertuoti nepavyko: {0}",
         "err_storage": "papildinio saugyklos aplankas nepasiekiamas",
         "n_foreign": "„{0}“ kilmė: {1}{2}. Spalvos ir nustatymai nepritaikyti tavo spausdintuvui {3}.",
-        "n_link": "Paruošk konvertavimą Mange-3MF skirtuke",
-        "n_ready": "„{0}“ konvertavimas paruoštas: atidaryk Mange-3MF skirtuką.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Paruošk konvertavimą Munch-3MF skirtuke",
+        "n_ready": "„{0}“ konvertavimas paruoštas: atidaryk Munch-3MF skirtuką.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "juoda",
         "col_white": "balta",
         "col_lightgrey": "šviesiai pilka",
@@ -4420,7 +4420,7 @@ TEXTS = {
         "pn_later": "Niet nu",
         "pn_offer_hint": "Je kunt de profielen wijzigen en kleuren toevoegen voor het converteren.",
         "pn_chew": "Kauwen…",
-        "pn_an_hint": "Klik op een bolletje om de kleur te wijzigen. Alles kan ook in het tabblad Mange-3MF.",
+        "pn_an_hint": "Klik op een bolletje om de kleur te wijzigen. Alles kan ook in het tabblad Munch-3MF.",
         "pn_pads_edit": "Kies het filament voor deze plekken",
         "pn_pads": "vrije plekken",
         "pn_keep_1": "je spoel",
@@ -4442,7 +4442,7 @@ TEXTS = {
         "pn_opt_notif": "een melding",
         "pn_opt_off": "niets",
         "pn_bye": "Oké, ik verstop me.",
-        "pn_bye2": "Om me terug te halen: tabblad Mange-3MF, Instellingen.",
+        "pn_bye2": "Om me terug te halen: tabblad Munch-3MF, Instellingen.",
         "when_saved": "opgeslagen op {0:02d}-{1:02d} om {3:02d}:{4:02d}",
         "cap_saved": "Instellingen voor je {0} opgeslagen.",
         "cap_current": "Huidige instellingen opgeslagen voor de conversie.",
@@ -4495,9 +4495,9 @@ TEXTS = {
         "err_convert": "Conversie mislukt: {0}",
         "err_storage": "opslagmap van de plugin niet beschikbaar",
         "n_foreign": "“{0}” komt uit {1}{2}: kleuren en instellingen zijn niet ingesteld voor je {3}.",
-        "n_link": "De conversie voorbereiden in het tabblad Mange-3MF",
-        "n_ready": "De conversie van “{0}” is klaar: open het tabblad Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "De conversie voorbereiden in het tabblad Munch-3MF",
+        "n_ready": "De conversie van “{0}” is klaar: open het tabblad Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "zwart",
         "col_white": "wit",
         "col_lightgrey": "lichtgrijs",
@@ -4756,7 +4756,7 @@ TEXTS = {
         "pn_later": "Nie teraz",
         "pn_offer_hint": "Przed konwersją możesz zmienić profile i dodać kolory.",
         "pn_chew": "Przeżuwam…",
-        "pn_an_hint": "Kliknij kropkę, żeby zmienić kolor. Wszystko można też ustawić w karcie Mange-3MF.",
+        "pn_an_hint": "Kliknij kropkę, żeby zmienić kolor. Wszystko można też ustawić w karcie Munch-3MF.",
         "pn_pads_edit": "Wybierz filament dla tych miejsc",
         "pn_pads": "wolne miejsca",
         "pn_keep_1": "twoja szpula",
@@ -4778,7 +4778,7 @@ TEXTS = {
         "pn_opt_notif": "powiadomienie",
         "pn_opt_off": "nic",
         "pn_bye": "Dobrze, chowam się.",
-        "pn_bye2": "Żeby mnie przywrócić: karta Mange-3MF, Ustawienia.",
+        "pn_bye2": "Żeby mnie przywrócić: karta Munch-3MF, Ustawienia.",
         "when_saved": "zapisane {0:02d}.{1:02d}. o {3:02d}:{4:02d}",
         "cap_saved": "Ustawienia twojej {0} zapisane.",
         "cap_current": "Bieżące ustawienia zapisane do konwersji.",
@@ -4830,9 +4830,9 @@ TEXTS = {
         "err_convert": "Konwersja się nie udała: {0}",
         "err_storage": "folder danych wtyczki niedostępny",
         "n_foreign": "„{0}” pochodzi z {1}{2}: kolory i ustawienia nie są dopasowane do twojej {3}.",
-        "n_link": "Przygotuj konwersję w karcie Mange-3MF",
-        "n_ready": "Konwersja „{0}” gotowa: otwórz kartę Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Przygotuj konwersję w karcie Munch-3MF",
+        "n_ready": "Konwersja „{0}” gotowa: otwórz kartę Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "czarny",
         "col_white": "biały",
         "col_lightgrey": "jasnoszary",
@@ -5088,7 +5088,7 @@ TEXTS = {
         "pn_later": "Agora não",
         "pn_offer_hint": "Você pode mudar os perfis e adicionar cores antes de converter.",
         "pn_chew": "Mastigando…",
-        "pn_an_hint": "Clique num ponto para mudar a cor. Tudo também pode ser ajustado na aba Mange-3MF.",
+        "pn_an_hint": "Clique num ponto para mudar a cor. Tudo também pode ser ajustado na aba Munch-3MF.",
         "pn_pads_edit": "Escolha o filamento destas posições",
         "pn_pads": "posições livres",
         "pn_keep_1": "seu carretel",
@@ -5110,7 +5110,7 @@ TEXTS = {
         "pn_opt_notif": "uma notificação",
         "pn_opt_off": "nada",
         "pn_bye": "Tá bom, vou me esconder.",
-        "pn_bye2": "Para me trazer de volta: aba Mange-3MF, Configurações.",
+        "pn_bye2": "Para me trazer de volta: aba Munch-3MF, Configurações.",
         "when_saved": "salvas em {0:02d}/{1:02d} às {3:02d}:{4:02d}",
         "cap_saved": "Configurações da sua {0} salvas.",
         "cap_current": "Configurações atuais salvas para a conversão.",
@@ -5163,9 +5163,9 @@ TEXTS = {
         "err_convert": "A conversão falhou: {0}",
         "err_storage": "pasta de armazenamento do plugin indisponível",
         "n_foreign": "“{0}” vem de {1}{2}: cores e configurações não estão ajustadas para a sua {3}.",
-        "n_link": "Preparar a conversão na aba Mange-3MF",
-        "n_ready": "A conversão de “{0}” está pronta: abra a aba Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Preparar a conversão na aba Munch-3MF",
+        "n_ready": "A conversão de “{0}” está pronta: abra a aba Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "preto",
         "col_white": "branco",
         "col_lightgrey": "cinza-claro",
@@ -5421,7 +5421,7 @@ TEXTS = {
         "pn_later": "Не сейчас",
         "pn_offer_hint": "Перед конвертацией можно сменить профили и добавить цвета.",
         "pn_chew": "Жую…",
-        "pn_an_hint": "Нажми на точку, чтобы изменить цвет. Всё это можно настроить и во вкладке Mange-3MF.",
+        "pn_an_hint": "Нажми на точку, чтобы изменить цвет. Всё это можно настроить и во вкладке Munch-3MF.",
         "pn_pads_edit": "Выбери филамент для этих ячеек",
         "pn_pads": "свободные ячейки",
         "pn_keep_1": "твоя катушка",
@@ -5443,7 +5443,7 @@ TEXTS = {
         "pn_opt_notif": "уведомление",
         "pn_opt_off": "ничего",
         "pn_bye": "Хорошо, я спрячусь.",
-        "pn_bye2": "Чтобы вернуть меня: вкладка Mange-3MF, Настройки.",
+        "pn_bye2": "Чтобы вернуть меня: вкладка Munch-3MF, Настройки.",
         "when_saved": "сохранены {0:02d}.{1:02d} в {3:02d}:{4:02d}",
         "cap_saved": "Настройки твоего {0} сохранены.",
         "cap_current": "Текущие настройки сохранены для конвертации.",
@@ -5495,9 +5495,9 @@ TEXTS = {
         "err_convert": "Не удалось сконвертировать: {0}",
         "err_storage": "папка хранилища плагина недоступна",
         "n_foreign": "«{0}» — из {1}{2}: цвета и настройки не подогнаны под твой {3}.",
-        "n_link": "Подготовить конвертацию во вкладке Mange-3MF",
-        "n_ready": "Конвертация «{0}» готова: открой вкладку Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Подготовить конвертацию во вкладке Munch-3MF",
+        "n_ready": "Конвертация «{0}» готова: открой вкладку Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "чёрный",
         "col_white": "белый",
         "col_lightgrey": "светло-серый",
@@ -5752,7 +5752,7 @@ TEXTS = {
         "pn_later": "Inte nu",
         "pn_offer_hint": "Du kan ändra profilerna och lägga till färger innan du konverterar.",
         "pn_chew": "Tuggar…",
-        "pn_an_hint": "Klicka på en prick för att ändra färgen. Allt kan också ställas in i fliken Mange-3MF.",
+        "pn_an_hint": "Klicka på en prick för att ändra färgen. Allt kan också ställas in i fliken Munch-3MF.",
         "pn_pads_edit": "Välj filament för de här platserna",
         "pn_pads": "lediga platser",
         "pn_keep_1": "din spole",
@@ -5774,7 +5774,7 @@ TEXTS = {
         "pn_opt_notif": "en avisering",
         "pn_opt_off": "ingenting",
         "pn_bye": "Okej, jag gömmer mig.",
-        "pn_bye2": "För att få tillbaka mig: fliken Mange-3MF, Inställningar.",
+        "pn_bye2": "För att få tillbaka mig: fliken Munch-3MF, Inställningar.",
         "when_saved": "sparade {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
         "cap_saved": "Inställningar för din {0} sparade.",
         "cap_current": "Nuvarande inställningar sparade för konverteringen.",
@@ -5827,9 +5827,9 @@ TEXTS = {
         "err_convert": "Konverteringen misslyckades: {0}",
         "err_storage": "pluginets lagringsmapp är inte tillgänglig",
         "n_foreign": "”{0}” kommer från {1}{2}: färger och inställningar är inte anpassade för din {3}.",
-        "n_link": "Förbered konverteringen i fliken Mange-3MF",
-        "n_ready": "Konverteringen av ”{0}” är klar: öppna fliken Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Förbered konverteringen i fliken Munch-3MF",
+        "n_ready": "Konverteringen av ”{0}” är klar: öppna fliken Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "svart",
         "col_white": "vit",
         "col_lightgrey": "ljusgrå",
@@ -6078,7 +6078,7 @@ TEXTS = {
         "pn_later": "ไว้ทีหลัง",
         "pn_offer_hint": "คุณเปลี่ยนโปรไฟล์และเพิ่มสีได้ก่อนแปลง",
         "pn_chew": "กำลังเคี้ยว…",
-        "pn_an_hint": "คลิกที่จุดเพื่อเปลี่ยนสี ตั้งค่าทุกอย่างได้ในแท็บ Mange-3MF ด้วย",
+        "pn_an_hint": "คลิกที่จุดเพื่อเปลี่ยนสี ตั้งค่าทุกอย่างได้ในแท็บ Munch-3MF ด้วย",
         "pn_pads_edit": "เลือกเส้นพลาสติกสำหรับช่องเหล่านี้",
         "pn_pads": "ช่องว่าง",
         "pn_keep_1": "ม้วนของคุณ",
@@ -6100,7 +6100,7 @@ TEXTS = {
         "pn_opt_notif": "การแจ้งเตือน",
         "pn_opt_off": "ไม่ต้องทำอะไร",
         "pn_bye": "ได้เลย ฉันจะซ่อนตัว",
-        "pn_bye2": "ถ้าจะเรียกฉันกลับมา: แท็บ Mange-3MF, การตั้งค่า",
+        "pn_bye2": "ถ้าจะเรียกฉันกลับมา: แท็บ Munch-3MF, การตั้งค่า",
         "when_saved": "บันทึกเมื่อ {0:02d}/{1:02d} {3:02d}:{4:02d}",
         "cap_saved": "บันทึกการตั้งค่าสำหรับ {0} ของคุณแล้ว",
         "cap_current": "บันทึกการตั้งค่าปัจจุบันสำหรับการแปลงแล้ว",
@@ -6149,9 +6149,9 @@ TEXTS = {
         "err_convert": "การแปลงล้มเหลว: {0}",
         "err_storage": "ไม่สามารถใช้โฟลเดอร์จัดเก็บของปลั๊กอินได้",
         "n_foreign": "“{0}” มาจาก {1}{2}: สีและการตั้งค่ายังไม่ได้ปรับสำหรับ {3} ของคุณ",
-        "n_link": "เตรียมการแปลงในแท็บ Mange-3MF",
-        "n_ready": "การแปลง “{0}” พร้อมแล้ว: เปิดแท็บ Mange-3MF",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "เตรียมการแปลงในแท็บ Munch-3MF",
+        "n_ready": "การแปลง “{0}” พร้อมแล้ว: เปิดแท็บ Munch-3MF",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "ดำ",
         "col_white": "ขาว",
         "col_lightgrey": "เทาอ่อน",
@@ -6399,7 +6399,7 @@ TEXTS = {
         "pn_later": "Şimdi değil",
         "pn_offer_hint": "Dönüştürmeden önce profilleri değiştirebilir ve renk ekleyebilirsin.",
         "pn_chew": "Çiğniyor…",
-        "pn_an_hint": "Rengi değiştirmek için bir noktaya tıkla. Her şey Mange-3MF sekmesinden de "
+        "pn_an_hint": "Rengi değiştirmek için bir noktaya tıkla. Her şey Munch-3MF sekmesinden de "
                       "ayarlanabilir.",
         "pn_pads_edit": "Bu yuvaların filamentini seç",
         "pn_pads": "boş yuvalar",
@@ -6422,7 +6422,7 @@ TEXTS = {
         "pn_opt_notif": "bildirim",
         "pn_opt_off": "hiçbir şey",
         "pn_bye": "Tamam, saklanıyorum.",
-        "pn_bye2": "Beni geri getirmek için: Mange-3MF sekmesi, Ayarlar.",
+        "pn_bye2": "Beni geri getirmek için: Munch-3MF sekmesi, Ayarlar.",
         "when_saved": "{0:02d}.{1:02d} {3:02d}:{4:02d} tarihinde kaydedildi",
         "cap_saved": "{0} yazıcının ayarları kaydedildi.",
         "cap_current": "Mevcut ayarlar dönüştürme için kaydedildi.",
@@ -6475,9 +6475,9 @@ TEXTS = {
         "err_convert": "Dönüştürme başarısız: {0}",
         "err_storage": "eklentinin depolama klasörü kullanılamıyor",
         "n_foreign": "“{0}”, {1}{2} kaynaklı: renkler ve ayarlar {3} yazıcın için ayarlanmamış.",
-        "n_link": "Dönüştürmeyi Mange-3MF sekmesinde hazırla",
-        "n_ready": "“{0}” dönüştürmesi hazır: Mange-3MF sekmesini aç.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Dönüştürmeyi Munch-3MF sekmesinde hazırla",
+        "n_ready": "“{0}” dönüştürmesi hazır: Munch-3MF sekmesini aç.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "siyah",
         "col_white": "beyaz",
         "col_lightgrey": "açık gri",
@@ -6734,7 +6734,7 @@ TEXTS = {
         "pn_later": "Не зараз",
         "pn_offer_hint": "Перед конвертацією можна змінити профілі й додати кольори.",
         "pn_chew": "Жую…",
-        "pn_an_hint": "Натисни на крапку, щоб змінити колір. Усе це можна налаштувати й у вкладці Mange-3MF.",
+        "pn_an_hint": "Натисни на крапку, щоб змінити колір. Усе це можна налаштувати й у вкладці Munch-3MF.",
         "pn_pads_edit": "Вибери філамент для цих комірок",
         "pn_pads": "вільні комірки",
         "pn_keep_1": "твоя котушка",
@@ -6756,7 +6756,7 @@ TEXTS = {
         "pn_opt_notif": "сповіщення",
         "pn_opt_off": "нічого",
         "pn_bye": "Добре, я сховаюся.",
-        "pn_bye2": "Щоб повернути мене: вкладка Mange-3MF, Налаштування.",
+        "pn_bye2": "Щоб повернути мене: вкладка Munch-3MF, Налаштування.",
         "when_saved": "збережено {0:02d}.{1:02d} о {3:02d}:{4:02d}",
         "cap_saved": "Налаштування твого {0} збережено.",
         "cap_current": "Поточні налаштування збережено для конвертації.",
@@ -6808,9 +6808,9 @@ TEXTS = {
         "err_convert": "Не вдалося сконвертувати: {0}",
         "err_storage": "тека сховища плагіна недоступна",
         "n_foreign": "«{0}» — з {1}{2}: кольори й налаштування не підлаштовані під твій {3}.",
-        "n_link": "Підготувати конвертацію у вкладці Mange-3MF",
-        "n_ready": "Конвертація «{0}» готова: відкрий вкладку Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Підготувати конвертацію у вкладці Munch-3MF",
+        "n_ready": "Конвертація «{0}» готова: відкрий вкладку Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "чорний",
         "col_white": "білий",
         "col_lightgrey": "світло-сірий",
@@ -7065,7 +7065,7 @@ TEXTS = {
         "pn_later": "Để sau",
         "pn_offer_hint": "Bạn có thể đổi profile và thêm màu trước khi chuyển đổi.",
         "pn_chew": "Đang nhai…",
-        "pn_an_hint": "Nhấp vào một chấm để đổi màu. Mọi thứ cũng có thể chỉnh trong tab Mange-3MF.",
+        "pn_an_hint": "Nhấp vào một chấm để đổi màu. Mọi thứ cũng có thể chỉnh trong tab Munch-3MF.",
         "pn_pads_edit": "Chọn filament cho các khe này",
         "pn_pads": "khe trống",
         "pn_keep_1": "cuộn của bạn",
@@ -7087,7 +7087,7 @@ TEXTS = {
         "pn_opt_notif": "một thông báo",
         "pn_opt_off": "không làm gì",
         "pn_bye": "Được rồi, mình trốn đây.",
-        "pn_bye2": "Để gọi mình lại: tab Mange-3MF, Cài đặt.",
+        "pn_bye2": "Để gọi mình lại: tab Munch-3MF, Cài đặt.",
         "when_saved": "đã lưu lúc {3:02d}:{4:02d} ngày {0:02d}/{1:02d}",
         "cap_saved": "Đã lưu thiết lập cho {0} của bạn.",
         "cap_current": "Đã lưu thiết lập hiện tại cho việc chuyển đổi.",
@@ -7139,9 +7139,9 @@ TEXTS = {
         "err_convert": "Chuyển đổi thất bại: {0}",
         "err_storage": "thư mục lưu trữ của plugin không khả dụng",
         "n_foreign": "“{0}” đến từ {1}{2}: màu và thiết lập chưa phù hợp với {3} của bạn.",
-        "n_link": "Chuẩn bị chuyển đổi trong tab Mange-3MF",
-        "n_ready": "Bản chuyển đổi của “{0}” đã sẵn sàng: hãy mở tab Mange-3MF.",
-        "n_error": "Mange-3MF: {0}",
+        "n_link": "Chuẩn bị chuyển đổi trong tab Munch-3MF",
+        "n_ready": "Bản chuyển đổi của “{0}” đã sẵn sàng: hãy mở tab Munch-3MF.",
+        "n_error": "Munch-3MF: {0}",
         "col_black": "đen",
         "col_white": "trắng",
         "col_lightgrey": "xám nhạt",
@@ -7390,7 +7390,7 @@ TEXTS = {
         "pn_later": "以后再说",
         "pn_offer_hint": "转换前可以更改预设和添加颜色。",
         "pn_chew": "正在咀嚼…",
-        "pn_an_hint": "点击圆点可更改颜色。所有内容也可以在 Mange-3MF 标签页中设置。",
+        "pn_an_hint": "点击圆点可更改颜色。所有内容也可以在 Munch-3MF 标签页中设置。",
         "pn_pads_edit": "为这些槽位选择耗材",
         "pn_pads": "空槽位",
         "pn_keep_1": "你的料卷",
@@ -7412,7 +7412,7 @@ TEXTS = {
         "pn_opt_notif": "一条通知",
         "pn_opt_off": "什么都不做",
         "pn_bye": "好的，我躲起来了。",
-        "pn_bye2": "想让我回来：Mange-3MF 标签页，设置。",
+        "pn_bye2": "想让我回来：Munch-3MF 标签页，设置。",
         "when_saved": "保存于 {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
         "cap_saved": "你的 {0} 的设置已保存。",
         "cap_current": "当前设置已保存，用于转换。",
@@ -7462,9 +7462,9 @@ TEXTS = {
         "err_convert": "转换失败：{0}",
         "err_storage": "插件存储文件夹不可用",
         "n_foreign": "“{0}”来自 {1}{2}：颜色和设置没有为你的 {3} 设置。",
-        "n_link": "在 Mange-3MF 标签页中准备转换",
-        "n_ready": "“{0}”的转换已就绪：请打开 Mange-3MF 标签页。",
-        "n_error": "Mange-3MF：{0}",
+        "n_link": "在 Munch-3MF 标签页中准备转换",
+        "n_ready": "“{0}”的转换已就绪：请打开 Munch-3MF 标签页。",
+        "n_error": "Munch-3MF：{0}",
         "col_black": "黑色",
         "col_white": "白色",
         "col_lightgrey": "浅灰色",
@@ -7705,7 +7705,7 @@ TEXTS = {
         "pn_later": "先不要",
         "pn_offer_hint": "轉換前可以變更預設和新增顏色。",
         "pn_chew": "咀嚼中…",
-        "pn_an_hint": "點一下圓點可變更顏色。所有內容也可以在 Mange-3MF 分頁中設定。",
+        "pn_an_hint": "點一下圓點可變更顏色。所有內容也可以在 Munch-3MF 分頁中設定。",
         "pn_pads_edit": "為這些槽位選擇線材",
         "pn_pads": "空槽位",
         "pn_keep_1": "你的料捲",
@@ -7727,7 +7727,7 @@ TEXTS = {
         "pn_opt_notif": "一則通知",
         "pn_opt_off": "什麼都不做",
         "pn_bye": "好的，我躲起來了。",
-        "pn_bye2": "想讓我回來：Mange-3MF 分頁，設定。",
+        "pn_bye2": "想讓我回來：Munch-3MF 分頁，設定。",
         "when_saved": "儲存於 {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
         "cap_saved": "你的 {0} 的設定已儲存。",
         "cap_current": "目前的設定已儲存，用於轉換。",
@@ -7777,9 +7777,9 @@ TEXTS = {
         "err_convert": "轉換失敗：{0}",
         "err_storage": "外掛的儲存資料夾無法使用",
         "n_foreign": "「{0}」來自 {1}{2}：顏色和設定沒有為你的 {3} 設定。",
-        "n_link": "在 Mange-3MF 分頁中準備轉換",
-        "n_ready": "「{0}」的轉換已就緒：請開啟 Mange-3MF 分頁。",
-        "n_error": "Mange-3MF：{0}",
+        "n_link": "在 Munch-3MF 分頁中準備轉換",
+        "n_ready": "「{0}」的轉換已就緒：請開啟 Munch-3MF 分頁。",
+        "n_error": "Munch-3MF：{0}",
         "col_black": "黑色",
         "col_white": "白色",
         "col_lightgrey": "淺灰色",
@@ -8594,7 +8594,7 @@ class Source3MF:
         if MODEL_CFG not in self.nameset:
             return
         try:
-            root = ET.fromstring(self.raw(MODEL_CFG))
+            root = _xml_root(self.raw(MODEL_CFG))
         except ET.ParseError:
             self.warnings.append(tr("w_obj_unreadable"))
             return
@@ -8794,7 +8794,7 @@ class Source3MF:
         if LAYER_RANGES not in self.nameset:
             return res
         try:
-            root = ET.fromstring(self.raw(LAYER_RANGES))
+            root = _xml_root(self.raw(LAYER_RANGES))
         except ET.ParseError:
             return res
         for oe in root.findall("object"):
@@ -8812,7 +8812,7 @@ class Source3MF:
         if CUSTOM_GCODE not in self.nameset:
             return res
         try:
-            root = ET.fromstring(self.raw(CUSTOM_GCODE))
+            root = _xml_root(self.raw(CUSTOM_GCODE))
         except ET.ParseError:
             return res
         for pe in root.findall("plate"):
@@ -9792,7 +9792,7 @@ def _rename_paint(text):
 def _prusa_gcodes(data):
     """Prusa_Slicer_custom_gcode_per_print_z.xml -> custom_gcode_per_layer.xml d'Orca (plaque 1)."""
     try:
-        root = ET.fromstring(data)
+        root = _xml_root(data)
     except ET.ParseError:
         return None
     out = ET.Element("custom_gcodes_per_layer")
@@ -9815,7 +9815,7 @@ def _prusa_gcodes(data):
 def _prusa_ranges(data):
     """Prusa_Slicer_layer_config_ranges.xml -> layer_config_ranges.xml d'Orca (extrudeur, hauteur)."""
     try:
-        root = ET.fromstring(data)
+        root = _xml_root(data)
     except ET.ParseError:
         return None
     for rng in root.iter("range"):
@@ -9840,7 +9840,7 @@ def prusa_to_orca(zf, names):
     pobjs = {}
     if PRUSA_MODEL_CFG in nameset:
         try:
-            for oe in ET.fromstring(zf.read(PRUSA_MODEL_CFG)).findall("object"):
+            for oe in _xml_root(zf.read(PRUSA_MODEL_CFG)).findall("object"):
                 pobjs[oe.get("id")] = oe
         except ET.ParseError:
             pobjs = {}
@@ -10481,6 +10481,41 @@ _PLATE_KEYS_DROP = {"filament_map_mode", "filament_maps", "filament_volume_maps"
                     "other_layers_print_sequence_nums"}
 
 
+# Prefixes que les logiciels ecrivent sans les declarer : OrcaSlicer, Snapmaker Orca et PrusaSlicer rangent le
+# texte modifiable et les formes SVG d'une piece en <slic3rpe:text> / <slic3rpe:shape> dans les reglages des
+# objets, sans xmlns:slic3rpe. Leur lecteur XML ne s'en soucie pas ; celui de Python refusait le fichier
+# entier, et les couleurs des pieces etaient perdues (corrige en 0.8.0).
+_XML_PREFIX_URI = {"slic3rpe": "http://schemas.slic3r.org/3mf/2017/06"}
+
+
+def _xml_root(data):
+    """ET.fromstring qui accepte aussi les prefixes non declares : ils sont declares sur la racine avant la
+    lecture, et _xml_bytes les reecrit avec le meme prefixe (plus leur declaration, qu'Orca ignore)."""
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError as e:
+        if "unbound prefix" not in str(e):
+            raise
+        error = e
+    text = data.decode("utf-8", "replace") if isinstance(data, (bytes, bytearray)) else data
+    prefixes = set(re.findall(r"<\s*/?\s*([A-Za-z_][\w.-]*):[A-Za-z_]", text))
+    prefixes |= set(re.findall(r"\s([A-Za-z_][\w.-]*):[A-Za-z_][\w.-]*\s*=", text))
+    decl = ""
+    for prefix in sorted(prefixes - {"xml", "xmlns"}):
+        if re.search(r"\sxmlns:%s\s*=" % re.escape(prefix), text):
+            continue
+        uri = _XML_PREFIX_URI.get(prefix, "urn:munch3mf:" + prefix)
+        try:
+            ET.register_namespace(prefix, uri)
+        except ValueError:
+            pass
+        decl += ' xmlns:%s="%s"' % (prefix, uri)
+    start = re.search(r"<[A-Za-z_][\w.:-]*", text)
+    if not decl or start is None:
+        raise error
+    return ET.fromstring((text[:start.end()] + decl + text[start.end():]).encode("utf-8"))
+
+
 def _xml_bytes(root):
     ET.indent(root, space="  ")
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="utf-8")
@@ -10770,7 +10805,7 @@ def build_output(src, template, group, slots, report, keep_supports=False):
         out_files[MAIN_RELS] = rels.encode("utf-8")
     # --- reglages des objets et des plaques
     if src.model_cfg is not None:
-        root = ET.fromstring(src.raw(MODEL_CFG))
+        root = _xml_root(src.raw(MODEL_CFG))
         for oe in list(root.findall("object")):
             if oe.get("id") in drop_objs:
                 root.remove(oe)
@@ -10914,7 +10949,7 @@ def _new_plate_elem(src, p, j, inst_new):
 def _rewrite_ranked_xml(data, rank_new, mapping):
     """layer_config_ranges.xml / cut_information.xml : objets reperes par leur rang (1..)."""
     try:
-        root = ET.fromstring(data)
+        root = _xml_root(data)
     except ET.ParseError:
         return None
     for oe in list(root.findall("object")):
@@ -10954,7 +10989,7 @@ def _rewrite_object_lines(data, rank_new):
 
 def _rewrite_custom_gcode(data, plate_new, mapping):
     try:
-        root = ET.fromstring(data)
+        root = _xml_root(data)
     except ET.ParseError:
         return None
     for pe in list(root.findall("plate")):
@@ -11773,7 +11808,7 @@ body[data-v=home] .vh.grd,body[data-v=busy] .vb.grd,body[data-v=an] .va.grd,body
 @keyframes u-spit{0%{opacity:1;transform:translate(0,150px)}100%{opacity:0;transform:translate(120px,-30px) rotate(80deg)}}
 @media (prefers-reduced-motion:reduce){.u1 *,.bar2 i{animation:none!important;transition:none!important}}
 </style></head><body data-v="home">
-<header class="bar"><span id="logo"></span><b>Mange-3MF</b><span class="muted" data-t="sub"></span>
+<header class="bar"><span id="logo"></span><b>Munch-3MF</b><span class="muted" data-t="sub"></span>
 <div class="r"><span class="muted" data-t="support"></span><button id="kofi" data-t="copy_link"></button><button id="openSet" data-t="settings"></button><select id="lang" data-tt="lang_title"></select><span class="muted" id="ver"></span></div></header>
 
 <div class="head"><div class="thumb hidden" id="thumb"></div><div style="min-width:0"><h1 id="hTitle"></h1><p id="hSub"></p></div><div class="legend" id="legend"></div></div>
@@ -11812,7 +11847,7 @@ body[data-v=home] .vh.grd,body[data-v=busy] .vb.grd,body[data-v=an] .va.grd,body
 </footer>
 
 <div id="dlg" class="hidden" role="dialog" aria-modal="true"><div>
- <header class="bar"><span id="logo2"></span><b>Mange-3MF</b><span class="muted" data-t="h_tpl"></span><div class="r"><button id="dlgX" aria-label="×">✕</button></div></header>
+ <header class="bar"><span id="logo2"></span><b>Munch-3MF</b><span class="muted" data-t="h_tpl"></span><div class="r"><button id="dlgX" aria-label="×">✕</button></div></header>
  <div class="head"><div><h1 data-t="h_tpl" style="font-size:25px"></h1><p data-t="dlg_sub"></p></div></div>
  <div class="dbody">
   <div class="col">
@@ -12261,7 +12296,7 @@ send({command:"init",nav:nav});
 
 
 PANEL_PAGE = r"""<!doctype html><html lang="__LANG__"><head><meta charset="utf-8"><style>
-/* Panneau de Mange-3MF dans Preparer et Apercu. La U1 (dessin, animations) et la police des titres viennent de l'onglet. */
+/* Panneau de Munch-3MF dans Preparer et Apercu. La U1 (dessin, animations) et la police des titres viennent de l'onglet. */
 __FONT__
 :root{--ground:#1C1D20;--card:#222428;--edge:#2E3035;--edge2:#3A3D43;--fg:#E9EAEC;--muted:#9C9DA0;--teal:#22B3A5;--teal-ink:#0C2E2A;--teal-card:#1F2A29;--amber:#F0A73C;--coral:#EC6A5E;
 color-scheme:dark;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -13565,7 +13600,7 @@ PANEL = Panel(CONVERTER)
 if orca is not None:
 
     class Mange3MFTab(orca.pages.PagesPluginCapabilityBase):
-        """Onglet « Mange-3MF » de la fenetre principale d'Orca."""
+        """Onglet « Munch-3MF » de la fenetre principale d'Orca."""
 
         def get_name(self):
             return PLUGIN_NAME

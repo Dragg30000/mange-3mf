@@ -1,4 +1,4 @@
-// Rend le panneau de Mange-3MF (Preparer / Apercu) dans Chrome avec un faux pont « orca » et des messages
+// Rend le panneau de Munch-3MF (Preparer / Apercu) dans Chrome avec un faux pont « orca » et des messages
 // reels du plugin (check_panel.py), verifie chaque ecran et chaque geste, et enregistre une capture par ecran.
 // Usage : node render_panel.js <panel.html> <dossier_donnees> <dossier_captures> [chemin_chrome]
 const { chromium } = require('playwright-core');

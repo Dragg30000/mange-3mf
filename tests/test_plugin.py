@@ -26,7 +26,7 @@ ok(len(st["caps"]) == 1, "1 capacite")
 ok(st["perms"] and st["perms"][0]["fs_readwrite"][0].endswith(os.path.join("Downloads", "*")) and st["perms"][0]["threading"], "droits Telechargements + fils")
 tab = st["caps"][0]()
 ok(isinstance(tab, orca.pages.PagesPluginCapabilityBase), "c'est un onglet")
-ok(tab.get_name() == "Mange-3MF", "nom de l'onglet : %s" % tab.get_name())
+ok(tab.get_name() == "Munch-3MF", "nom de l'onglet : %s" % tab.get_name())
 icon = tab.get_icon()
 ok(icon.endswith(".svg") and os.path.isfile(icon) and "<svg" in open(icon, encoding="utf-8").read(), "icone : %s" % icon)
 svg_text = open(icon, encoding="utf-8").read()
@@ -112,7 +112,7 @@ ok(all("(2)" in f["name"] for f in res2["files"]), "noms libres : %s" % [f["name
 print("== projet ouvert dans Orca")
 tab.on_lifecycle_event("ProjectOpened", type("C", (), {"name": os.path.join(dl, "cute baby dragon.3mf")})())
 note = st["notes"][-1] if st["notes"] else None
-ok(note and "Bambu Studio" in note[1] and "onglet Mange-3MF" in note[2], "notification : %s / %s" % (note[1], note[2]) if note else "notification")
+ok(note and "Bambu Studio" in note[1] and "onglet Munch-3MF" in note[2], "notification : %s / %s" % (note[1], note[2]) if note else "notification")
 n_an = len([p for p in w.posts if p["command"] == "analysis"])
 ok(note[3]() is True, "clic sur la notification")
 an4 = w.wait("analysis", n_an + 1)
@@ -120,7 +120,7 @@ ok(an4["file"] == "cute baby dragon.3mf", "l'onglet a l'analyse du projet ouvert
 deadline = time.time() + 5
 while time.time() < deadline and not any("prête" in x[1] for x in st["notes"]):
     time.sleep(0.05)
-ok(any("prête" in x[1] and "onglet Mange-3MF" in x[1] for x in st["notes"]), "notification « prête » : %s" % st["notes"][-1][1])
+ok(any("prête" in x[1] and "onglet Munch-3MF" in x[1] for x in st["notes"]), "notification « prête » : %s" % st["notes"][-1][1])
 own = res["files"][0]["path"]
 n = len(st["notes"])
 tab.on_lifecycle_event("ProjectOpened", type("C", (), {"name": own})())
@@ -174,7 +174,7 @@ tab.on_message({"command": "lang", "lang": "en"})
 n_notes = len(st["notes"])
 tab.on_lifecycle_event("ProjectOpened", type("C", (), {"name": os.path.join(dl, "cute baby dragon.3mf")})())
 note = st["notes"][-1] if len(st["notes"]) > n_notes else None
-ok(note and "comes from Bambu Studio" in note[1] and note[2] == "Prepare the conversion in the Mange-3MF tab",
+ok(note and "comes from Bambu Studio" in note[1] and note[2] == "Prepare the conversion in the Munch-3MF tab",
    "notification en anglais : %s / %s" % (note[1], note[2]) if note else "notification en anglais")
 n_an = count("analysis")
 note[3]()
@@ -182,7 +182,7 @@ w.wait("analysis", n_an + 1)
 deadline = time.time() + 5
 while time.time() < deadline and not any("is ready" in x[1] for x in st["notes"]):
     time.sleep(0.05)
-ok(any("is ready: open the Mange-3MF tab" in x[1] for x in st["notes"]), "notification « ready » : %s" % st["notes"][-1][1])
+ok(any("is ready: open the Munch-3MF tab" in x[1] for x in st["notes"]), "notification « ready » : %s" % st["notes"][-1][1])
 tab.on_message({"command": "analyze", "path": os.path.join(dl, "absent.3mf"), "template": "saved"})
 time.sleep(0.2)
 errs = [p for p in w.posts if p["command"] == "error"]

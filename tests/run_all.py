@@ -1,4 +1,4 @@
-"""Lance tous les tests de Mange-3MF : python tests/run_all.py  (Python 3.12 ou plus, sans OrcaSlicer)."""
+"""Lance tous les tests de Munch-3MF : python tests/run_all.py  (Python 3.12 ou plus, sans OrcaSlicer)."""
 import os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,6 +13,7 @@ TESTS = [
     ("test_plugin.py", "plugin dans un faux OrcaSlicer : onglet, messages, écriture, notifications, langue"),
     ("test_panel.py", "la U1 dans le panneau de Préparer : Miam, glisser, conversion, même travail que l'onglet"),
     ("test_formats.py", "projets PrusaSlicer (Printables), 3MF bruts en couleurs (CAO)"),
+    ("test_text.py", "projets avec un texte modifiable (Orca, PrusaSlicer) : couleurs des pièces gardées, texte toujours modifiable"),
     ("test_choices.py", "mémoire des choix, préréglages système d'Orca, supports de l'auteur"),
     ("test_printers.py", "toutes les imprimantes (vrais profils d'Orca) : familles, emplacements, purge, réglages par imprimante"),
 ]

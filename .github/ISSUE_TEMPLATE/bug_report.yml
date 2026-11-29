@@ -7,7 +7,7 @@ body:
       value: "No personal data, please. Link the model page (MakerWorld…) rather than attaching someone else's 3MF. / Pas de donnée personnelle. Donnez le lien du modèle (MakerWorld…) plutôt que le 3MF d'un autre auteur."
   - type: input
     id: plugin
-    attributes: {label: "Mange-3MF version", placeholder: "0.2.1"}
+    attributes: {label: "Munch-3MF version", placeholder: "0.2.1"}
     validations: {required: true}
   - type: input
     id: orca
@@ -24,5 +24,5 @@ body:
     id: what
     attributes:
       label: "What happened? / Que s'est-il passé ?"
-      description: "Steps, what you expected, what you got. Screenshots of the Mange-3MF tab welcome. Errors are logged in erreurs.log, in the plugin storage folder (under %APPDATA%\\OrcaSlicer\\orca_plugins\\)."
+      description: "Steps, what you expected, what you got. Screenshots of the Munch-3MF tab welcome. Errors are logged in erreurs.log, in the plugin storage folder (under %APPDATA%\\OrcaSlicer\\orca_plugins\\)."
     validations: {required: true}

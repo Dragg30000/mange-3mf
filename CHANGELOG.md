@@ -1,4 +1,11 @@
-# Historique des versions — Mange-3MF
+# Historique des versions — Munch-3MF (anciennement Mange-3MF)
+
+## 0.8.0 — 29/11/2026
+
+- **Nouveau nom : Munch-3MF** (avant : Mange-3MF). En anglais, « mange » est le nom d'une maladie de peau des chiens (remarque d'un membre du forum Snapmaker) ; « munch » veut dire mâchouiller, et la U1 mâchouille toujours tes 3MF. Le fichier du plugin garde son nom, `mange_3mf_any.py` : Orca s'en sert pour ranger les réglages mémorisés, et un autre nom ferait un deuxième onglet chez ceux qui ont installé le plugin depuis GitHub. Le nom du panneau de la U1 change aussi : Orca peut le remettre une fois à sa place par défaut.
+- **Projets avec un texte modifiable** (trouvé grâce à une réponse sur le forum Snapmaker) : un projet enregistré par OrcaSlicer, Snapmaker Orca ou PrusaSlicer qui contenait un texte de l'outil Texte, ou une forme SVG, perdait les couleurs de ses pièces et de ses objets, leurs noms et les modificateurs. Orca et PrusaSlicer écrivent ces textes en `<slic3rpe:text>` sans déclarer le préfixe, et le lecteur XML de Python refusait tout le fichier des réglages des objets. Ces fichiers sont maintenant lus (`_xml_root`), et le texte reste modifiable dans le fichier converti (projets OrcaSlicer et Snapmaker Orca ; dans un projet PrusaSlicer, le texte devient une pièce normale, avec sa couleur). Les textes des projets Bambu Studio (MakerWorld) ne changent pas : Orca 2.5 ne sait pas encore les relire comme du texte modifiable, ils arrivent comme une pièce normale avec sa couleur.
+- Docs, logo, captures, visuels, vidéo et animation d'Orca Cloud refaits avec le nouveau nom ; liens vers le dépôt renommé `munch-3mf` (GitHub redirige les anciens liens).
+- Tests : 849 vérifications, dont `test_text.py` (nouveau).
 
 ## 0.7.5 — 28/11/2026
 
