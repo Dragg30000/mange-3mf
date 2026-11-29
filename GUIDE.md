@@ -7,7 +7,7 @@
 **Eats any 3MF and spits out an OrcaSlicer project ready for your printer**: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… every filament printer in Orca.
 MakerWorld / Bambu Studio projects, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer and its forks, plain 3MFs from CAD tools: exactly the model's colors (one filament per color), the painting and the plates are kept, and **your** settings are used.
 
-- Version: **0.8.0** (2026-11-29) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
+- Version: **0.8.1** (2026-11-29) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
 - For: OrcaSlicer 2.5 (Python plugins), all its filament printers: tool changers, one nozzle with a color box, several nozzles, a single spool ([§ 5](#5-every-printer))
 - Languages: all 23 of Orca's, from English to Japanese (Orca's language by default, selectable in the tab: [§ 4.5](#45-language-of-the-tab))
 - Author: Dragg with his friend Claude — GPL-3.0 license ([LICENSE](LICENSE))
@@ -50,12 +50,13 @@ Why: Orca only treats as its own the 3MFs signed by Bambu Studio or OrcaSlicer (
 Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate** (Prepare and Preview) where the U1, our mascot, asks for the 3MFs that aren't set up for your printer ([§ 4.6](#46-the-u1-beside-the-plate)). It reads the original 3MF itself, **without going through Orca's import**, and builds a real OrcaSlicer project:
 
 - **every printer in Orca**: tool changer and IDEX (U1, Prusa XL, CORE One INDX, Flashforge Creator 5, Snapmaker J1…), one nozzle with a color box (Bambu Lab AMS, Prusa MMU3, Flashforge AD5X IFS, Creality CFS, Anycubic ACE Pro, Qidi Box, Elegoo…), several nozzles (Bambu Lab H2D…), a single spool; your settings are saved per printer ([§ 5](#5-every-printer));
-- **exactly the model's colors**: one file with all the plates and **one filament per color** (7 colors give 7 filaments). Nothing is split into several files, no color is merged;
+- **exactly the model's colors**: one file with all the plates and **one filament per color** (7 colors give 7 filaments). Nothing is split into several files, no color is merged unless you ask;
 - **colors**: the filament of each object and each part, the painting (renumbered filament by filament), modifiers, layer ranges, per-layer color or tool changes, per-feature filaments (walls, infill, supports…);
 - **plates**: same plates, same names, same parts on them, placed on your bed (same position if the bed is the same, otherwise the same position relative to the center, or centered if it doesn't fit);
 - **settings**: yours (printer, nozzles, process, plate type), saved in one click from Orca, one set per printer. Nothing is taken from the author's settings;
 - **filament profiles**: each color gets one of your profiles in the same material, the one with the closest color, with its values for each nozzle variant (High flow, Standard…). You can pick another one in the tab: one from your saved settings or **any of your Orca filament presets**. The values written are the current ones of the Orca preset with the same name, so Orca recognizes your presets when it opens the project;
 - **colors**: the model's, or the one you pick for a filament;
+- **merging**: two colors you'll print from the same spool (two nearly identical blues…) can share one filament, with one pick in the profile list; the tab offers it by itself when two colors have the same color and the same profile ([§ 4.3](#43-analyze));
 - **PrusaSlicer projects** (Printables): parts, negative parts, modifiers, painting, per-layer color changes, layer ranges and the common per-object settings (walls, infill…) come along; **plain 3MFs** from CAD tools (Fusion, Onshape…) keep their colors (one color = one filament);
 - **Orca's system presets**: besides your own profiles, each color's list offers the ones Orca shows for your printer, grouped by brand; if the model wants PETG and none of your profiles is PETG, the best one is picked for you, with a warning to check it;
 - **remembered choices**: a profile you change by hand for a color comes back next time for the same color and material;
@@ -123,6 +124,7 @@ During the analysis the U1 chews and the page tells you how far it is. Then the 
 - **Before converting**: things to know (more colors than your printer holds, mixed colors, unreadable painting…);
 - **Colors and filaments**: for each filament, the model's color, the plates where it is used, and **the filament profile** used. The list has two parts: **In your settings** (the slots of your saved settings) and **Your presets** (all your Orca filament presets, in alphabetical order as in Orca, including those that are also in your settings; those made for another printer are listed apart). A warning shows when the profile's material is not the model's;
 - **one profile can be used for several colors**: each filament keeps the model's color, whatever profile you pick;
+- **merge colors**: two of the model's colors to print from the same spool? At the end of the profile list, **Merge with** lists the file's other colors: the color joins the row you pick, which keeps its profile and its color (one filament for both) and shows "+ blue (split)". On a head (or a slot of your box), a free slot keeps its place, so the other colors stay on their spool; beyond that, the next rows move up. **split** puts it back as the analysis proposed. When two colors have the same profile and an almost identical color, "Before converting" says so, with a **Merge them** button;
 - the **free slots** (the heads, or the slots of your box, that the model doesn't use): their color and profile are up to you, like the other rows;
 - **+ Add a color**: an extra filament in the project that the model doesn't use, to paint or recolor a part in Orca later (handy, as Orca doesn't let you add a filament to the project). By default, the next spool of your settings that isn't in the table yet; pick its color and profile, the cross removes it, 16 filaments at most per file. An extra color doesn't change the G-code as long as no part uses it;
 - the **color swatch** of each filament: click it to pick another color ("color changed", with a link back to the model's color);
@@ -133,6 +135,8 @@ During the analysis the U1 chews and the page tells you how far it is. Then the 
 - **"your choice from last time"** under a color: the profile you picked by hand for that color (same material, same or very close color) in an earlier conversion. Going back to the suggested profile forgets it; **Settings** › **Forget my profile choices** clears them all.
 
 ![Analysis of a 7-color project](docs/captures/en/2_analyse.png)
+
+![Two nearly identical blues: Merge them under Before converting, then a single row, "+ blue (split)"](docs/captures/en/11_fusion.png)
 
 ### 4.4 Convert and open
 
@@ -157,7 +161,7 @@ The tab follows Orca's language, in all 23 of them: English, French, German, Spa
 When Orca opens a 3MF that isn't set up for the U1 (a MakerWorld, Bambu Studio or Snapmaker Orca project…), the U1 shows up in a **panel to the right of the plate**, in Prepare and Preview (Orca only shows plugin panels there):
 
 1. **"Yum!"**: she shows the file, where it comes from and its printer. **Eat it** starts the analysis with your saved settings (or Orca's current settings if none are saved). **Not now** puts her away.
-2. **"Burp!"**: one row per filament, as in the tab. Click the swatch to change the color, and pick the filament profile among your settings and your presets. The **free slots** row opens to choose their filament; **+ Add a color** adds an extra color (the cross removes it). Warnings (material, more than 4 filaments…) show below. **Convert** writes the file in the folder chosen in Settings.
+2. **"Burp!"**: one row per filament, as in the tab. Click the swatch to change the color, and pick the filament profile among your settings and your presets. The **free slots** row opens to choose their filament; **+ Add a color** adds an extra color (the cross removes it). **Merge with** (at the end of the profile list), **split** and **Merge them** work as in the tab. Warnings (material, more than 4 filaments…) show below. **Convert** writes the file in the folder chosen in Settings.
 3. **"It's ready!"**: the file's path and **Copy path**, then **File › Open Project (Ctrl+O)**, paste the path and confirm.
 
 ![The U1 in Prepare: she asks for the 3MF, you pick colors and profiles, the project is ready](docs/captures/en/6_panneau.png)
@@ -227,7 +231,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 
 ## 7. Known limits
 
-- **Version 0.8.0**: checked against the code and profiles of OrcaSlicer 2.5.3; tested outside OrcaSlicer, with the real printer profiles of 76 printers from Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (a real MakerWorld 3MF, a real PrusaSlicer project, Bambu Studio, PrusaSlicer, Snapmaker Orca and CAD projects built for the tests, Orca 2.5.1-style settings and presets with nozzle variants, a fake OrcaSlicer, the tab and the panel rendered in Chrome in English and French, the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). The 0.7.2 translations have not been proofread by native speakers yet (since 0.7.3, Orca's tabs and menu carry the names of Orca's own translation). Version 0.4.0 has run in a real Orca 2.5.1 (tab, analysis, clean profile names); so has 0.5.0 (new interface, analysis, profile choice), then the Prepare panel. Conversion with more than 4 filaments, and for printers other than the U1, are still to be tried on a real printer: feedback is welcome. Bambu Lab H3C and P3C: ready when Orca has their profiles.
+- **Version 0.8.1**: checked against the code and profiles of OrcaSlicer 2.5.3; tested outside OrcaSlicer, with the real printer profiles of 76 printers from Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (a real MakerWorld 3MF, a real PrusaSlicer project, Bambu Studio, PrusaSlicer, Snapmaker Orca and CAD projects built for the tests, Orca 2.5.1-style settings and presets with nozzle variants, a fake OrcaSlicer, the tab and the panel rendered in Chrome in English and French, the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). The 0.7.2 translations have not been proofread by native speakers yet (since 0.7.3, Orca's tabs and menu carry the names of Orca's own translation). Version 0.4.0 has run in a real Orca 2.5.1 (tab, analysis, clean profile names); so has 0.5.0 (new interface, analysis, profile choice), then the Prepare panel. Conversion with more than 4 filaments, and for printers other than the U1, are still to be tried on a real printer: feedback is welcome. Bambu Lab H3C and P3C: ready when Orca has their profiles.
 - **PrusaSlicer** projects: uncommon per-object settings (fuzzy skin…) are not carried over, a warning names them; resin (SLA) projects are refused. The PrusaSlicer conversion is still to be tried in a real Orca.
 - **Already sliced** files (`.gcode.3mf`, `.bgcode`): refused, they don't contain the model.
 - **Materials**: if neither your profiles nor Orca's profiles for your printer have the model's material, the plugin warns you but doesn't create a profile.
@@ -267,7 +271,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 | `LISEZMOI.md` | The same guide in French. |
 | `CHANGELOG.md` | Version history (in French). |
 | `docs/FONCTIONNEMENT.md` | Technical notes (3MF formats, painting, plates, color plan, project settings) to work on the code (in French). |
-| `docs/captures/` | Screenshots of the tab (home, analysis, file ready, hungry U1, Settings window, two printers, All in one color) and of the Prepare panel; English ones in `docs/captures/en/`. |
+| `docs/captures/` | Screenshots of the tab (home, analysis, file ready, hungry U1, Settings window, two printers, All in one color, merging colors) and of the Prepare panel; English ones in `docs/captures/en/`. |
 | `docs/visuals/` | Visuals for Orca Cloud and GitHub (banner, before / after, staged screenshots, the hungry U1 GIF). |
 | `docs/visuals/logo/` | The logo: icon (SVG, 512 px PNG), mascot without background, wide logo for dark or light backgrounds, tab icon. |
 | `tests/` | Automated tests (without Orca): `python tests/run_all.py`. See [tests/README.md](tests/README.md) (in French). |

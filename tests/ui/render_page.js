@@ -113,7 +113,7 @@ const fail = (msg, x) => { console.error(msg, x === undefined ? '' : JSON.string
   await page.waitForTimeout(1900);
   // autre profil pour la 5e couleur : garde apres le nouveau rendu et envoye a la conversion
   const sel = page.locator('select[data-f="0"][data-s="4"]');
-  const choice = +(await sel.locator('option').last().getAttribute('value'));   // le dernier profil propose
+  const choice = +(await sel.locator('option:not([value^="m"])').last().getAttribute('value'));   // le dernier profil propose (avant « Fusionner avec »)
   const groups = await sel.locator('optgroup').evaluateAll(gs => gs.map(g => g.children.length));
   if (groups.length < 2 || groups[1] < 1) fail('prereglages absents de la liste', groups);
   // un prereglage deja dans tes reglages est aussi dans « Tes preregl. », avec le meme numero de profil

@@ -1,5 +1,13 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.8.1 — 29/11/2026
+
+- **Fusionner des couleurs** (demandé par Dragg : « rajout possibilité de fusionner », en voyant un modèle dont deux couleurs allaient sur la même bobine) : plusieurs couleurs du modèle peuvent maintenant aller sur **un seul filament**. Au bout de la liste des profils de chaque couleur, **« Fusionner avec »** propose les autres couleurs du fichier : la couleur rejoint la ligne choisie, qui garde son profil et sa couleur et montre « + bleu (séparer) ». Sur une tête de la U1 (ou un emplacement de la boîte d'une imprimante à une buse), une case libre garde la place de la couleur partie, pour que les autres restent sur leur bobine ; au-delà, les lignes suivantes remontent. **« séparer »** la remet à sa place, avec le profil proposé par l'analyse.
+- **Proposé tout seul** : quand deux couleurs ont le même profil et une couleur presque identique (par exemple après avoir donné à une ligne la couleur d'une autre), « Avant de convertir » dit « Les couleurs 5 et 6 sont pareilles (même couleur, même profil). » avec un bouton **« Les fusionner »**.
+- Dans l'onglet et dans le panneau de Préparer, dans les 23 langues. Les fusions passent de l'un à l'autre et restent quand tu changes de langue, gardes ou non les supports de l'auteur ou choisis une autre imprimante ; avec « Un fichier par plaque », elles restent dans chaque fichier qui a les deux couleurs.
+- Le fichier converti a un filament de moins par couleur fusionnée : pièces et peinture des couleurs fusionnées sur le même filament, de la couleur montrée par la ligne. L'alerte de matière (« le modèle veut du PETG, le profil choisi est du PLA ») vaut pour chaque couleur d'un filament.
+- Tests : 879 vérifications, dont `test_merge.py` (nouveau). Dans Chrome, `check_081.py` vérifie la fusion dans l'onglet et le panneau (proposition, liste, séparer, plan échangé, nouvelle analyse, conversion du plan envoyé), dans 12 langues dont le russe, l'ukrainien, le chinois, le japonais, le coréen et le thaï. Les autres vérifications dans Chrome (onglet, panneau, 0.6.0, 0.7.0) passent toujours.
+
 ## 0.8.0 — 29/11/2026
 
 - **Nouveau nom : Munch-3MF** (avant : Mange-3MF). En anglais, « mange » est le nom d'une maladie de peau des chiens (remarque d'un membre du forum Snapmaker) ; « munch » veut dire mâchouiller, et la U1 mâchouille toujours tes 3MF. Le fichier du plugin garde son nom, `mange_3mf_any.py` : Orca s'en sert pour ranger les réglages mémorisés, et un autre nom ferait un deuxième onglet chez ceux qui ont installé le plugin depuis GitHub. Le nom du panneau de la U1 change aussi : Orca peut le remettre une fois à sa place par défaut.

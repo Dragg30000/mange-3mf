@@ -90,6 +90,26 @@ def bambu_multiplate(path_out, bed=256.0, part_ext=None, paint_obj8=True, plate_
     open(path_out, "wb").write(buf.getvalue())
     return path_out
 
+
+def twin_colors(path_out, plate_label="Plaque"):
+    """Les 7 couleurs de bambu_multiplate (0.8.1), mais la 6e est un bleu presque pareil au 4e (#1F5CD9 et #1E5BD8)
+    et la 7e (rose) est du PETG : deux couleurs a fusionner, et une autre matiere."""
+    bambu_multiplate(path_out, plate_label=plate_label)
+    z = zipfile.ZipFile(path_out)
+    files = {n: z.read(n) for n in z.namelist()}
+    z.close()
+    cfg = json.loads(files["Metadata/project_settings.config"])
+    cfg["filament_colour"][5] = "#1F5CD9FF"
+    cfg["filament_type"][6] = "PETG"
+    cfg["filament_settings_id"][6] = "Bambu PETG Basic @BBL X1C"
+    files["Metadata/project_settings.config"] = json.dumps(cfg).encode()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zo:
+        for n, d in files.items():
+            zo.writestr(n, d)
+    open(path_out, "wb").write(buf.getvalue())
+    return path_out
+
 if __name__ == "__main__":
     import sys
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "synthetic_x1c_7colors.3mf")

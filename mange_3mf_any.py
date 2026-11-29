@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.8.0"
+# version = "0.8.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.8.0"
+VERSION = "0.8.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -300,6 +300,10 @@ TEXTS = {
         "extra_sub": "pas utilisée par le modèle",
         "extras_note": "Les couleurs en plus ne servent à aucune pièce : elles seront dans le projet, prêtes pour peindre ou changer la couleur d'une pièce dans Orca.",
         "add_color": "+ Ajouter une couleur",
+        "grp_merge": "Fusionner avec",
+        "merge_split": "séparer",
+        "merge_offer": "Les couleurs {0} et {1} sont pareilles (même couleur, même profil).",
+        "merge_do": "Les fusionner",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -637,6 +641,10 @@ TEXTS = {
         "extra_sub": "not used by the model",
         "extras_note": "Extra colors are not used by any part: they will be in the project, ready to paint or to recolor a part in Orca.",
         "add_color": "+ Add a color",
+        "grp_merge": "Merge with",
+        "merge_split": "split",
+        "merge_offer": "Colors {0} and {1} are the same (same color, same profile).",
+        "merge_do": "Merge them",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -969,6 +977,10 @@ TEXTS = {
         "extras_note": "Zusätzliche Farben werden von keinem Teil verwendet: Sie sind im Projekt, bereit zum "
                        "Bemalen oder um ein Teil in Orca umzufärben.",
         "add_color": "+ Farbe hinzufügen",
+        "grp_merge": "Zusammenführen mit",
+        "merge_split": "trennen",
+        "merge_offer": "Die Farben {0} und {1} sind gleich (gleiche Farbe, gleiches Profil).",
+        "merge_do": "Zusammenführen",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1302,6 +1314,10 @@ TEXTS = {
         "extras_note": "Ninguna pieza usa los colores extra: estarán en el proyecto, listos para pintar o "
                        "para cambiar el color de una pieza en Orca.",
         "add_color": "+ Añadir un color",
+        "grp_merge": "Fusionar con",
+        "merge_split": "separar",
+        "merge_offer": "Los colores {0} y {1} son iguales (mismo color, mismo perfil).",
+        "merge_do": "Fusionar",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1636,6 +1652,10 @@ TEXTS = {
         "extras_note": "I colori extra non sono usati da nessuna parte: saranno nel progetto, pronti per "
                        "dipingere o ricolorare una parte in Orca.",
         "add_color": "+ Aggiungi un colore",
+        "grp_merge": "Unisci con",
+        "merge_split": "separa",
+        "merge_offer": "I colori {0} e {1} sono uguali (stesso colore, stesso profilo).",
+        "merge_do": "Unisci",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -1968,6 +1988,10 @@ TEXTS = {
         "extras_note": "Cap peça no utilitza els colors extra: seran al projecte, a punt per pintar o per "
                        "canviar el color d'una peça a Orca.",
         "add_color": "+ Afegeix un color",
+        "grp_merge": "Fusiona amb",
+        "merge_split": "separa",
+        "merge_offer": "Els colors {0} i {1} són iguals (mateix color, mateix perfil).",
+        "merge_do": "Fusiona",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2306,6 +2330,10 @@ TEXTS = {
         "extras_note": "Barvy navíc nepoužívá žádný díl: budou v projektu, připravené k malování nebo k "
                        "přebarvení dílu v Orca.",
         "add_color": "+ Přidat barvu",
+        "grp_merge": "Sloučit s",
+        "merge_split": "oddělit",
+        "merge_offer": "Barvy {0} a {1} jsou stejné (stejná barva, stejný profil).",
+        "merge_do": "Sloučit",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2637,6 +2665,10 @@ TEXTS = {
         "extras_note": "Kolore gehigarriak ez ditu inongo piezak erabiltzen: proiektuan egongo dira, Orcan "
                        "margotzeko edo pieza baten kolorea aldatzeko prest.",
         "add_color": "+ Gehitu kolore bat",
+        "grp_merge": "Batu honekin",
+        "merge_split": "bereizi",
+        "merge_offer": "{0}. eta {1}. koloreak berdinak dira (kolore bera, profil bera).",
+        "merge_do": "Batu",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -2982,6 +3014,10 @@ TEXTS = {
         "extras_note": "Az extra színeket egyik alkatrész sem használja: benne lesznek a projektben, készen "
                        "arra, hogy fests velük vagy átszínezz egy alkatrészt az Orcában.",
         "add_color": "+ Szín hozzáadása",
+        "grp_merge": "Összevonás ezzel",
+        "merge_split": "szétválasztás",
+        "merge_offer": "A(z) {0}. és a(z) {1}. szín egyforma (ugyanaz a szín, ugyanaz a profil).",
+        "merge_do": "Összevonás",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3321,6 +3357,10 @@ TEXTS = {
         "extras_note": "追加の色はどのパーツにも使われません。プロジェクトに入るので、Orca でペイントやパーツ"
                        "の色替えに使えます。",
         "add_color": "+ 色を追加",
+        "grp_merge": "統合先",
+        "merge_split": "分ける",
+        "merge_offer": "色 {0} と {1} は同じです（同じ色、同じプロファイル）。",
+        "merge_do": "統合する",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3653,6 +3693,10 @@ TEXTS = {
         "extras_note": "추가 색은 어떤 부품에도 쓰이지 않습니다. 프로젝트에 들어가 있어서 Orca에서 칠하거나 부"
                        "품 색을 바꿀 때 쓸 수 있습니다.",
         "add_color": "+ 색 추가",
+        "grp_merge": "다음 색과 합치기",
+        "merge_split": "나누기",
+        "merge_offer": "{0}번 색과 {1}번 색이 같아요 (같은 색, 같은 프로필).",
+        "merge_do": "합치기",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -3982,6 +4026,10 @@ TEXTS = {
         "extras_note": "Papildomų spalvų nenaudoja jokia dalis: jos bus projekte, paruoštos dažymui arba "
                        "dalies spalvai pakeisti Orca programoje.",
         "add_color": "+ Pridėti spalvą",
+        "grp_merge": "Sujungti su",
+        "merge_split": "atskirti",
+        "merge_offer": "{0} ir {1} spalvos vienodos (ta pati spalva, tas pats profilis).",
+        "merge_do": "Sujungti",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4318,6 +4366,10 @@ TEXTS = {
         "extras_note": "Extra kleuren worden door geen enkel onderdeel gebruikt: ze zitten in het project, "
                        "klaar om in Orca te schilderen of een onderdeel een andere kleur te geven.",
         "add_color": "+ Kleur toevoegen",
+        "grp_merge": "Samenvoegen met",
+        "merge_split": "splitsen",
+        "merge_offer": "De kleuren {0} en {1} zijn gelijk (zelfde kleur, zelfde profiel).",
+        "merge_do": "Samenvoegen",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4656,6 +4708,10 @@ TEXTS = {
         "extras_note": "Dodatkowe kolory nie są używane przez żadną część: będą w projekcie, gotowe do "
                        "malowania albo zmiany koloru części w Orca.",
         "add_color": "+ Dodaj kolor",
+        "grp_merge": "Połącz z",
+        "merge_split": "rozdziel",
+        "merge_offer": "Kolory {0} i {1} są takie same (ten sam kolor, ten sam profil).",
+        "merge_do": "Połącz",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -4989,6 +5045,10 @@ TEXTS = {
         "extras_note": "As cores extras não são usadas por nenhuma peça: elas estarão no projeto, prontas "
                        "para pintar ou mudar a cor de uma peça no Orca.",
         "add_color": "+ Adicionar uma cor",
+        "grp_merge": "Juntar com",
+        "merge_split": "separar",
+        "merge_offer": "As cores {0} e {1} são iguais (mesma cor, mesmo perfil).",
+        "merge_do": "Juntar",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5322,6 +5382,10 @@ TEXTS = {
         "extras_note": "Дополнительные цвета не используются ни одной деталью: они будут в проекте, готовые "
                        "для покраски или смены цвета детали в Orca.",
         "add_color": "+ Добавить цвет",
+        "grp_merge": "Объединить с",
+        "merge_split": "разделить",
+        "merge_offer": "Цвета {0} и {1} одинаковые (тот же цвет, тот же профиль).",
+        "merge_do": "Объединить",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5652,6 +5716,10 @@ TEXTS = {
         "extras_note": "Extra färger används inte av någon del: de finns i projektet, redo att måla med eller "
                        "ge en del ny färg i Orca.",
         "add_color": "+ Lägg till en färg",
+        "grp_merge": "Slå ihop med",
+        "merge_split": "dela upp",
+        "merge_offer": "Färgerna {0} och {1} är likadana (samma färg, samma profil).",
+        "merge_do": "Slå ihop",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -5983,6 +6051,10 @@ TEXTS = {
         "extra_sub": "โมเดลไม่ได้ใช้",
         "extras_note": "ไม่มีชิ้นส่วนใดใช้สีเพิ่มเติม: สีเหล่านี้จะอยู่ในโปรเจกต์ พร้อมสำหรับระบายสีหรือเปลี่ยนสีชิ้นส่วนใน Orca",
         "add_color": "+ เพิ่มสี",
+        "grp_merge": "รวมกับ",
+        "merge_split": "แยก",
+        "merge_offer": "สี {0} และ {1} เหมือนกัน (สีเดียวกัน โปรไฟล์เดียวกัน)",
+        "merge_do": "รวม",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6300,6 +6372,10 @@ TEXTS = {
         "extras_note": "Ek renkler hiçbir parçada kullanılmaz: projede yer alırlar, Orca'da boyamak ya da bir "
                        "parçanın rengini değiştirmek için hazırdırlar.",
         "add_color": "+ Renk ekle",
+        "grp_merge": "Şu renkle birleştir",
+        "merge_split": "ayır",
+        "merge_offer": "{0} ve {1} numaralı renkler aynı (aynı renk, aynı profil).",
+        "merge_do": "Birleştir",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6634,6 +6710,10 @@ TEXTS = {
         "extras_note": "Додаткові кольори не використовуються жодною деталлю: вони будуть у проєкті, готові "
                        "для розфарбування чи зміни кольору деталі в Orca.",
         "add_color": "+ Додати колір",
+        "grp_merge": "Об'єднати з",
+        "merge_split": "розділити",
+        "merge_offer": "Кольори {0} і {1} однакові (той самий колір, той самий профіль).",
+        "merge_do": "Об'єднати",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -6966,6 +7046,10 @@ TEXTS = {
         "extras_note": "Không phần nào dùng các màu bổ sung: chúng sẽ có trong dự án, sẵn sàng để tô hoặc đổi "
                        "màu một phần trong Orca.",
         "add_color": "+ Thêm màu",
+        "grp_merge": "Gộp với",
+        "merge_split": "tách ra",
+        "merge_offer": "Màu {0} và {1} giống nhau (cùng màu, cùng profile).",
+        "merge_do": "Gộp lại",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7295,6 +7379,10 @@ TEXTS = {
         "extra_sub": "模型未使用",
         "extras_note": "额外颜色不会用于任何零件：它们会出现在项目中，可在 Orca 中用来涂色或给零件换色。",
         "add_color": "+ 添加颜色",
+        "grp_merge": "合并到",
+        "merge_split": "拆开",
+        "merge_offer": "颜色 {0} 和 {1} 相同（颜色相同，预设相同）。",
+        "merge_do": "合并",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7610,6 +7698,10 @@ TEXTS = {
         "extra_sub": "模型未使用",
         "extras_note": "額外顏色不會用在任何零件上：它們會出現在專案中，可在 Orca 中用來塗色或替零件換色。",
         "add_color": "+ 新增顏色",
+        "grp_merge": "合併到",
+        "merge_split": "拆開",
+        "merge_offer": "顏色 {0} 和 {1} 相同（顏色相同，預設相同）。",
+        "merge_do": "合併",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -11223,11 +11315,15 @@ def convert(src, template, files, progress=None):
         for j, s in enumerate(f["slots"]):
             if not s["src"]:
                 continue
-            fl = src.filament(s["src"][0])
             name, ftype = template.profile(s["base"])[:2]
-            want, have = fl["base"], base_type(ftype)
-            if want != "?" and have != "?" and want != have:
-                report["warnings"].append(tr("w_material", j + 1, color_name(fl["color"]), want, name or "?", have))
+            have, told = base_type(ftype), set()
+            # chaque matiere des couleurs de ce filament (plusieurs couleurs si elles sont fusionnees)
+            for i in s["src"]:
+                fl = src.filament(i)
+                want = fl["base"]
+                if want != "?" and have != "?" and want != have and want not in told:
+                    told.add(want)
+                    report["warnings"].append(tr("w_material", j + 1, color_name(fl["color"]), want, name or "?", have))
         data = build_output(src, template, f["plates"], f["slots"], report, keep_supports=src.keep_supports)
         results.append({"name": output_name(src, plates, multiple, out_tag(template)), "data": data,
                         "plates": [p.id for p in plates], "map": slot_mapping(f["slots"]),
@@ -11733,7 +11829,9 @@ input.pick:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(
 input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swatch{border:none;border-radius:50%}
 .prof{display:flex;align-items:center;gap:8px;min-width:0}.prof select{flex:1}
 .warn{display:flex;gap:7px;align-items:center;color:#F3C98A;font-size:12px;margin-top:3px}
-a.reset{color:var(--teal);cursor:pointer;text-decoration:underline}
+a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
+.tr .cn .mg .dot{width:10px;height:10px;vertical-align:-1px;margin:0 4px 0 1px}
+.notes button.mrg{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
 .changed{color:var(--teal)}
 /* result: 3 steps */
 .gest{display:flex;flex-direction:column;gap:8px}
@@ -11996,8 +12094,8 @@ function flow(f){return f=="High Flow"?t("hf"):(f=="Standard"?t("std"):f)}
 function bed(x){return x.bed_type?(BEDS[x.bed_type]?t(BEDS[x.bed_type]):x.bed_type):""}
 function docIcon(band,label){return '<svg width="30" height="35" viewBox="0 0 40 46" aria-hidden="true"><path d="M3 4a3 3 0 0 1 3-3h20l11 11v29a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#E9EAEC"/><path d="M26 1v11h11" fill="#C9CBCF"/><rect x="3" y="26" width="34" height="11" fill="'+band+'"/><text x="20" y="34.6" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+(label.length>3?7:9)+'" fill="#fff">'+label+'</text><path d="M20 8l6 3.4-6 3.4-6-3.4z" fill="#2B7BE4"/><path d="M14 11.4l6 3.4v6.6l-6-3.4z" fill="#E53935"/><path d="M26 11.4l-6 3.4v6.6l6-3.4z" fill="#F2C230"/></svg>'}
 /* ---- head ---- */
-function legendHtml(){var a=S.an;if(!a||!a.files.length)return"";var seen={},h="";
- a.files[0].slots.forEach(function(sl){if(sl.pad||sl.extra||seen[sl.n])return;   /* les couleurs du modele seulement */seen[sl.n]=1;h+='<span><em>'+sl.n+'</em>'+dot(slotCol(a,sl))+esc(cap1(sl.merged?t("all_colors",sl.merged):sl.name))+'</span>'});return h}
+function legendHtml(){var a=S.an;if(!a||!a.files.length)return"";var seen={},h="",f0=a.files[0];
+ f0.slots.forEach(function(sl){if(sl.pad||sl.extra||seen[sl.n])return;   /* les couleurs du modele seulement */seen[sl.n]=1;h+='<span><em>'+sl.n+'</em>'+dot(slotCol(a,sl))+esc(cap1(sl.merged?t("all_colors",sl.merged):rowName(f0,sl)))+'</span>'});return h}
 function thumbHtml(){var a=S.an;if(!a)return"";var p=a.plates.length==1&&a.plates[0].thumb?a.plates[0]:null;
  if(p)return '<img src="'+p.thumb+'" alt="">';return '<div style="display:flex;flex-wrap:wrap;gap:3px;width:46px;justify-content:center">'+a.filaments.slice(0,9).map(function(f){return dot(f.color,12)}).join("")+'</div>'}
 function renderHead(){var v=V(),title="",sub="",leg="",th="";
@@ -12092,20 +12190,69 @@ function groupList(groups){var out=[];[["slot","grp_slots"],["user","grp_user"],
   var by={},order=[];l.forEach(function(o){var v=o.p.vendor||"";if(!by[v]){by[v]=[];order.push(v)}by[v].push(o)});
   order.forEach(function(v){out.push([t("grp_system")+(v?" · "+v:""),by[v]])})});return out}
 function fil(i){var a=S.an;for(var j=0;j<a.filaments.length;j++)if(a.filaments[j].index==i)return a.filaments[j];return{color:"#808080",name:"?",type:"?",plates:[]}}
-function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null)S.onePer=!!a.one_per_plate;var h="";
+/* ---- fusion : plusieurs couleurs du modele sur un seul filament ----
+   f.atoms : les couleurs du modele telles que l'analyse les donne (home : leur ligne). Une ligne fusionnee a pour src
+   la suite des src de ses couleurs ; la premiere lui donne son nom, sa couleur et sa place. */
+function isModel(s){return!!(s&&!s.pad&&!s.extra&&s.src&&s.src.length)}
+function initAtoms(f){if(f.atoms)return;f.atoms=[];f.slots.forEach(function(s,i){if(!isModel(s))return;var c=JSON.parse(JSON.stringify(s));delete c.pick;c.home=i;f.atoms.push(c)})}
+/* couleurs du modele d'une suite src (null si elle ne va pas avec cette analyse) */
+function partsOf(f,src){var by={},out=[],p=0;(f.atoms||[]).forEach(function(x){x.src.forEach(function(i){by[i]=x})});
+ while(p<src.length){var x=by[src[p]];if(!x||out.indexOf(x)>=0)return null;
+  for(var j=0;j<x.src.length;j++)if(src[p+j]!=x.src[j])return null;out.push(x);p+=x.src.length}return out}
+function parts(f,sl){return isModel(sl)?(partsOf(f,sl.src)||[]):[]}
+function rowName(f,sl){var ps=parts(f,sl);return ps.length>1?ps.map(function(x){return x.name}).join(" + "):sl.name}
+function platesOf(ps,sl){if(ps.length<2)return sl.plates||[];var all=[];ps.forEach(function(x){(x.plates||[]).forEach(function(p){if(all.indexOf(p)<0)all.push(p)})});
+ return all.sort(function(x,y){return x-y})}
+function copyAtom(x){var r=JSON.parse(JSON.stringify(x));delete r.home;return r}
+function rowOfAtom(f,x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModel(s)&&s.src[0]==x.src[0])return s}return null}
+/* nouvelle case libre a la place i : le profil de cette case de tes reglages, comme l'analyse */
+function padBase(a,i){var k=a.profiles.filter(function(p){return p.group=="slot"}).length;return i<k?i:0}
+/* ligne i retiree : sur une place de l'imprimante (tete de la U1, emplacement de la boite), une case libre la
+   remplace et les autres couleurs gardent la leur ; au-dela, les lignes suivantes remontent */
+function freeAt(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
+ if(i<pos)f.slots[i]={n:i+1,src:[],base:padBase(a,i),pad:true};else f.slots.splice(i,1);
+ var min=(pr.kind||"tools")=="tools"?(pr.heads||a.heads||1):1;
+ while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}
+ f.slots.forEach(function(s,k){s.n=k+1})}
+/* la ligne from rejoint la ligne to (un seul filament) : le profil et la couleur de to restent */
+function mergeRows(a,f,from,to){var x=f.slots[from],y=f.slots[to];if(!isModel(x)||!isModel(y)||x===y)return;
+ y.src=y.src.concat(x.src);freeAt(a,f,from)}
+function canSplit(a,f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(a.max_filaments||16)}
+/* « separer » : la couleur k d'une ligne fusionnee retrouve sa ligne, avec le profil propose par l'analyse */
+function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];if(!x||k<1)return;
+ sl.src=sl.src.filter(function(i){return x.src.indexOf(i)<0});
+ var r=copyAtom(x),h=x.home,nx=f.slots.filter(function(s){return!s.extra}).length;
+ if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r);
+ f.slots.forEach(function(s,i){s.n=i+1})}
+/* couleurs pareilles : meme profil et couleur presque identique ; [fichier, ligne gardee, ligne a fusionner] */
+function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
+ for(var i=0;i<6;i+=2)if(Math.abs(parseInt(c1.substr(i,2),16)-parseInt(c2.substr(i,2),16))>10)return false;return true}
+function twins(a){var out=[];if(a.one_color)return out;
+ a.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModel(s))rows.push(i)});
+  rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
+   if(x.base==y.base&&near(slotCol(a,x),slotCol(a,y))){out.push([fi,i,j]);break}}})});return out}
+/* « Fusionner avec », au bout de la liste des profils d'une couleur du modele : les autres couleurs du fichier */
+function mergeOpts(a,f,sl){if(a.one_color||!isModel(sl))return"";var o="";
+ f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))o+='<option value="m'+j+'">'+esc(y.n+" · "+cap1(rowName(f,y)))+'</option>'});
+ return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
+function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null)S.onePer=!!a.one_per_plate;var h="";a.files.forEach(initAtoms);
  a.files.forEach(function(f,fi){
   h+='<div class="grp"'+(fi?' style="margin-top:18px"':'')+'>'+(a.files.length>1?'<h3>'+esc(t("file_n",fi+1))+esc(f.name)+' <span>'+esc(colors(f.colors))+' → '+esc(t("n_filaments",f.slots.length))+'</span></h3>':'');
   h+='<div class="th"><span></span><span>'+esc(t("th_color"))+'</span><span>'+esc(t("th_plates"))+'</span><span>'+esc(t("th_profile"))+'</span></div>';
   var pads=[],nex=0,maxF=a.max_filaments||16;
   /* une ligne par filament du projet : couleur du modele, case libre de la U1 (pad) ou couleur en plus (extra) */
-  f.slots.forEach(function(sl,si){var p=a.profiles[sl.base]||{},free=sl.pad||sl.extra;
-   var warn=(!free&&sl.ftype&&sl.ftype!="?"&&p.base&&p.base!="?"&&p.base!=sl.ftype)?'<div class="warn"><i class="mk"></i>'+esc(t("warn_material",sl.ftype,p.base))+'</div>':'';
+  f.slots.forEach(function(sl,si){var p=a.profiles[sl.base]||{},free=sl.pad||sl.extra,ps=parts(f,sl),wt=[];
+   /* matiere de chaque couleur de la ligne (plusieurs si elle est fusionnee) */
+   (ps.length?ps:free?[]:[sl]).forEach(function(x){var ft=x.ftype;if(ft&&ft!="?"&&p.base&&p.base!="?"&&p.base!=ft&&wt.indexOf(ft)<0)wt.push(ft)});
+   var warn=wt.map(function(ft){return '<div class="warn"><i class="mk"></i>'+esc(t("warn_material",ft,p.base))+'</div>'}).join("");
+   /* couleurs fusionnees dans cette ligne : « + bleu (separer) » */
+   var mg=ps.slice(1).map(function(x,k){return '<div class="sub mg">+ '+dot(x.color)+esc(x.name)+(canSplit(a,f,x)?' (<a class="split" data-mf="'+fi+'" data-ms="'+si+'" data-mk="'+(k+1)+'">'+esc(t("merge_split"))+'</a>)':'')+'</div>'}).join("");
    var col=slotCol(a,sl),extra=[];if(sl.pad)pads.push(sl.n);if(sl.extra)nex++;
    if(!free){if(sl.mixed)extra.push(esc(t("mixed")));if(sl.same>1&&!sl.merged)extra.push(esc(t("same_n",sl.same)));if(sl.mem!=null&&sl.base==sl.mem)extra.push(esc(t("mem_used")))}
    if(sl.pick)extra.push('<span class="changed">'+esc(t("color_changed"))+'</span> (<a class="reset" data-rf="'+fi+'" data-rs="'+si+'">'+esc(t(free?"color_reset_prof":"color_reset"))+'</a>)');
    var nm=free?t(sl.pad?"pad_name":"extra_name"):sl.merged?t("all_colors",sl.merged):sl.name,sub=free?t(sl.pad?"pad_sub":"extra_sub"):sl.merged?t("all_colors_sub"):[sl.type,sl.preset].filter(Boolean).join(", ");
-   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'" value="'+esc(String(col).slice(0,7))+'" title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
-    +'<span class="pl">'+(free?'—':esc(sl.plates.join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+'</select>'
+   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'" value="'+esc(String(col).slice(0,7))+'" title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
+    +'<span class="pl">'+(free?'—':esc(platesOf(ps,sl).join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+mergeOpts(a,f,sl)+'</select>'
     +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'+warn+'</div></div>'});
   var pk=a.printer&&a.printer.kind&&a.printer.kind!="tools"?"pads_box_":"pads_";   /* tetes de la U1, ou emplacements de ta boite */
   if(pads.length)h+='<div class="muted small" style="margin-top:6px">'+esc(pads.length>1?t(pk+"many",pads.slice(0,-1).join(", "),pads[pads.length-1]):t(pk+"one",pads[0]))+'</div>';
@@ -12119,6 +12266,8 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  $("plates").innerHTML=a.plates.map(function(p){return '<div class="plate"><div class="pv">'+(p.thumb?'<img src="'+p.thumb+'" alt="">':p.filaments.map(function(i){return dot(fil(i).color,20)}).join(""))+'</div><div class="pl"><span class="num gr">'+p.id+'</span><span>'+esc(/^(plaque|plate)\s*\d+$/i.test(p.name||"")?"":p.name||"")+'</span><span class="ds">'+(p.thumb?p.filaments.map(function(i){return dot(fil(i).color,10)}).join(""):'')+'</span></div></div>'}).join("");
  var nn="",maxf=0;a.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra}).length)});
  capNotes(a,maxf,a.plates.length>1&&!S.onePer).forEach(function(n){nn+='<div><i class="mk'+(n[0]?" "+n[0]:"")+'"></i><span>'+esc(n[1])+'</span></div>'});
+ twins(a).slice(0,3).forEach(function(w){var f=a.files[w[0]];
+  nn+='<div><i class="mk teal"></i><span>'+esc((a.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",f.slots[w[1]].n,f.slots[w[2]].n))+' <button class="mrg" data-mf="'+w[0]+'" data-mi="'+w[1]+'" data-mj="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
  a.warnings.forEach(function(w){nn+='<div><i class="mk"></i><span>'+esc(w)+'</span></div>'});
  if(a.not_ready)nn+='<div><i class="mk coral"></i><span>'+esc(a.not_ready)+'</span></div>';
  if(!nn)nn='<div><i class="mk grey"></i><span>'+esc(t("all_good"))+'</span></div>';
@@ -12134,7 +12283,10 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  /* supports de l'auteur : nouvelle analyse, tes choix restent (le plugin les reporte, « kept ») */
  var oc=$("oneCol");if(oc)oc.onchange=function(){oc.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,one_color:oc.checked})};
  var ks=$("keepSup");if(ks)ks.onchange=function(){ks.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,supports:ks.checked})};
- each("select[data-f]",function(sel){sel.onchange=function(){a.files[+sel.getAttribute("data-f")].slots[+sel.getAttribute("data-s")].base=+sel.value;renderAnalysis(a)}});
+ each("select[data-f]",function(sel){sel.onchange=function(){var f=a.files[+sel.getAttribute("data-f")],si=+sel.getAttribute("data-s"),v=String(sel.value);
+  if(v.charAt(0)=="m")mergeRows(a,f,si,+v.slice(1));else f.slots[si].base=+v;renderAnalysis(a)}});
+ each("button.mrg",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-mj"),+b.getAttribute("data-mi"));renderAnalysis(a)}});
+ each("a.split",function(x){x.onclick=function(){splitRow(a,a.files[+x.getAttribute("data-mf")],+x.getAttribute("data-ms"),+x.getAttribute("data-mk"));renderAnalysis(a)}});
  each("input.pick",function(inp){inp.onchange=function(){var sl=a.files[+inp.getAttribute("data-cf")].slots[+inp.getAttribute("data-cs")],v=inp.value.toUpperCase(),was=sl.pick;delete sl.pick;if(v!=String(slotCol(a,sl)).slice(0,7).toUpperCase())sl.pick=v;else if(!was)return;renderAnalysis(a)}});
  each("button.addc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(f.slots.length>=(a.max_filaments||16))return;
   f.slots.push({n:f.slots.length+1,src:[],extra:true,base:nextBase(a,f),pick:null});renderAnalysis(a)}});
@@ -12150,20 +12302,24 @@ function capNotes(a,maxf,split){var P=a.printer||{kind:"tools",capacity:4,u1:tru
  if(split&&P.kind!="single")out.push(["grey",t("need_split")]);return out}
 /* « Tout en une couleur » : une imprimante a une bobine, un modele a plusieurs couleurs */
 function oneColOk(a){return!!(a.one_color||(a.printer&&a.printer.kind=="single"&&a.filaments.length>1))}
-/* couleur envoyee au plugin : rien pour garder celle du modele ou de la case des reglages */
-function sendCol(a,sl){if(sl.pick)return sl.pick;if(!(sl.pad||sl.extra||sl.merged))return null;var p=a.profiles[sl.base]||{};return p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
+/* couleur envoyee au plugin : rien pour garder celle du modele ou de la case des reglages ; une ligne fusionnee
+   garde celle qu'elle montre (sa premiere couleur), pas celle de la bobine */
+function sendCol(a,sl,f){if(sl.pick)return sl.pick;if(f&&parts(f,sl).length>1)return sl.known===false?null:String(sl.color||"#808080").slice(0,7);if(!(sl.pad||sl.extra||sl.merged))return null;var p=a.profiles[sl.base]||{};return p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
 /* plan envoye au plugin : a la conversion, et a chaque changement (le panneau de Preparer montre et convertit le meme) */
-function planOf(a){return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(sl){return{src:sl.src,base:sl.base,color:sendCol(a,sl),extra:!!sl.extra}})}})}
+function planOf(a){return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(sl){return{src:sl.src,base:sl.base,color:sendCol(a,sl,f),extra:!!sl.extra}})}})}
 var lastPlan="";
-/* plan venu du panneau de Preparer : profils, couleurs choisies, couleurs en plus. false s'il ne va pas avec cette analyse. */
+/* plan venu du panneau de Preparer : profils, couleurs choisies, couleurs en plus, fusions. false s'il ne va pas avec cette analyse. */
 function applyPlan(a,files){if(!files||files.length!=a.files.length)return false;
- var next=files.map(function(pf,fi){var model={};a.files[fi].slots.forEach(function(s){if(!s.pad&&!s.extra&&s.src&&s.src.length)model[s.src[0]]=s});
-  return (pf.slots||[]).map(function(ps,i){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null,p=a.profiles[ps.base]||{};
-   if(src.length){var sl=model[src[0]];if(!sl)return null;return{sl:sl,base:+ps.base,pick:c}}
-   var pc=p.group!="slot"&&p.color?String(p.color).slice(0,7).toUpperCase():null,o={n:i+1,src:[],base:+ps.base,pick:c&&c!=pc?c:null};
-   if(ps.extra)o.extra=true;else o.pad=true;return{sl:o,base:+ps.base,pick:o.pick}})});
- if(next.some(function(f){return f.some(function(x){return!x})}))return false;
- a.files.forEach(function(f,fi){f.slots=next[fi].map(function(x,i){var sl=x.sl;sl.base=x.base;if(x.pick)sl.pick=x.pick;else delete sl.pick;if(sl.extra&&sl.pick===undefined)sl.pick=null;sl.n=i+1;return sl})});
+ var next=files.map(function(pf,fi){var f=a.files[fi],used=[],ok=true;initAtoms(f);
+  var rows=(pf.slots||[]).map(function(ps,i){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null,p=a.profiles[ps.base]||{},o;
+   if(src.length){var pt=partsOf(f,src);if(!pt||pt.some(function(x){return used.indexOf(x)>=0})){ok=false;return null}used=used.concat(pt);
+    var hd=pt[0];o=rowOfAtom(f,hd)||copyAtom(hd);o.src=src.slice();o.base=+ps.base;
+    if(c&&!(pt.length>1&&c==String(hd.color||"").slice(0,7).toUpperCase()))o.pick=c;else delete o.pick;return o}
+   var pc=p.group!="slot"&&p.color?String(p.color).slice(0,7).toUpperCase():null;o={n:i+1,src:[],base:+ps.base,pick:c&&c!=pc?c:null};
+   if(ps.extra)o.extra=true;else{o.pad=true;if(!o.pick)delete o.pick}return o});
+  return ok&&used.length==f.atoms.length?rows:null});
+ if(next.some(function(x){return!x}))return false;
+ a.files.forEach(function(f,fi){f.slots=next[fi];f.slots.forEach(function(s,i){s.n=i+1})});
  return true}
 function planSync(a){if(!a||!a.token)return;var p=planOf(a),k=a.token+"|"+JSON.stringify(p);if(k==lastPlan)return;lastPlan=k;send({command:"plan",token:a.token,files:p})}
 /* couleur en plus : prend la premiere case de tes reglages pas encore dans le fichier */
@@ -12175,8 +12331,22 @@ function carryExtras(old,a){var ex=[];
  a.files.forEach(function(f){ex.forEach(function(e){if(f.slots.length>=(a.max_filaments||16))return;var b=-1;
   a.profiles.forEach(function(p,i){if(b<0&&p.name==e.name&&p.group==e.group)b=i});
   f.slots.push({n:f.slots.length+1,src:[],extra:true,base:b<0?nextBase(a,f):b,pick:e.pick})})})}
-function keepBases(old,a){if(old.files.length==a.files.length)a.files.forEach(function(f,fi){var o=old.files[fi].slots.filter(function(s){return!s.extra});if(o.length!=f.slots.length)return;
- f.slots.forEach(function(sl,si){sl.base=o[si].base;if(o[si].pick)sl.pick=o[si].pick})});carryExtras(old,a)}
+/* meme analyse, autre langue : fusions, profils et couleurs choisies restent */
+function keepBases(old,a){carryMerges(old,a,false);
+ if(old.files.length==a.files.length)a.files.forEach(function(f,fi){var of=old.files[fi],by={};of.slots.forEach(function(s){if(isModel(s))by[s.src[0]]=s});
+  f.slots.forEach(function(sl,si){var o=isModel(sl)?by[sl.src[0]]:sl.pad&&of.slots[si]&&of.slots[si].pad?of.slots[si]:null;if(!o)return;
+   sl.base=o.base;if(o.pick)sl.pick=o.pick;else delete sl.pick})});carryExtras(old,a)}
+/* nouvelle analyse du meme 3MF : les couleurs fusionnees le restent (fichier par fichier, sinon dans chaque fichier
+   ou elles sont ; keep : profil et couleur choisie de la ligne fusionnee repris, retrouves par le nom du profil) */
+function carryMerges(old,a,keep){var same=old.files.length==a.files.length;
+ a.files.forEach(function(f,fi){initAtoms(f);
+  (same?[old.files[fi]]:old.files).forEach(function(of){if(!of||!of.atoms)return;of.slots.forEach(function(os){var pt=parts(of,os);if(pt.length<2)return;
+   var rows=[];pt.forEach(function(x){var r=rowFor(f,x);if(r&&rows.indexOf(r)<0)rows.push(r)});if(rows.length<2)return;
+   var hd=rows[0];rows.slice(1).forEach(function(r){mergeRows(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))});
+   if(keep){var b=sameProf(old,a,os.base);if(b>=0)hd.base=b;if(os.pick)hd.pick=os.pick;else delete hd.pick}})})})}
+/* ligne de f qui a une des couleurs de x (une couleur d'une autre analyse du meme 3MF) */
+function rowFor(f,x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModel(s)&&s.src.some(function(k){return x.src.indexOf(k)>=0}))return s}return null}
+function sameProf(old,a,b){var p=old.profiles[b];if(!p)return-1;for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].name==p.name&&a.profiles[i].group==p.group)return i;return-1}
 $("convert").onclick=function(){var a=S.an;if(S.busy||!a)return;S.busy=true;S.conv=true;$("cancel").disabled=true;status("info",esc(t("converting")),true);
  send({command:"convert",token:S.token,template:S.choice,files:planOf(a)})};
 /* ---- result: open it in Orca in 3 steps ---- */
@@ -12216,11 +12386,12 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
  else if(m.command=="choices"){S.choices=m.n;renderMem()}
- else if(m.command=="analysis"){
+ else if(m.command=="analysis"){(m.files||[]).forEach(initAtoms);
   if(m.relabel){if(S.an&&S.an.token==m.token){keepBases(S.an,m);renderAnalysis(m,false)}return}
   if(S.skip>0){S.skip--;return}
   S.runTok=null;
-  if(S.an&&S.an.token==m.token&&!m.kept)carryExtras(S.an,m);   /* nouveau plan du meme fichier (kept : tes choix y sont deja) */
+  /* nouveau plan du meme fichier : fusions et couleurs en plus reportees (kept : tes autres choix y sont deja) */
+  if(S.an&&S.an.token==m.token){carryMerges(S.an,m,!!m.kept);if(!m.kept)carryExtras(S.an,m)}
   S.busy=false;S.copied=false;S.res=null;status();renderAnalysis(m,!m.kept);view("an");burpDots(U.mini,modelCols(m));
   if(U.on){u1Set(U.mini,"idle full");eatBurp(m)}else u1Flash(U.mini,"burp",1800)}
  else if(m.command=="plan"){if(S.an&&m.token==S.an.token&&!S.conv&&applyPlan(S.an,m.files)){lastPlan=S.an.token+"|"+JSON.stringify(planOf(S.an));renderAnalysis(S.an)}}
@@ -12344,6 +12515,10 @@ body[data-v=drag] .zone{border-color:var(--teal);color:var(--fg);background:var(
 .map em{margin-left:auto;padding-left:6px;font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
 .map .free .nm{color:var(--muted)}
 .map .m{color:var(--muted);font-size:12px;line-height:1.35;margin:-2px 2px 2px}
+.map .mg{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px}.map .mg .dot{width:10px;height:10px}
+.map button.spl{display:inline;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--teal);font-weight:400;font-size:12px;text-decoration:underline}
+.map button.spl:hover{color:#2bc4b5}
+.notes button.mrg{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
 .map .sup{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:13px;line-height:1.35;cursor:pointer}
 .map .sup input{width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:var(--teal)}
 .map .sup small{display:block;color:var(--muted);font-size:12px}
@@ -12353,7 +12528,7 @@ body[data-v=drag] .zone{border-color:var(--teal);color:var(--fg);background:var(
 .dot{display:inline-block;width:13px;height:13px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 .dot.dk{box-shadow:inset 0 0 0 1.5px #8D9096}
 .ar{font-style:normal;color:var(--muted);font-size:12px;margin:0 -3px}
-.mk{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--amber);flex:none}.mk.coral{background:var(--coral)}.mk.grey{background:#5A5E66}
+.mk{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--amber);flex:none}.mk.coral{background:var(--coral)}.mk.grey{background:#5A5E66}.mk.teal{background:var(--teal)}
 .notes{width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
 .notes div{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4}.notes .mk{margin-top:4px}
 body[data-v=done] #notes{order:1}
@@ -12442,22 +12617,67 @@ function u1For(v,quiet){
  if(U.getAttribute("class")!="u1 "+want)u1Set(want)}
 /* ---- ce que montre chaque ecran ---- */
 function fil(a,i){for(var j=0;j<a.filaments.length;j++)if(a.filaments[j].index==i)return a.filaments[j];return{color:"#808080",name:"?",base:"?"}}
+/* Fusion (comme l'onglet) : plusieurs couleurs du modele sur un filament. Les couleurs de l'analyse (atomes,
+   home : leur ligne) restent dans P.an ; une ligne fusionnee a pour src la suite de leurs src. */
+function isModelP(s){return!!(s&&!s.pad&&!s.extra&&s.src&&s.src.length)}
+function atomsP(a,fi){var out=[];((a.files[fi]||{}).slots||[]).forEach(function(s,i){if(isModelP(s))out.push({src:s.src,home:i,base:s.base})});return out}
+function partsP(a,fi,src){var by={},out=[],p=0;atomsP(a,fi).forEach(function(x){x.src.forEach(function(i){by[i]=x})});
+ while(p<src.length){var x=by[src[p]];if(!x||out.indexOf(x)>=0)return null;
+  for(var j=0;j<x.src.length;j++)if(src[p+j]!=x.src[j])return null;out.push(x);p+=x.src.length}return out}
+function ptsOf(fi,s){return isModelP(s)?(partsP(P.an,fi,s.src)||[]):[]}
+function nameP(fi,s){var pt=ptsOf(fi,s);return pt.length>1?pt.map(function(x){return fil(P.an,x.src[0]).name}).join(" + "):fil(P.an,s.src[0]).name}
+function padBase(a,i){var k=a.profiles.filter(function(p){return p.group=="slot"}).length;return i<k?i:0}
+/* ligne i retiree : case libre sur une place de l'imprimante, sinon les lignes suivantes remontent */
+function freeAtP(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
+ if(i<pos)f.slots[i]={src:[],base:padBase(a,i),pick:null,pad:true,extra:false};else f.slots.splice(i,1);
+ var min=(pr.kind||"tools")=="tools"?(pr.heads||a.heads||1):1;
+ while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}}
+function mergeP(a,f,from,to){var x=f.slots[from],y=f.slots[to];if(!isModelP(x)||!isModelP(y)||x===y)return;y.src=y.src.concat(x.src);freeAtP(a,f,from)}
+function canSplitP(f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(P.an.max_filaments||16)}
+function splitP(fi,si,k){var f=P.files[fi],s=f.slots[si],x=ptsOf(fi,s)[k];if(!x||k<1)return;
+ s.src=s.src.filter(function(i){return x.src.indexOf(i)<0});
+ var r={src:x.src.slice(),base:x.base,pick:null,pad:false,extra:false,merged:0},h=x.home,nx=f.slots.filter(function(z){return!z.extra}).length;
+ if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r)}
+/* couleur d'une ligne fusionnee sans couleur choisie : celle qu'elle montre (sa premiere couleur) */
+function mergedCol(fi,s){if(ptsOf(fi,s).length<2)return null;var m=fil(P.an,s.src[0]);return m.known===false?null:String(m.color||"#808080").slice(0,7)}
+function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
+ for(var i=0;i<6;i+=2)if(Math.abs(parseInt(c1.substr(i,2),16)-parseInt(c2.substr(i,2),16))>10)return false;return true}
+/* couleurs pareilles (meme profil, couleur presque identique) : [fichier, ligne gardee, ligne a fusionner] */
+function twinsP(){var a=P.an,out=[];if(a.one_color)return out;
+ P.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModelP(s))rows.push(i)});
+  rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
+   if(x.base==y.base&&near(slotCol(a,x),slotCol(a,y))){out.push([fi,i,j]);break}}})});return out}
+function mergeOptsP(fi,s){if(P.an.one_color||!isModelP(s))return"";var f=P.files[fi],o="";
+ f.slots.forEach(function(y,j){if(y!==s&&isModelP(y))o+='<option value="m'+j+'">'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</option>'});
+ return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
+/* nouvelle analyse du meme 3MF : les couleurs fusionnees le restent (comme l'onglet) */
+function carryMergesP(oa,of,a,nf,keep){var same=oa.files.length==a.files.length;
+ nf.forEach(function(f,fi){(same?[fi]:of.map(function(_,i){return i})).forEach(function(ofi){var ofl=of[ofi];if(!ofl)return;
+  ofl.slots.forEach(function(os){var pt=isModelP(os)?partsP(oa,ofi,os.src):null;if(!pt||pt.length<2)return;var rows=[];
+   pt.forEach(function(x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModelP(s)&&s.src.some(function(k){return x.src.indexOf(k)>=0})){if(rows.indexOf(s)<0)rows.push(s);break}}});
+   if(rows.length<2)return;var hd=rows[0];rows.slice(1).forEach(function(r){mergeP(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))});
+   if(keep){var b=sameProf(oa,a,os.base);if(b>=0)hd.base=b;hd.pick=os.pick||null}})})})}
+function sameProf(oa,a,b){var p=oa.profiles[b];if(!p)return-1;for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].name==p.name&&a.profiles[i].group==p.group)return i;return-1}
 /* Couleurs et profils, memes regles que l'onglet : pick = couleur choisie ; pad = case libre de la U1 ; extra = couleur en plus.
    Chaque changement part au plugin (« plan »), qui le donne a l'onglet ; ce que l'onglet change revient ici. */
 function fromAnalysis(a){return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(s){return{src:s.src||[],base:s.base,pick:s.pick||null,pad:!!s.pad,extra:!!s.extra,merged:s.merged||0}})}})}
 function presetCol(p){return p&&p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
 /* plan de l'onglet -> lignes du panneau (null s'il ne va pas avec cette analyse) */
 function fromPlan(a,files){if(!a||!files||files.length!=a.files.length)return null;var ok=true;
- var out=files.map(function(pf,fi){var known={},mk={};a.files[fi].slots.forEach(function(s){if(s.src&&s.src.length){known[s.src[0]]=1;mk[s.src[0]]=s.merged||0}});
-  return{plates:pf.plates||a.files[fi].plates,slots:(pf.slots||[]).map(function(ps){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null;
-   if(src.length){if(!known[src[0]])ok=false;return{src:src,base:+ps.base,pick:c,pad:false,extra:false,merged:mk[src[0]]||0}}
-   var pc=presetCol(a.profiles[ps.base]);return{src:[],base:+ps.base,pick:c&&c!=String(pc).toUpperCase()?c:null,pad:!ps.extra,extra:!!ps.extra}})}});
+ var out=files.map(function(pf,fi){var mk={},seen={},used=0;a.files[fi].slots.forEach(function(s){if(s.src&&s.src.length)mk[s.src[0]]=s.merged||0});
+  var rows=(pf.slots||[]).map(function(ps){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null;
+   if(src.length){var pt=partsP(a,fi,src);if(!pt){ok=false;return null}pt.forEach(function(x){if(seen[x.home])ok=false;seen[x.home]=1;used++});
+    var hc=String(fil(a,src[0]).color||"").slice(0,7).toUpperCase();   /* ligne fusionnee : sa couleur montree n'est pas un choix */
+    return{src:src.slice(),base:+ps.base,pick:c&&!(pt.length>1&&c==hc)?c:null,pad:false,extra:false,merged:mk[src[0]]||0}}
+   var pc=presetCol(a.profiles[ps.base]);return{src:[],base:+ps.base,pick:c&&c!=String(pc).toUpperCase()?c:null,pad:!ps.extra,extra:!!ps.extra}});
+  if(used!=atomsP(a,fi).length)ok=false;
+  return{plates:pf.plates||a.files[fi].plates,slots:rows}});
  return ok?out:null}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
 function slotCol(a,s){if(s.pick)return s.pick;if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
 /* plan envoye au plugin : exactement celui que l'onglet enverrait */
-function planOf(){var a=P.an;return P.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(s){
- return{src:s.src,base:s.base,color:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):null,extra:!!s.extra}})}})}
+function planOf(){var a=P.an;return P.files.map(function(f,fi){return{plates:f.plates,slots:f.slots.map(function(s){
+ return{src:s.src,base:s.base,color:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})}})}
 /* couleur en plus : la premiere case de tes reglages pas encore dans le fichier */
 function nextBase(a,f){var used={};f.slots.forEach(function(s){used[s.base]=1});for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].group=="slot"&&!used[i])return i;return f.slots.length?f.slots[f.slots.length-1].base:0}
 /* liste des profils : tes reglages, tes prereglages (tous, comme dans Orca), ceux d'une autre imprimante */
@@ -12479,15 +12699,18 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
    /* cases libres gardees telles quelles : une seule ligne « tes bobines », a ouvrir pour les changer */
    if(s.pad&&!s.pick&&s.base==si&&p.group=="slot"&&!P.padsOpen[fi]){pads.push(n);return}
    var m=free?null:fil(a,s.src[0]),mc=m?String(m.color||"#808080").slice(0,7):"",col=String(slotCol(a,s)).slice(0,7);
-   var warn=m&&m.base&&m.base!="?"&&p.base&&p.base!="?"&&p.base!=m.base,mem=!free&&memOf(af,s);
+   var pt=free?[]:ptsOf(fi,s),wb=[],mem=!free&&memOf(af,s);
+   (pt.length?pt:m?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
    h+='<div class="r'+(free?' free':'')+'"><span class="num'+(free?' gr':'')+'">'+n+'</span>'
     +(s.pick&&!free?dot(mc)+'<i class="ar">→</i>':'')
     +'<input type="color" class="pick" '+at+si+'" value="'+esc(col)+'" title="'+esc(t("pick_color"))+'" aria-label="'+esc(t("pick_color"))+' '+n+'">'
     +'<span class="nm">'+esc(free?t(s.pad?"pad_name":"extra_name"):s.merged?cap1(t("all_colors",s.merged)):cap1(m.name))+'</span>'
     +(s.pick?'<button class="rst" '+at+si+'" title="'+esc(t(free?"color_reset_prof":"color_reset"))+'" aria-label="'+esc(t(free?"color_reset_prof":"color_reset"))+'">↺</button>':'')
-    +'<select '+at+si+'" aria-label="'+esc(t("th_profile"))+' '+n+'">'+profOpts(s.base)+'</select>'
+    +'<select '+at+si+'" aria-label="'+esc(t("th_profile"))+' '+n+'">'+profOpts(s.base)+mergeOptsP(fi,s)+'</select>'
     +(s.extra?'<button class="rmc" '+at+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
-    +(warn?'<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",m.base,p.base))+'</span></div>':'')
+    +pt.slice(1).map(function(x,k){var xm=fil(a,x.src[0]);return '<div class="m mg"><span>+</span>'+dot(xm.color)+'<span>'+esc(cap1(xm.name))+'</span>'
+     +(canSplitP(f,x)?'<button class="spl" '+at+si+'" data-k="'+(k+1)+'">'+esc(t("merge_split"))+'</button>':'')+'</div>'}).join("")
+    +wb.map(function(b){return '<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",b,p.base))+'</span></div>'}).join("")
     +(mem?'<div class="m">'+esc(t("mem_used"))+'</div>':'')});
   if(pads.length)h+='<button class="r free padg" data-f="'+fi+'" title="'+esc(t("pn_pads_edit"))+'"><span class="num gr">'+esc(range(pads))+'</span><span class="nm">'
    +esc(pads.length>1?t("pn_pads"):t("pad_name"))+'</span><em>'+esc(pads.length>1?t("pn_keep_n"):t("pn_keep_1"))+'</em><i class="chev">›</i></button>';
@@ -12501,6 +12724,8 @@ function memOf(af,s){var r=null;(af.slots||[]).forEach(function(x){if(x.src&&x.s
 function notesHtml(){var a=P.an,h="",maxf=0,ex=0;
  P.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra}).length);ex+=f.slots.filter(function(s){return s.extra}).length});
  h+=capNote(a,maxf);
+ twinsP().slice(0,3).forEach(function(w){h+='<div><i class="mk teal"></i><span>'+esc((P.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",w[1]+1,w[2]+1))
+  +' <button class="mrg" data-f="'+w[0]+'" data-i="'+w[1]+'" data-j="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
  if(ex)h+=note("grey",t("extras_note"));
  (a.warnings||[]).forEach(function(w){h+=note("",w)});
  if(a.not_ready)h+=note("coral",a.not_ready);
@@ -12544,7 +12769,8 @@ orca.onMessage(function(m){if(!m||!m.command)return;var c=m.command,v=P.v,mine=!
   else if(mine&&(v=="an"||v=="done")){P.text=m.text;view("conv")}}   /* l'onglet convertit ce que montre le panneau */
  else if(c=="analysis"){
   if(m.relabel){if(mine){P.an=m;if(v=="an")render(true)}return}
-  if(m.replay||v=="busy"||mine){P.an=m;P.files=fromAnalysis(m);P.padsOpen={};P.res=null;P.text="";P.tok=m.token;view("an",!!m.replay||(mine&&v=="an"))}}
+  if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa)carryMergesP(oa,of,m,P.files,!!m.kept);
+   P.padsOpen={};P.res=null;P.text="";P.tok=m.token;view("an",!!m.replay||(mine&&v=="an"))}}
  else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;if(v=="an")render(true)}}}
  else if(c=="built"){send({command:"write",token:m.token})}
  else if(c=="result"){
@@ -12562,14 +12788,17 @@ $("map").addEventListener("change",function(e){var el=e.target;
  if(el.id=="keepSup"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,supports:el.checked})}return}
  if(el.id=="oneCol"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,one_color:el.checked})}return}
  var s=slotAt(el);if(!s||P.v!="an")return;
- if(el.tagName=="SELECT"){s.base=+el.value;edited()}
+ if(el.tagName=="SELECT"){var sv=String(el.value);if(sv.charAt(0)=="m")mergeP(P.an,P.files[+el.getAttribute("data-f")],+el.getAttribute("data-s"),+sv.slice(1));else s.base=+sv;edited()}
  else if(el.classList.contains("pick")){var v=String(el.value).toUpperCase(),was=s.pick;s.pick=null;
   if(v!=String(slotCol(P.an,s)).slice(0,7).toUpperCase())s.pick=v;else if(!was)return;edited()}});
 $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||P.v!="an")return;var fi=+b.getAttribute("data-f"),f=P.files[fi];if(!f)return;
  if(b.classList.contains("addc")){if(f.slots.length>=(P.an.max_filaments||16))return;f.slots.push({src:[],base:nextBase(P.an,f),pick:null,pad:false,extra:true});edited()}
  else if(b.classList.contains("rmc")){f.slots.splice(+b.getAttribute("data-s"),1);edited()}
  else if(b.classList.contains("rst")){var s=slotAt(b);if(s){s.pick=null;edited()}}
+ else if(b.classList.contains("spl")){splitP(fi,+b.getAttribute("data-s"),+b.getAttribute("data-k"));edited()}
  else if(b.classList.contains("padg")){P.padsOpen[fi]=1;render(true)}});
+$("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg");if(!b||P.v!="an"||!P.an)return;var f=P.files[+b.getAttribute("data-f")];
+ if(f){mergeP(P.an,f,+b.getAttribute("data-j"),+b.getAttribute("data-i"));edited()}});
 $("copy").onclick=function(){var f=P.res&&P.res.files[0];if(f){copy(f.path);flash($("copy"))}};
 $("paths").onclick=function(e){var b=e.target.closest&&e.target.closest("button[data-c]");if(b&&P.res){copy(P.res.files[+b.getAttribute("data-c")].path);flash(b)}};
 $("ok").onclick=function(){P.err="";view(P.back=="an"&&P.an?"an":"rest",true)};

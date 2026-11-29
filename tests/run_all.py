@@ -16,6 +16,7 @@ TESTS = [
     ("test_text.py", "projets avec un texte modifiable (Orca, PrusaSlicer) : couleurs des pièces gardées, texte toujours modifiable"),
     ("test_choices.py", "mémoire des choix, préréglages système d'Orca, supports de l'auteur"),
     ("test_printers.py", "toutes les imprimantes (vrais profils d'Orca) : familles, emplacements, purge, réglages par imprimante"),
+    ("test_merge.py", "fusion de couleurs : deux couleurs du modèle sur un filament, conversion, alertes, choix gardés"),
 ]
 
 SAMPLES = os.path.join(HERE, "samples")
