@@ -1,0 +1,82 @@
+name: Publish to OrcaCloud
+
+# Each published GitHub release:
+# - checks that the tag matches the version in the header of mange_3mf_any.py,
+# - attaches mange_3mf_any.py to the release,
+# - sends Munch-3MF to Orca Cloud: the plugin file, the version (the tag without its "v"), the changelog
+#   (the release notes) and, if docs/orca-cloud.md exists, the description.
+# Guide: https://cloud.orcaslicer.com/wiki/#publish-from-github (no token or secret: OIDC).
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: write   # to attach the plugin file to the release
+
+env:
+  # The plugin file (the _any suffix: every platform).
+  PLUGIN_FILES: "mange_3mf_any.py"
+  # Munch-3MF's Release workflow URL on Orca Cloud (Edit plugin > GitHub publishing).
+  PUBLISH_URL: "https://api.orcaslicer.com/api/v1/plugin-publish/plugins/387f19ba-91b9-46b5-af6e-98d6615a756a/releases"
+  # Orca Cloud description kept in the repository: sent only when this file exists.
+  DESCRIPTION_FILE: "docs/orca-cloud.md"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version
+        run: |
+          set -euo pipefail
+          # The tag must match the version in the plugin header (the one Orca shows).
+          header="$(sed -n 's/^# version = "\(.*\)"$/\1/p' mange_3mf_any.py | head -n 1)"
+          if [ "$header" != "${GITHUB_REF_NAME#v}" ]; then
+            echo "Tag $GITHUB_REF_NAME but mange_3mf_any.py says version $header" >&2
+            exit 1
+          fi
+
+      - name: Attach the plugin to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" $PLUGIN_FILES --clobber
+
+      - name: Publish release to OrcaCloud
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          oidc_token="$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=orcacloud" | jq -r .value)"
+          changelog="$(jq -r '.release.body // ""' "$GITHUB_EVENT_PATH" | head -c 4000)"
+          if [ -f "$DESCRIPTION_FILE" ]; then
+            metadata="$(jq -cn --arg version "$version" --arg changelog "$changelog" \
+              --rawfile description "$DESCRIPTION_FILE" --arg description_path "$DESCRIPTION_FILE" \
+              '{version: $version, description: $description, description_path: $description_path}
+               + (if $changelog == "" then {} else {changelog: $changelog} end)')"
+          else
+            metadata="$(jq -cn --arg version "$version" --arg changelog "$changelog" \
+              '{version: $version} + (if $changelog == "" then {} else {changelog: $changelog} end)')"
+          fi
+          args=(--form-string "metadata=$metadata")
+          shopt -s nullglob
+          for file in $PLUGIN_FILES; do
+            args+=(-F "files=@$file")
+          done
+          if [ "${#args[@]}" -eq 2 ]; then
+            echo "No plugin files matched: $PLUGIN_FILES" >&2
+            exit 1
+          fi
+          status="$(curl -sS -o response.json -w '%{http_code}' \
+            -H "Authorization: Bearer $oidc_token" \
+            "${args[@]}" \
+            "$PUBLISH_URL")"
+          if [ "$status" != "201" ]; then
+            echo "Publish failed with HTTP $status" >&2
+            jq -c '.error // .' response.json >&2 || true
+            exit 1
+          fi
+          # The response holds check results meant only for the owner: print just the outcome.
+          jq -c --arg status "$status" '{status: $status, version, level: .security.level}' response.json
