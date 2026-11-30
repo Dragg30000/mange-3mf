@@ -1,6 +1,6 @@
-// Fusion de couleurs de la 0.8.1 / 0.8.2 dans Chrome (messages reels du plugin, check_081.py) : onglet puis panneau de Preparer.
+// Fusion de couleurs de la 0.8.1 / 0.8.2 / 0.8.3 dans Chrome (messages reels du plugin, check_081.py) : onglet puis panneau de Preparer.
 // 0.8.2 : proposition sur la couleur et la matiere (profils differents compris), bouton « Fusionner » et son choix sous la ligne,
-// paire separee a la main plus proposee.
+// paire separee a la main plus proposee. 0.8.3 : fusions gardees apres « Un fichier par plaque » coche puis decoche.
 // Usage : node render_081.js <page.html> <panel.html> <dossier_donnees> <dossier_captures> [chemin_chrome]
 // Ecrit dans le dossier des donnees sent.json : les plans envoyes a la conversion (convertis ensuite par check_081.py).
 const { chromium } = require('playwright-core');
@@ -159,13 +159,10 @@ fs.mkdirSync(outDir, { recursive: true });
   if (!fw || pr.some((f, i) => i !== both && f.some(x => x.mg.length)) || pr[both].filter(x => !x.pad).length !== per.files[both].slots.filter(s => !s.pad).length - 1) fail('onglet : fusion dans le fichier de la plaque ' + per.files[both].plate_ids, pr);
   await recv(an);
   r = (await rows())[0];
-  if (r.length !== 6 || r[WHITE].mg.length !== 1) fail('onglet : retour a un fichier, blanc et rose ensemble', r);
-  // les deux bleus a nouveau (separes a la main plus haut : plus proposes, donc par le bouton), puis Convertir
+  // 0.8.3 : retour a un seul fichier, les deux fusions sont la (les deux bleus sont sur deux plaques differentes)
+  if (r.length !== 5 || r[WHITE].mg.length !== 1 || r[blue].mg.length !== 1) fail('onglet 0.8.3 : retour a un fichier, blanc + rose et les deux bleus fusionnes', r);
   if ((await notes()).some(x => x.btn)) fail('onglet 0.8.2 : paire séparée à la main reproposée', await notes());
-  await page.click('#analysis button.mgb[data-mf="0"][data-ms="' + twin + '"]');
-  await page.click('.mgc button.mgt[data-mt="' + blue + '"]');
-  r = (await rows())[0];
-  if (r.length !== 5) fail('onglet : 5 filaments avant la conversion', r);
+  // Convertir : le plan fusionne part a la conversion
   await page.click('#convert');
   const cv = (await sent()).filter(m => m.command === 'convert').slice(-1)[0];
   if (!cv || cv.files[0].slots.length !== 5 || !same(cv.files[0].slots[blue].src, src(blue).concat(src(twin)))) fail('onglet : plan fusionne a la conversion', cv);
@@ -255,6 +252,11 @@ fs.mkdirSync(outDir, { recursive: true });
   await precv(kept);
   pr2 = await prows();
   if (pr2.filter(model).length !== 5 || pr2.filter(x => x.mg).length !== 2) fail('panneau : supports, fusions gardees', pr2);
+  // 0.8.3 : un fichier par plaque puis un seul fichier : les deux fusions reviennent
+  await precv(per);
+  await precv(an);
+  pr2 = await prows();
+  if (pr2.filter(model).length !== 5 || pr2.filter(x => x.mg).length !== 2) fail('panneau 0.8.3 : retour a un fichier, fusions gardees', pr2);
   const wide = await pan.evaluate(() => { const m = document.getElementById('map'); return m.scrollWidth <= m.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
   if (!wide) fail('panneau : rien ne deborde sur le cote');
   await pan.click('#convert');

@@ -1,5 +1,11 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.8.3 — 30/11/2026
+
+- **Correction** : deux couleurs fusionnées restent fusionnées quand tu coches puis décoches « Un fichier par plaque ». Avant, deux couleurs fusionnées qui sont sur des plaques différentes revenaient séparées au retour à un seul fichier (aucun fichier d'une plaque ne les a ensemble). Les fusions du fichier unique sont retenues pour ce 3MF, dans l'onglet comme dans le panneau de Préparer ; « séparer » les oublie.
+- Première version publiée sur Orca Cloud directement depuis la release GitHub (fichier, version et notes de version envoyés tout seuls).
+- Tests : 879 vérifications ; `check_081.py` vérifie aussi l'aller-retour « Un fichier par plaque » (onglet et panneau).
+
 ## 0.8.2 — 29/11/2026
 
 - **Bouton « Fusionner »** sur chaque couleur du modèle (demandé par Dragg : « rajoute un bouton ou détecte quand même couleur et demande fusionner », après avoir trouvé « Fusionner avec » tout en bas d'une longue liste de profils). À côté du profil, il ouvre sous la ligne les autres couleurs du fichier : un clic en choisit une, Annuler ou Échap referme. Dans l'onglet, le mot « Fusionner » s'affiche quand la fenêtre est assez large (sinon l'icône seule, pour laisser la place au profil) ; dans le panneau de Préparer, c'est l'icône à droite de chaque couleur. « Fusionner avec » reste aussi au bout de la liste des profils.

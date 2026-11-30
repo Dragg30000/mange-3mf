@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.8.2"
+# version = "0.8.3"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.8.2"
+VERSION = "0.8.3"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -12272,6 +12272,7 @@ function mergeRows(a,f,from,to){var x=f.slots[from],y=f.slots[to];S.mgOpen=null;
 function canSplit(a,f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(a.max_filaments||16)}
 /* « separer » : la couleur k d'une ligne fusionnee retrouve sa ligne, avec le profil propose par l'analyse */
 function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];S.mgOpen=null;if(!x||k<1)return;noOffer(a)[pairKey(sl,x)]=1;
+ if(S.mgMem&&S.mgMem.tok==a.token)S.mgMem.groups=S.mgMem.groups.map(function(g){return g.filter(function(k){return k!=x.src[0]})}).filter(function(g){return g.length>1});
  sl.src=sl.src.filter(function(i){return x.src.indexOf(i)<0});
  var r=copyAtom(x),h=x.home,nx=f.slots.filter(function(s){return!s.extra}).length;
  if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r);
@@ -12344,7 +12345,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
   +(sup?'<label class="check"><input type="checkbox" id="keepSup"'+(sup.keep?" checked":"")+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>':'');
  $("dest").innerHTML=esc(a.files.length>1?t("created_n",a.dest_hint):t("created_1",a.dest_hint));
  var cv=$("convert");cv.textContent=a.files.length>1?t("convert_n",a.files.length):t("convert");cv.disabled=!!a.not_ready;
- if(V()=="an")renderHead();if(fresh)top();
+ memMerges(a);if(V()=="an")renderHead();if(fresh)top();
  var op=$("onePer");if(op)op.onchange=function(){S.onePer=op.checked;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer})};
  /* supports de l'auteur : nouvelle analyse, tes choix restent (le plugin les reporte, « kept ») */
  var oc=$("oneCol");if(oc)oc.onchange=function(){oc.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,one_color:oc.checked})};
@@ -12414,7 +12415,15 @@ function carryMerges(old,a,keep){var same=old.files.length==a.files.length;
   (same?[old.files[fi]]:old.files).forEach(function(of){if(!of||!of.atoms)return;of.slots.forEach(function(os){var pt=parts(of,os);if(pt.length<2)return;
    var rows=[];pt.forEach(function(x){var r=rowFor(f,x);if(r&&rows.indexOf(r)<0)rows.push(r)});if(rows.length<2)return;
    var hd=rows[0];rows.slice(1).forEach(function(r){mergeRows(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))});
-   if(keep){var b=sameProf(old,a,os.base);if(b>=0)hd.base=b;if(os.pick)hd.pick=os.pick;else delete hd.pick}})})})}
+   if(keep){var b=sameProf(old,a,os.base);if(b>=0)hd.base=b;if(os.pick)hd.pick=os.pick;else delete hd.pick}})})});
+ /* et les fusions retenues quand tout etait dans un seul fichier (deux couleurs de plaques differentes ne sont
+    ensemble dans aucun fichier d'« Un fichier par plaque » : elles se retrouvent au retour a un seul fichier) */
+ if(S.mgMem&&S.mgMem.tok==a.token)a.files.forEach(function(f){S.mgMem.groups.forEach(function(g){var rows=[];
+  g.forEach(function(k){var r=rowFor(f,{src:[k]});if(r&&rows.indexOf(r)<0)rows.push(r)});if(rows.length<2)return;
+  var hd=rows[0];rows.slice(1).forEach(function(r){mergeRows(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))})})})}
+/* fusions du 3MF quand il est dans un seul fichier (cle = 1re couleur de chaque partie) */
+function memMerges(a){if(a.files.length!=1||a.one_color)return;var f=a.files[0],g=[];
+ f.slots.forEach(function(s){var ps=parts(f,s);if(ps.length>1)g.push(ps.map(function(x){return x.src[0]}))});S.mgMem={tok:a.token,groups:g}}
 /* ligne de f qui a une des couleurs de x (une couleur d'une autre analyse du meme 3MF) */
 function rowFor(f,x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModel(s)&&s.src.some(function(k){return x.src.indexOf(k)>=0}))return s}return null}
 function sameProf(old,a,b){var p=old.profiles[b];if(!p)return-1;for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].name==p.name&&a.profiles[i].group==p.group)return i;return-1}
@@ -12713,6 +12722,7 @@ function freeAtP(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
 function mergeP(a,f,from,to){var x=f.slots[from],y=f.slots[to];P.mgOpen=null;if(!isModelP(x)||!isModelP(y)||x===y)return;y.src=y.src.concat(x.src);freeAtP(a,f,from)}
 function canSplitP(f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(P.an.max_filaments||16)}
 function splitP(fi,si,k){var f=P.files[fi],s=f.slots[si],x=ptsOf(fi,s)[k];P.mgOpen=null;if(!x||k<1)return;noOffer()[pairKey(s,x)]=1;
+ if(P.mgMem&&P.an&&P.mgMem.tok==P.an.token)P.mgMem.groups=P.mgMem.groups.map(function(g){return g.filter(function(k){return k!=x.src[0]})}).filter(function(g){return g.length>1});
  s.src=s.src.filter(function(i){return x.src.indexOf(i)<0});
  var r={src:x.src.slice(),base:x.base,pick:null,pad:false,extra:false,merged:0},h=x.home,nx=f.slots.filter(function(z){return!z.extra}).length;
  if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r)}
@@ -12744,7 +12754,13 @@ function carryMergesP(oa,of,a,nf,keep){var same=oa.files.length==a.files.length;
   ofl.slots.forEach(function(os){var pt=isModelP(os)?partsP(oa,ofi,os.src):null;if(!pt||pt.length<2)return;var rows=[];
    pt.forEach(function(x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModelP(s)&&s.src.some(function(k){return x.src.indexOf(k)>=0})){if(rows.indexOf(s)<0)rows.push(s);break}}});
    if(rows.length<2)return;var hd=rows[0];rows.slice(1).forEach(function(r){mergeP(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))});
-   if(keep){var b=sameProf(oa,a,os.base);if(b>=0)hd.base=b;hd.pick=os.pick||null}})})})}
+   if(keep){var b=sameProf(oa,a,os.base);if(b>=0)hd.base=b;hd.pick=os.pick||null}})})});
+ /* et les fusions retenues quand tout etait dans un seul fichier (comme l'onglet) */
+ if(P.mgMem&&P.mgMem.tok==a.token)nf.forEach(function(f){P.mgMem.groups.forEach(function(g){var rows=[];
+  g.forEach(function(k){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModelP(s)&&s.src.indexOf(k)>=0){if(rows.indexOf(s)<0)rows.push(s);break}}});
+  if(rows.length<2)return;var hd=rows[0];rows.slice(1).forEach(function(r){mergeP(a,f,f.slots.indexOf(r),f.slots.indexOf(hd))})})})}
+function memMergesP(){var a=P.an;if(!a||P.files.length!=1||a.one_color)return;var f=P.files[0],g=[];
+ f.slots.forEach(function(s){var ps=ptsOf(0,s);if(ps.length>1)g.push(ps.map(function(x){return x.src[0]}))});P.mgMem={tok:a.token,groups:g}}
 function sameProf(oa,a,b){var p=oa.profiles[b];if(!p)return-1;for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].name==p.name&&a.profiles[i].group==p.group)return i;return-1}
 /* Couleurs et profils, memes regles que l'onglet : pick = couleur choisie ; pad = case libre de la U1 ; extra = couleur en plus.
    Chaque changement part au plugin (« plan »), qui le donne a l'onglet ; ce que l'onglet change revient ici. */
@@ -12780,7 +12796,7 @@ function groupList(groups){var out=[];[["slot","grp_slots"],["user","grp_user"],
   var by={},order=[];l.forEach(function(o){var v=o.p.vendor||"";if(!by[v]){by[v]=[];order.push(v)}by[v].push(o)});
   order.forEach(function(v){out.push([t("grp_system")+(v?" · "+v:""),by[v]])})});return out}
 function range(ns){var seq=ns.every(function(n,i){return!i||n==ns[i-1]+1});return seq&&ns.length>1?ns[0]+"–"+ns[ns.length-1]:ns.join(", ")}
-function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h="";
+function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h="";memMergesP();
  P.files.forEach(function(f,fi){var af=a.files[fi]||{},pads=[],at='data-f="'+fi+'" data-s="';
   if(many)h+='<div class="fh">'+esc(t("file_n",fi+1)+(af.name||""))+'</div>';
   f.slots.forEach(function(s,si){var n=si+1,p=a.profiles[s.base]||{},free=s.pad||s.extra;

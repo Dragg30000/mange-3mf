@@ -1,4 +1,4 @@
-"""Verifie dans Chrome la fusion de couleurs de la 0.8.1 et de la 0.8.2 (onglet et panneau de Preparer) avec les vrais messages du
+"""Verifie dans Chrome la fusion de couleurs de la 0.8.1, 0.8.2 et 0.8.3 (onglet et panneau de Preparer) avec les vrais messages du
 plugin (faux OrcaSlicer 2.5.1) : deux bleus presque pareils sur la U1, proposition « Les fusionner », « Fusionner
 avec » dans la liste des profils, bouton « Fusionner » (0.8.2), « separer », plan envoye et recu, nouvelle analyse (langue, supports, un fichier
 par plaque). Le plan que la page envoie a la conversion est ensuite converti pour de vrai. Captures dans le dossier
@@ -104,4 +104,4 @@ if __name__ == "__main__":
                 sys.exit("ECHEC : conversion du plan fusionne (%s) : %s, attendu %s" % (who, got, want))
         if any(x["command"] == "error" for x in cx["w"].posts + cx["p"].posts):
             sys.exit("ECHEC : erreur du plugin : %s" % [x for x in cx["w"].posts + cx["p"].posts if x["command"] == "error"])
-        print("0.8.1 / 0.8.2 (%s) : fusion OK, captures dans %s" % (lang, os.path.join(out, lang)))
+        print("0.8.1 / 0.8.2 / 0.8.3 (%s) : fusion OK, captures dans %s" % (lang, os.path.join(out, lang)))
