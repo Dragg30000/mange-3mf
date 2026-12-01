@@ -50,6 +50,12 @@ const rowOf = (an, color) => an.files[0].slots.findIndex(s => !s.pad && String(s
   };
   const state = load('state.json'), hello = load('hello.json'), pan = load('panel_an.json'), synth = load('synth.json');
   const dragon = load('an_dragon.json'), litOnly = load('an_lit_only.json'), none = load('an_none.json'), multi = load('an_multi.json');
+  const nocolor = load('an_nocolor.json'), pvLit = load('pv_lit_only.json'), pvNone = load('pv_none.json'), pvNoc = load('pv_nocolor.json');
+  for (const [k, m] of [['lit_only', pvLit], ['none', pvNone], ['nocolor', pvNoc]]) {
+    const v = (m.plates || {})['0'];
+    if (!v || !v.drawn || !v.lit || !v.flat || !v.ids || !Object.keys(v.ids).length) fail('aperçu dessiné envoyé après l\'analyse (' + k + ')', Object.keys(v || {}));
+  }
+  const rowSrc = (an, f) => an.files[0].slots.findIndex(s => !s.pad && s.src.length === 1 && s.src[0] === f);
   const L = texts(pageFile), lang = state.lang, T = L[lang];
   if (!dragon.plates[0].pv.lit || !dragon.plates[0].pv.flat || !litOnly.plates[0].pv.lit || litOnly.plates[0].pv.flat || Object.keys(none.plates[0].pv).length)
     fail('vignettes envoyées par le plugin', [dragon, litOnly, none].map(a => Object.keys(a.plates[0].pv)));
@@ -126,14 +132,24 @@ const rowOf = (an, color) => an.files[0].slots.findIndex(s => !s.pad && String(s
   if (tog2[0] !== L[other].pv_model || await src(page, IMG) !== merged) fail('onglet : autre langue', tog2);
   await page.selectOption('#lang', lang);
 
-  // ---- onglet : sans vignette sans lumiere (PrusaSlicer) : filaments devines
+  // ---- onglet : vignette eclairee seule (moteur qui devine les filaments a la couleur), puis apercu dessine
   await recv(litOnly);
   await changed(page, IMG, litOnly.plates[0].pv.lit);
   const lo = await src(page, IMG), l0 = await stats(page, IMG, [ORANGE, BLUE]);
   await setPick(page, 'input.pick[data-cf="0"][data-cs="' + rowOf(litOnly, ORANGE) + '"]', BLUE);
   await changed(page, IMG, lo);
   const l1 = await stats(page, IMG, [ORANGE, BLUE]);
-  if (l1[1] < l0[0] * 0.6 || l1[0] > l0[0] * 0.1) fail('onglet : sans vignette sans lumière, l\'orange devient quand même bleu', { l0, l1 });
+  if (l1[1] < l0[0] * 0.6 || l1[0] > l0[0] * 0.1) fail('onglet : vignette éclairée seule, l\'orange devient quand même bleu', { l0, l1 });
+  const l1src = await src(page, IMG);
+  await recv(Object.assign({ command: 'preview', token: litOnly.token }, pvLit));
+  await changed(page, IMG, l1src);
+  const l2 = await stats(page, IMG, [ORANGE, BLUE, YELLOW]);
+  if (l2[1] < 3000 || l2[0] > 100 || l2[2] < 500) fail('onglet : aperçu dessiné (couleur choisie gardée : bleu, jaune intact)', l2);
+  await page.click('#plates button.pvb[data-pv="0"]');
+  if (await page.evaluate(() => document.querySelector('#pvDlg p').textContent) !== T.pv_note2) fail('onglet : note de l\'aperçu dessiné');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(outDir, '6_onglet_apercu_dessine.png') });
+  await page.keyboard.press('Escape');
 
   // ---- onglet : sans vignette (CAO) : pastilles
   await recv(none);
@@ -142,6 +158,34 @@ const rowOf = (an, color) => an.files[0].slots.findIndex(s => !s.pad && String(s
   const nd = await page.evaluate(() => [...document.querySelectorAll('#plates .pv .dot')].map(d => d.style.background));
   if (!nd.includes('rgb(47, 125, 225)') || nd.includes('rgb(224, 116, 55)') || await page.evaluate(() => document.getElementById('pvTog').innerHTML) !== '')
     fail('onglet : sans vignette, les pastilles prennent tes couleurs, pas de bouton', nd);
+  await recv(Object.assign({ command: 'preview', token: none.token }, pvNone));
+  await page.waitForFunction(() => document.querySelector('#plates img.pvi[data-pv="0"]'), null, { timeout: 8000 }).catch(() => fail('onglet : sans vignette, l\'aperçu dessiné arrive'));
+  await page.waitForFunction(() => document.querySelectorAll('#pvTog button.pvo').length === 2, null, { timeout: 8000 }).catch(() => fail('onglet : sans vignette, boutons quand l\'aperçu dessiné arrive'));
+  await page.waitForFunction(lit => { const e = document.querySelector('#plates img.pvi[data-pv="0"]'); return e.getAttribute('src') !== lit; }, pvNone.plates['0'].lit, { timeout: 8000 });
+  await page.waitForTimeout(200);
+  const n1 = await stats(page, IMG, [ORANGE, BLUE]);
+  if (n1[0] > 100 || n1[1] < 3000) fail('onglet : sans vignette, aperçu dessiné en bleu', n1);
+
+  // ---- onglet : 3MF qui ne dit pas ses couleurs (fait par un script) : apercu dessine, couleurs-reperes
+  await recv(nocolor);
+  if (nocolor.filaments.some(f => f.known !== false)) fail('couleurs inconnues dans l\'analyse', nocolor.filaments);
+  await recv(Object.assign({ command: 'preview', token: nocolor.token }, pvNoc));
+  await changed(page, IMG, pvNoc.plates['0'].lit);
+  const nc0 = await src(page, IMG);
+  const r1 = rowSrc(nocolor, 1), r2 = rowSrc(nocolor, 2);
+  await setPick(page, 'input.pick[data-cf="0"][data-cs="' + r1 + '"]', BLUE);
+  await changed(page, IMG, nc0);
+  const nc1src = await src(page, IMG);
+  await setPick(page, 'input.pick[data-cf="0"][data-cs="' + r2 + '"]', GREEN);
+  await changed(page, IMG, nc1src);
+  const nc = await stats(page, IMG, [BLUE, GREEN, ORANGE]);
+  if (nc[0] < 3000 || nc[1] < 300 || nc[2] > 50) fail('onglet : couleurs inconnues, filament 1 en bleu et 2 en vert sur l\'aperçu dessiné', nc);
+  await page.click('#pvTog button[data-pb="1"]');
+  const ncm = await stats(page, IMG, [BLUE, GREEN]);
+  if (ncm[0] > 50 || ncm[1] > 50) fail('onglet : « ' + T.pv_model + ' » montre les couleurs inconnues en gris', ncm);
+  await page.click('#pvTog button[data-pb="0"]');
+  await page.waitForTimeout(200);
+  await page.locator('#platesWrap').screenshot({ path: path.join(outDir, '7_sans_couleurs.png') });
 
   // ---- onglet : 6 plaques, vignettes dessinees (un disque par filament)
   await recv(multi);
@@ -216,6 +260,22 @@ const rowOf = (an, color) => an.files[0].slots.findIndex(s => !s.pad && String(s
   await changed(pg, PIMG, before2);
   const p2 = await stats(pg, PIMG, [YELLOW, GREEN, BLUE]);
   if (p2[0] > 200 || p2[1] < 3000 || p2[2] < 5000) fail('panneau : plan de l\'onglet (jaune en vert)', p2);
+  // 3MF sans couleurs : l'apercu dessine arrive apres l'analyse
+  await precv(Object.assign({}, nocolor, { replay: true }));
+  if (await pg.locator('#pvw button.pvb').count()) fail('panneau : 3MF sans couleurs, pas d\'aperçu avant le dessin');
+  await precv(Object.assign({ command: 'preview', token: nocolor.token }, pvNoc));
+  await pg.waitForFunction(() => document.querySelector('#pvw img.pvi[data-pv="0"]'), null, { timeout: 8000 }).catch(() => fail('panneau : aperçu dessiné'));
+  await changed(pg, PIMG, pvNoc.plates['0'].lit);
+  await setPick(pg, '#map input.pick[data-f="0"][data-s="' + rowSrc(nocolor, 1) + '"]', BLUE);
+  await pg.waitForFunction(() => document.querySelectorAll('#pvw button.pvo').length === 2, null, { timeout: 8000 }).catch(() => fail('panneau : boutons sur l\'aperçu dessiné'));
+  await pg.waitForTimeout(600);
+  const p3 = await stats(pg, PIMG, [BLUE]);
+  if (p3[0] < 3000) fail('panneau : aperçu dessiné en bleu', p3);
+  await pg.click('#pvw button.pvb');
+  if (await pg.evaluate(() => document.querySelector('#pvBig .pvnote').textContent) !== T.pv_note2) fail('panneau : note de l\'aperçu dessiné');
+  await pg.waitForTimeout(300);
+  await pg.screenshot({ path: path.join(outDir, '8_panneau_apercu_dessine.png') });
+  await pg.keyboard.press('Escape');
   // conversion : l'apercu se range
   await pg.click('#convert');
   if (!(await pg.evaluate(() => document.getElementById('pvw').classList.contains('hidden')))) fail('panneau : pendant la conversion, pas d\'aperçu');

@@ -2,8 +2,10 @@
 plugin (faux OrcaSlicer 2.5.1) : la vignette de chaque plaque repeinte avec tes couleurs, « Couleurs du modele » /
 « Tes couleurs », en grand au clic. Projets essayes :
 - le dragon (vrai 3MF MakerWorld : vignette eclairee et vignette sans lumiere) ;
-- le meme sans vignette sans lumiere (comme PrusaSlicer : filaments devines a la couleur) ;
-- le meme sans aucune vignette (comme un 3MF de CAO : les pastilles prennent tes couleurs) ;
+- le meme sans vignette sans lumiere (comme PrusaSlicer), sans aucune vignette (comme un 3MF de CAO) et sans les
+  couleurs de ses filaments (comme un 3MF fait par un script) : depuis la 0.9.1 le plugin dessine la plaque a partir
+  du modele (message « preview » apres l'analyse) ; le moteur de la page qui devine les filaments a la couleur
+  (vignette eclairee seule) est essaye a part ;
 - 6 plaques a 7 couleurs (bambu_multiplate) avec des vignettes dessinees ici (un disque ombre par filament) : seules
   les plaques d'une couleur changee changent, chaque disque prend la nouvelle couleur.
 Captures dans le dossier donne (par defaut un dossier temporaire).
@@ -72,6 +74,11 @@ def prepare(lang):
     rezip(lit_only, drop=("Metadata/plate_no_light_1.png",))
     none = os.path.join(dl, "Dragon sans vignette.3mf"); shutil.copy(dragon, none)
     rezip(none, drop=[n for n in zipfile.ZipFile(none).namelist() if n.endswith(".png")])
+    # 3MF qui ne dit pas les couleurs de ses filaments (comme un 3MF fait par un script)
+    nocolor = os.path.join(dl, "Dragon sans couleurs.3mf"); shutil.copy(dragon, nocolor)
+    ps = json.loads(zipfile.ZipFile(nocolor).read("Metadata/project_settings.config"))
+    ps.pop("filament_colour", None)
+    rezip(nocolor, drop=("Metadata/project_settings.config",), add={"Metadata/project_settings.config": json.dumps(ps).encode()})
     multi = make_samples.bambu_multiplate(os.path.join(dl, "Six plaques.3mf"), plate_label={"fr": "Plaque"}.get(lang, "Plate"))
     cfg = fake_template().config
     orca, st, cur = fake_orca.install(os.path.join(tmp, "storage"), cfg, dock=True)
@@ -94,11 +101,19 @@ def prepare(lang):
     w = st["page"]
     tab.on_message({"command": "init"}); w.wait("recent")
     tab.on_message({"command": "capture"}); state = w.wait("state", 2)
-    ans = {}
-    for k, path in (("dragon", dragon), ("lit_only", lit_only), ("none", none), ("multi", multi)):
+    ans, drawn = {}, {}
+    for k, path in (("dragon", dragon), ("lit_only", lit_only), ("none", none), ("nocolor", nocolor), ("multi", multi)):
         n = len([x for x in w.posts if x["command"] == "analysis"])
+        np_ = len([x for x in w.posts if x["command"] == "preview"])
         tab.on_message({"command": "analyze", "path": path, "template": "saved"})
         ans[k] = w.wait("analysis", n + 1)
+        if k in ("lit_only", "none", "nocolor"):      # 0.9.1 : apercu dessine a partir du modele, envoye ensuite
+            drawn[k] = w.wait("preview", np_ + 1, timeout=120)
+        else:
+            import time
+            time.sleep(0.3)
+            if len([x for x in w.posts if x["command"] == "preview"]) != np_:
+                sys.exit("ECHEC : %s a une vignette utilisable, il ne faut pas le dessiner" % k)
     # le dragon ouvert dans Orca, mange dans le panneau
     tab.on_lifecycle_event("ProjectOpened", type("C", (), {"name": dragon})())
     p = st["panels"][0]
@@ -109,7 +124,7 @@ def prepare(lang):
     data = os.path.join(tmp, "data"); os.makedirs(data)
     state["opened"] = None
     for name, obj in [("state.json", state), ("hello.json", hello), ("panel_an.json", pan), ("synth.json", synth)] + \
-            [("an_%s.json" % k, v) for k, v in ans.items()]:
+            [("an_%s.json" % k, v) for k, v in ans.items()] + [("pv_%s.json" % k, v) for k, v in drawn.items()]:
         json.dump(obj, open(os.path.join(data, name), "w"))
     open(os.path.join(tmp, "page.html"), "w", encoding="utf-8").write(html)
     open(os.path.join(tmp, "panel.html"), "w", encoding="utf-8").write(p.k["html"])
@@ -137,4 +152,4 @@ if __name__ == "__main__":
         sheet = Image.new("RGB", (tab_img.width + pan.width + 24, tab_img.height), (20, 21, 24))
         sheet.paste(tab_img, (0, 0)); sheet.paste(pan, (tab_img.width + 24, 0))
         sheet.save(os.path.join(d, "12_apercu.png"))
-        print("0.9.0 (%s) : apercu des couleurs OK, captures dans %s" % (lang, d))
+        print("0.9.0 / 0.9.1 (%s) : apercu des couleurs OK, captures dans %s" % (lang, d))

@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.9.0"
+# version = "0.9.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.9.0"
+VERSION = "0.9.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -310,6 +310,7 @@ TEXTS = {
         "pv_mine": "Tes couleurs",
         "pv_zoom": "Voir en grand",
         "pv_note": "Aperçu fait sur la vignette du modèle : proche de la vraie pièce, pas exact.",
+        "pv_note2": "Aperçu dessiné par Munch-3MF à partir des pièces du modèle : couleurs justes, rendu simplifié.",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -657,6 +658,7 @@ TEXTS = {
         "pv_mine": "Your colors",
         "pv_zoom": "View larger",
         "pv_note": "Preview made from the model's thumbnail: close to the real print, not exact.",
+        "pv_note2": "Preview drawn by Munch-3MF from the model's parts: right colors, simplified rendering.",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -999,6 +1001,7 @@ TEXTS = {
         "pv_mine": "Deine Farben",
         "pv_zoom": "Größer anzeigen",
         "pv_note": "Vorschau aus dem Vorschaubild des Modells: nah am echten Druck, nicht exakt.",
+        "pv_note2": "Vorschau von Munch-3MF aus den Teilen des Modells gezeichnet: richtige Farben, vereinfachte Darstellung.",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1342,6 +1345,7 @@ TEXTS = {
         "pv_mine": "Tus colores",
         "pv_zoom": "Ver en grande",
         "pv_note": "Vista previa hecha con la miniatura del modelo: parecida a la pieza real, no exacta.",
+        "pv_note2": "Vista previa dibujada por Munch-3MF a partir de las piezas del modelo: colores correctos, dibujo simplificado.",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1686,6 +1690,7 @@ TEXTS = {
         "pv_mine": "I tuoi colori",
         "pv_zoom": "Vedi più grande",
         "pv_note": "Anteprima fatta sulla miniatura del modello: vicina al pezzo reale, non esatta.",
+        "pv_note2": "Anteprima disegnata da Munch-3MF a partire dalle parti del modello: colori giusti, resa semplificata.",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -2028,6 +2033,7 @@ TEXTS = {
         "pv_mine": "Els teus colors",
         "pv_zoom": "Mostra-ho més gran",
         "pv_note": "Previsualització feta amb la miniatura del model: propera a la peça real, no exacta.",
+        "pv_note2": "Previsualització dibuixada per Munch-3MF a partir de les peces del model: colors correctes, dibuix simplificat.",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2376,6 +2382,7 @@ TEXTS = {
         "pv_mine": "Tvoje barvy",
         "pv_zoom": "Zobrazit větší",
         "pv_note": "Náhled podle miniatury modelu: blízko skutečnému výtisku, ne přesně.",
+        "pv_note2": "Náhled nakreslený Munch-3MF z dílů modelu: správné barvy, zjednodušené vykreslení.",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2717,6 +2724,7 @@ TEXTS = {
         "pv_mine": "Zure koloreak",
         "pv_zoom": "Ikusi handiago",
         "pv_note": "Ereduaren miniaturarekin egindako aurrebista: benetako piezaren antzekoa, ez zehatza.",
+        "pv_note2": "Munch-3MF-k ereduaren piezetatik marraztutako aurrebista: kolore zuzenak, marrazki sinplifikatua.",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -3072,6 +3080,7 @@ TEXTS = {
         "pv_mine": "A te színeid",
         "pv_zoom": "Nagyobb nézet",
         "pv_note": "Előnézet a modell bélyegképe alapján: közel áll a valódi nyomathoz, de nem pontos.",
+        "pv_note2": "A Munch-3MF által a modell részeiből rajzolt előnézet: helyes színek, egyszerűsített megjelenítés.",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3421,6 +3430,7 @@ TEXTS = {
         "pv_mine": "あなたの色",
         "pv_zoom": "拡大して見る",
         "pv_note": "モデルのサムネイルから作ったプレビュー：実物に近いですが、正確ではありません。",
+        "pv_note2": "Munch-3MF がモデルのパーツから描いたプレビュー：色は正確、描画は簡略化されています。",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3763,6 +3773,7 @@ TEXTS = {
         "pv_mine": "내 색",
         "pv_zoom": "크게 보기",
         "pv_note": "모델 썸네일로 만든 미리보기: 실제 출력물과 비슷하지만 정확하지는 않습니다.",
+        "pv_note2": "Munch-3MF가 모델의 파트로 그린 미리보기: 색은 정확하고, 그림은 단순화되어 있습니다.",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -4102,6 +4113,7 @@ TEXTS = {
         "pv_mine": "Tavo spalvos",
         "pv_zoom": "Rodyti didesnį",
         "pv_note": "Peržiūra pagal modelio miniatiūrą: artima tikram spaudiniui, bet ne tiksli.",
+        "pv_note2": "Munch-3MF nupiešta peržiūra pagal modelio dalis: spalvos teisingos, vaizdas supaprastintas.",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4448,6 +4460,7 @@ TEXTS = {
         "pv_mine": "Jouw kleuren",
         "pv_zoom": "Groter bekijken",
         "pv_note": "Voorbeeld gemaakt van de miniatuur van het model: dicht bij de echte print, niet exact.",
+        "pv_note2": "Voorbeeld getekend door Munch-3MF op basis van de onderdelen van het model: juiste kleuren, vereenvoudigde weergave.",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4796,6 +4809,7 @@ TEXTS = {
         "pv_mine": "Twoje kolory",
         "pv_zoom": "Powiększ",
         "pv_note": "Podgląd na podstawie miniatury modelu: zbliżony do prawdziwego wydruku, ale nie dokładny.",
+        "pv_note2": "Podgląd narysowany przez Munch-3MF na podstawie części modelu: kolory prawidłowe, uproszczony rysunek.",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -5139,6 +5153,7 @@ TEXTS = {
         "pv_mine": "Suas cores",
         "pv_zoom": "Ver maior",
         "pv_note": "Prévia feita a partir da miniatura do modelo: próxima da peça real, não exata.",
+        "pv_note2": "Prévia desenhada pelo Munch-3MF a partir das peças do modelo: cores certas, desenho simplificado.",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5482,6 +5497,7 @@ TEXTS = {
         "pv_mine": "Твои цвета",
         "pv_zoom": "Увеличить",
         "pv_note": "Предпросмотр по миниатюре модели: близко к настоящей печати, но не точно.",
+        "pv_note2": "Предпросмотр нарисован Munch-3MF по деталям модели: цвета верные, изображение упрощённое.",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5822,6 +5838,7 @@ TEXTS = {
         "pv_mine": "Dina färger",
         "pv_zoom": "Visa större",
         "pv_note": "Förhandsvisning gjord från modellens miniatyrbild: nära den riktiga utskriften, inte exakt.",
+        "pv_note2": "Förhandsvisning ritad av Munch-3MF utifrån modellens delar: rätt färger, förenklad bild.",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -6163,6 +6180,7 @@ TEXTS = {
         "pv_mine": "สีของคุณ",
         "pv_zoom": "ดูภาพใหญ่",
         "pv_note": "ภาพตัวอย่างจากภาพย่อของโมเดล: ใกล้เคียงชิ้นงานจริง แต่ไม่ตรงทั้งหมด",
+        "pv_note2": "ภาพตัวอย่างที่ Munch-3MF วาดจากชิ้นส่วนของโมเดล: สีถูกต้อง แต่ภาพเรียบง่ายกว่า",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6490,6 +6508,7 @@ TEXTS = {
         "pv_mine": "Senin renklerin",
         "pv_zoom": "Büyük göster",
         "pv_note": "Modelin küçük resminden yapılan önizleme: gerçek baskıya yakın, ama tam değil.",
+        "pv_note2": "Munch-3MF'in modelin parçalarından çizdiği önizleme: renkler doğru, görüntü basitleştirilmiş.",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6834,6 +6853,7 @@ TEXTS = {
         "pv_mine": "Твої кольори",
         "pv_zoom": "Збільшити",
         "pv_note": "Попередній перегляд за мініатюрою моделі: близько до справжнього друку, але не точно.",
+        "pv_note2": "Попередній перегляд, намальований Munch-3MF за деталями моделі: кольори правильні, зображення спрощене.",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -7176,6 +7196,7 @@ TEXTS = {
         "pv_mine": "Màu của bạn",
         "pv_zoom": "Xem lớn hơn",
         "pv_note": "Bản xem trước làm từ ảnh thu nhỏ của mô hình: gần giống bản in thật, nhưng không chính xác.",
+        "pv_note2": "Bản xem trước do Munch-3MF vẽ từ các phần của mô hình: màu đúng, hình vẽ đơn giản hóa.",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7515,6 +7536,7 @@ TEXTS = {
         "pv_mine": "你的颜色",
         "pv_zoom": "放大查看",
         "pv_note": "根据模型缩略图生成的预览：接近实际打印效果，但不完全准确。",
+        "pv_note2": "由 Munch-3MF 根据模型的零件绘制的预览：颜色准确，画面经过简化。",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7840,6 +7862,7 @@ TEXTS = {
         "pv_mine": "你的顏色",
         "pv_zoom": "放大檢視",
         "pv_note": "根據模型縮圖產生的預覽：接近實際列印效果，但不完全準確。",
+        "pv_note2": "由 Munch-3MF 根據模型的零件繪製的預覽：顏色準確，畫面經過簡化。",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -11336,6 +11359,424 @@ def plate_preview(src, plate, single=False):
     return {"lit": lit, "flat": flat} if lit else {}
 
 
+
+def plate_needs_drawing(src, plate):
+    """Vrai si la vignette du 3MF ne suffit pas pour l'apercu des couleurs : pas de vignette sans lumiere
+    (projet PrusaSlicer, 3MF de CAO ou fait par un script, pas de vignette du tout) ou un filament de la plaque
+    dont le 3MF ne donne pas la couleur. Le plugin dessine alors la plaque lui-meme (render_plate)."""
+    if "Metadata/plate_no_light_%d.png" % plate.id not in src.nameset or "Metadata/plate_%d.png" % plate.id not in src.nameset:
+        return True
+    return any(not src.filament(i)["color"] for i in plate.filaments)
+
+
+def draw_previews(src, plates, deadline, alive=None, on_plate=None):
+    """Dessine les plaques qui en ont besoin (resultat garde dans src.pv_drawn : apercu, ou None si impossible).
+    on_plate(index, apercu) est appele pour chaque plaque dessinee."""
+    drawn = src.__dict__.setdefault("pv_drawn", {})
+    for p in plates:
+        if p.index in drawn or not p.instances or not plate_needs_drawing(src, p):
+            continue
+        if time.time() > deadline or (alive and not alive()):
+            return
+        colors = {i: src.filament(i)["color"] for i in p.filaments}
+        try:
+            r = render_plate(src, p, colors, deadline=deadline)
+        except Exception:
+            import traceback
+            log_error(traceback.format_exc())
+            r = None
+        if r is None:
+            drawn[p.index] = None
+            continue
+        url = lambda b: "data:image/png;base64," + base64.b64encode(b).decode("ascii")
+        pv = {"lit": url(r["lit"]), "flat": url(r["flat"]), "ids": r["ids"], "drawn": True}
+        drawn[p.index] = pv
+        if on_plate:
+            on_plate(p.index, pv)
+
+
+# ---- Apercu dessine a partir du modele (0.9.1) ----
+# Quand le 3MF n'a pas de vignette utilisable (couleurs des filaments inconnues, pas de vignette sans lumiere,
+# projet PrusaSlicer, 3MF de CAO), le plugin dessine lui-meme la plaque a partir des pieces du modele : chaque
+# piece dans la couleur de son filament, la peinture (paint_color) redecoupee comme dans Orca, vue de dessus
+# pour une piece plate, de trois quarts sinon. Il rend, comme Bambu Studio, une image eclairee et une image en
+# aplat ; dans l'aplat chaque filament a une couleur-repere (`ids`), la page sait ainsi ou est chaque filament
+# meme si deux filaments ont la meme couleur ou une couleur inconnue.
+PV_RENDER_SIZE = 520          # cote le plus long de l'image, en pixels
+PV_RENDER_BUDGET = 8.0        # secondes au plus pour dessiner toutes les plaques d'une analyse
+PV_RENDER_MAX_TRI = 2500000   # au-dela (triangles de la plaque, peinture comprise), pas d'apercu dessine
+_RE_TRI_FAST = re.compile(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"(?: (?:paint_color|slic3rpe:mmu_segmentation)="([0-9A-Fa-f]+)")?')
+_RE_TRI_ANY = re.compile(r"<triangle\b([^>]*)/?>")
+_SKIP_SUBTYPES = ("negative_part", "support_blocker", "support_enforcer", "modifier_part")
+
+
+def _compose(a, b):
+    """Transformation « a puis b » (3MF : point ligne, p' = p.M + T)."""
+    m = [0.0] * 12
+    for r in range(3):
+        for c in range(3):
+            m[r * 3 + c] = a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c]
+    for c in range(3):
+        m[9 + c] = a[9] * b[c] + a[10] * b[3 + c] + a[11] * b[6 + c] + b[9 + c]
+    return tuple(m)
+
+
+def _det3(t):
+    return (t[0] * (t[4] * t[8] - t[5] * t[7]) - t[1] * (t[3] * t[8] - t[5] * t[6])
+            + t[2] * (t[3] * t[7] - t[4] * t[6]))
+
+
+def _mesh_geometry(src, key, cache):
+    """(sommets [(x, y, z)], triangles [(a, b, c, peinture ou None)]) d'un maillage du 3MF, ou None."""
+    if key in cache:
+        return cache[key]
+    fname, oid = key
+    geo = None
+    if fname in src.nameset:
+        text = src.text(fname)
+        m = re.search(r'<object\b[^>]*\bid="%s"' % re.escape(str(oid)), text)
+        if m:
+            end = text.find("</object>", m.end())
+            v0, v1 = text.find("<vertices", m.end(), end), text.find("</vertices>", m.end(), end)
+            t0, t1 = text.find("<triangles", m.end(), end), text.find("</triangles>", m.end(), end)
+            if 0 <= v0 < v1 and 0 <= t0 < t1:
+                seg = text[v0:v1]
+                vals = _RE_VERTEX_FAST.findall(seg)
+                if not vals and "<vertex" in seg:
+                    vals = []
+                    for mv in _RE_VERTEX_ANY.finditer(seg):
+                        a = tag_attrs(mv.group(1))
+                        vals.append((a.get("x", "0"), a.get("y", "0"), a.get("z", "0")))
+                try:
+                    verts = [(float(x), float(y), float(z)) for x, y, z in vals]
+                except ValueError:
+                    verts = None
+                seg = text[t0:t1]
+                count = seg.count("<triangle")
+                tris = [(int(a), int(b), int(c), p or None) for a, b, c, p in _RE_TRI_FAST.findall(seg)]
+                if len(tris) != count:
+                    tris = []
+                    for mt in _RE_TRI_ANY.finditer(seg):
+                        a = tag_attrs(mt.group(1))
+                        try:
+                            tris.append((int(a["v1"]), int(a["v2"]), int(a["v3"]),
+                                         a.get("paint_color") or a.get("slic3rpe:mmu_segmentation") or None))
+                        except (KeyError, ValueError):
+                            continue
+                if verts:
+                    n = len(verts)
+                    tris = [t for t in tris if t[0] < n and t[1] < n and t[2] < n]
+                    geo = (verts, tris)
+    cache[key] = geo
+    return geo
+
+
+def _plate_drawables(src, plate):
+    """Ce qu'il faut dessiner pour une plaque : [(cle du maillage, transformation, filament par defaut, instance)]."""
+    out = []
+    for inst in plate.instances:
+        obj = inst.obj
+        if obj.parts:
+            for part in obj.parts:
+                if part.subtype in _SKIP_SUBTYPES:
+                    continue
+                if part.component is not None:
+                    path, sub, tf = part.component
+                    out.append(((path, sub), _compose(tf, inst.transform), part.extruder or obj.extruder, inst))
+                elif obj.own_mesh and len(obj.parts) == 1:
+                    out.append((obj.own_mesh, inst.transform, part.extruder or obj.extruder, inst))
+        else:
+            if obj.own_mesh:
+                out.append((obj.own_mesh, inst.transform, obj.extruder, inst))
+            for path, sub, tf in obj.components:
+                out.append(((path, sub), _compose(tf, inst.transform), obj.extruder, inst))
+    return out
+
+
+def _paint_nibbles(text):
+    try:
+        return [_HEXV[c] for c in reversed(text)]
+    except KeyError:
+        return None
+
+
+def _paint_children(split, r):
+    """Sous-triangles d'un triangle decoupe (comme TriangleSelector::perform_split d'Orca et PrusaSlicer) ;
+    r = sommets tournes pour que le sommet du cote particulier soit le premier."""
+    r0, r1, r2 = r
+    mid = lambda p, q: ((p[0] + q[0]) * .5, (p[1] + q[1]) * .5, (p[2] + q[2]) * .5)
+    if split == 1:
+        m = mid(r1, r2)
+        return [(r0, r1, m), (m, r2, r0)]
+    if split == 2:
+        m01, m20 = mid(r0, r1), mid(r2, r0)
+        return [(r0, m01, m20), (m01, r1, m20), (r1, r2, m20)]
+    m01, m12, m20 = mid(r0, r1), mid(r1, r2), mid(r2, r0)
+    return [(r0, m01, m20), (m01, r1, m12), (m12, r2, m20), (m01, m12, m20)]
+
+
+_CHILD_AREA = {1: (.5, .5), 2: (.25, .25, .5), 3: (.25, .25, .25, .25)}
+
+
+def _paint_walk(nib, tri, leaves, weights):
+    """Lit un arbre de peinture. Avec tri (3 sommets), ajoute les feuilles (etat, sous-triangle) a leaves ;
+    sinon ajoute a weights la part de surface de chaque etat. Rend False si la chaine est illisible."""
+    n = len(nib)
+    pos = 0
+    # pile : (sommets ou None, part de surface)
+    stack = [(tri, 1.0)]
+    while stack:
+        t, w = stack.pop()
+        if pos >= n:
+            return False
+        code = nib[pos]
+        pos += 1
+        split = code & 3
+        if split:
+            if t is not None:
+                sp = code >> 2
+                rot = (t[sp % 3], t[(sp + 1) % 3], t[(sp + 2) % 3])
+                kids = _paint_children(split, rot)
+            else:
+                kids = [None] * (split + 1)
+            areas = _CHILD_AREA[split]
+            # les enfants sont lus du dernier au premier : le premier lu doit sortir de la pile en premier
+            for k in range(split + 1):
+                stack.append((kids[k], w * areas[k]))
+            continue
+        hi = code >> 2
+        if hi == 3:
+            if pos >= n:
+                return False
+            v = nib[pos]
+            pos += 1
+            if v == 15:
+                if pos >= n:
+                    return False
+                state = nib[pos] + 18
+                pos += 1
+            else:
+                state = v + 3
+        else:
+            state = hi
+        if t is not None:
+            leaves.append((state, t))
+        else:
+            weights[state] = weights.get(state, 0.0) + w
+    return True
+
+
+def _id_color(f, used):
+    """Couleur-repere d'un filament dans l'aplat (une par filament, jamais noire ni deja prise)."""
+    k = 0
+    while True:
+        c = "#%02X%02X%02X" % ((f * 67 + 40 + k * 13) % 200 + 40, (f * 131 + 90 + k * 29) % 200 + 40, (f * 29 + 160 + k * 7) % 200 + 40)
+        if c not in used:
+            used.add(c)
+            return c
+        k += 1
+
+
+def _png_rgba(w, h, rows):
+    """PNG RGBA 8 bits a partir des lignes (bytearray de w*4 octets)."""
+    import struct
+    import zlib
+
+    def chunk(kind, data):
+        c = struct.pack(">I", len(data)) + kind + data
+        return c + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    raw = bytearray()
+    for r in rows:
+        raw.append(0)
+        raw += r
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b""))
+
+
+def render_plate(src, plate, colors, size=PV_RENDER_SIZE, deadline=None, top=None, ids=True):
+    """Dessine une plaque. colors = {filament: "#RRGGBB" ou None (inconnue)}.
+    Rend {"lit": PNG, "flat": PNG, "ids": {"#RRGGBB": filament}} ou None (rien a dessiner, trop gros, trop long).
+    ids=False : l'aplat prend la couleur de chaque filament, comme la vignette sans lumiere de Bambu Studio."""
+    cache = {}
+    draw = _plate_drawables(src, plate)
+    if not draw:
+        return None
+    # sommets transformes de chaque piece, boite de la plaque
+    items, inst_of, boxes = [], [], {}
+    total = 0
+    bb = [1e30, 1e30, 1e30, -1e30, -1e30, -1e30]
+    for key, tf, ext, inst in draw:
+        geo = _mesh_geometry(src, key, cache)
+        if geo is None:
+            continue
+        inst_of.append(inst)
+        verts, tris = geo
+        total += len(tris)
+        if total > PV_RENDER_MAX_TRI:
+            return None
+        a0, a1, a2, a3, a4, a5, a6, a7, a8, t9, t10, t11 = tf
+        wv = [(x * a0 + y * a3 + z * a6 + t9, x * a1 + y * a4 + z * a7 + t10, x * a2 + y * a5 + z * a8 + t11) for x, y, z in verts]
+        for p in wv:
+            if p[0] < bb[0]: bb[0] = p[0]
+            if p[1] < bb[1]: bb[1] = p[1]
+            if p[2] < bb[2]: bb[2] = p[2]
+            if p[0] > bb[3]: bb[3] = p[0]
+            if p[1] > bb[4]: bb[4] = p[1]
+            if p[2] > bb[5]: bb[5] = p[2]
+        items.append((wv, tris, ext, _det3(tf) < 0))
+        ib = boxes.setdefault(id(inst_of[len(items) - 1]), [1e30, 1e30, 1e30, -1e30, -1e30, -1e30])
+        for p in wv:
+            for k in range(3):
+                if p[k] < ib[k]: ib[k] = p[k]
+                if p[k] > ib[k + 3]: ib[k + 3] = p[k]
+        if deadline and time.time() > deadline:
+            return None
+    if not items or bb[3] <= bb[0] or bb[4] <= bb[1]:
+        return None
+    dx, dy, dz = bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]
+    # vue : de dessus si toutes les pieces sont plates, de trois quarts (devant gauche, au-dessus) sinon
+    if top is None:
+        top = all(b[5] - b[2] < 0.3 * max(b[3] - b[0], b[4] - b[1], 1e-6) for b in boxes.values())
+    if top:
+        az, el = 0.0, math.pi / 2
+    else:
+        az, el = math.radians(-30.0), math.radians(32.0)
+    ca, sa, ce, se = math.cos(az), math.sin(az), math.cos(el), math.sin(el)
+
+    def view(p):
+        x1 = p[0] * ca - p[1] * sa
+        y1 = p[0] * sa + p[1] * ca
+        return (x1, y1 * se + p[2] * ce, -y1 * ce + p[2] * se)
+    corners = [view((x, y, z)) for x in (bb[0], bb[3]) for y in (bb[1], bb[4]) for z in (bb[2], bb[5])]
+    umin, umax = min(c[0] for c in corners), max(c[0] for c in corners)
+    vmin, vmax = min(c[1] for c in corners), max(c[1] for c in corners)
+    span = max(umax - umin, vmax - vmin, 1e-6)
+    sc = (size - 8) / span
+    W = max(8, int(math.ceil((umax - umin) * sc)) + 8)
+    H = max(8, int(math.ceil((vmax - vmin) * sc)) + 8)
+    ou, ov = 4 - umin * sc, 4 + vmax * sc
+    zbuf = [-1e30] * (W * H)
+    cbuf = [0] * (W * H)          # filament
+    sbuf = [0.0] * (W * H)        # lumiere
+    hbuf = [0.0] * (W * H)        # reflet
+    # lumiere venant d'en haut a gauche, un peu de face ; reflet a mi-chemin de l'oeil
+    lx, ly, lz = -0.38, 0.52, 0.76
+    ln = math.sqrt(lx * lx + ly * ly + lz * lz)
+    lx, ly, lz = lx / ln, ly / ln, lz / ln
+    hx, hy, hz = lx, ly, lz + 1.0
+    hn = math.sqrt(hx * hx + hy * hy + hz * hz)
+    hx, hy, hz = hx / hn, hy / hn, hz / hn
+
+    def fill(P0, P1, P2, f, shade, spec):
+        x0, y0, z0 = P0
+        x1, y1, z1 = P1
+        x2, y2, z2 = P2
+        area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+        if area == 0:
+            return
+        ia = 1.0 / area
+        xa = max(0, int(math.ceil(min(x0, x1, x2) - 0.5)))
+        xb = min(W - 1, int(math.floor(max(x0, x1, x2) - 0.5)))
+        ya = max(0, int(math.ceil(min(y0, y1, y2) - 0.5)))
+        yb = min(H - 1, int(math.floor(max(y0, y1, y2) - 0.5)))
+        if xa > xb or ya > yb:
+            return
+        for py in range(ya, yb + 1):
+            yc = py + 0.5
+            row = py * W
+            for px in range(xa, xb + 1):
+                xc = px + 0.5
+                w0 = ((x1 - xc) * (y2 - yc) - (x2 - xc) * (y1 - yc)) * ia
+                if w0 < -1e-9:
+                    continue
+                w1 = ((x2 - xc) * (y0 - yc) - (x0 - xc) * (y2 - yc)) * ia
+                if w1 < -1e-9:
+                    continue
+                w2 = 1.0 - w0 - w1
+                if w2 < -1e-9:
+                    continue
+                z = w0 * z0 + w1 * z1 + w2 * z2
+                i = row + px
+                if z > zbuf[i]:
+                    zbuf[i] = z
+                    cbuf[i] = f
+                    sbuf[i] = shade
+                    hbuf[i] = spec
+
+    for wv, tris, ext, mirror in items:
+        if deadline and time.time() > deadline:
+            return None
+        pv = [view(p) for p in wv]
+        sv = [(p[0] * sc + ou, ov - p[1] * sc, p[2]) for p in pv]
+        for a, b, c, paint in tris:
+            A, B, C = pv[a], pv[b], pv[c]
+            ux, uy, uz = B[0] - A[0], B[1] - A[1], B[2] - A[2]
+            vx, vy, vz = C[0] - A[0], C[1] - A[1], C[2] - A[2]
+            nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+            if mirror:
+                nx, ny, nz = -nx, -ny, -nz
+            if nz <= 0:
+                continue                      # face tournee vers l'arriere
+            nn = math.sqrt(nx * nx + ny * ny + nz * nz)
+            nx, ny, nz = nx / nn, ny / nn, nz / nn
+            d = nx * lx + ny * ly + nz * lz
+            shade = 0.34 + 0.66 * (d if d > 0 else 0.0)
+            h = nx * hx + ny * hy + nz * hz
+            spec = (h ** 24) * 0.22 if h > 0 else 0.0
+            SA, SB, SC = sv[a], sv[b], sv[c]
+            if not paint:
+                fill(SA, SB, SC, ext, shade, spec)
+                continue
+            nib = _paint_nibbles(paint)
+            if nib is None:
+                fill(SA, SB, SC, ext, shade, spec)
+                continue
+            big = max(abs(SA[0] - SB[0]), abs(SA[0] - SC[0]), abs(SA[1] - SB[1]), abs(SA[1] - SC[1])) > 2.5
+            if big:
+                leaves = []
+                if _paint_walk(nib, (SA, SB, SC), leaves, None):
+                    for st, (P0, P1, P2) in leaves:
+                        fill(P0, P1, P2, st or ext, shade, spec)
+                    continue
+            weights = {}
+            if _paint_walk(nib, None, None, weights) and weights:
+                st = max(weights, key=weights.get)
+                fill(SA, SB, SC, st or ext, shade, spec)
+            else:
+                fill(SA, SB, SC, ext, shade, spec)
+    used = sorted({f for f in cbuf if f})
+    if not used:
+        return None
+    taken, idmap, idc, base = set(), {}, {}, {}
+    for f in used:
+        c = _id_color(f, taken)
+        idmap[c] = f
+        idc[f] = (int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16))
+        col = colors.get(f) or "#808080"
+        rgb = (int(col[1:3], 16), int(col[3:5], 16), int(col[5:7], 16))
+        base[f] = (51, 51, 51) if max(rgb) < 51 else rgb      # tres foncee : en gris, comme Bambu Studio
+    lit_rows, flat_rows = [], []
+    for py in range(H):
+        lr, fr = bytearray(W * 4), bytearray(W * 4)
+        row = py * W
+        for px in range(W):
+            f = cbuf[row + px]
+            if not f:
+                continue
+            s, hl = sbuf[row + px], hbuf[row + px] * 255
+            r, g, b = base[f]
+            o = px * 4
+            lr[o] = min(255, int(r * s + hl))
+            lr[o + 1] = min(255, int(g * s + hl))
+            lr[o + 2] = min(255, int(b * s + hl))
+            lr[o + 3] = 255
+            ir, ig, ib = idc[f] if ids else base[f]
+            fr[o], fr[o + 1], fr[o + 2], fr[o + 3] = ir, ig, ib, 255
+        lit_rows.append(lr)
+        flat_rows.append(fr)
+    return {"lit": _png_rgba(W, H, lit_rows), "flat": _png_rgba(W, H, flat_rows), "ids": idmap}
+
+
 def _check_source(src):
     if src.is_sliced_only:
         raise ConvertError(tr("err_sliced"))
@@ -11367,7 +11808,10 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
     budget = PREVIEW_TOTAL
     for p in shown:
         pv = plate_preview(src, p, len(src.plates) == 1) if with_thumbs else {}
-        cost = sum(len(v) for v in pv.values())
+        drawn = src.__dict__.get("pv_drawn", {}).get(p.index) if with_thumbs else None
+        if drawn:
+            pv = drawn          # apercu dessine a partir du modele (0.9.1)
+        cost = sum(len(v) for k, v in pv.items() if isinstance(v, str))
         if cost > budget:
             pv = {}
         else:
@@ -12000,6 +12444,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr)
 #pvX{width:34px;padding:0;flex:none}
 #pvDlg .pvbig{position:relative;height:min(62vh,540px);border-radius:10px;background:var(--bar);overflow:hidden}
 #pvDlg .pvbig img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+#pvDlg .pvbig img.dr{object-fit:scale-down}
 .pvleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.pvleg span{display:inline-flex;align-items:center;gap:6px}
 .pvleg .ar{font-style:normal;color:var(--muted);font-size:12px}
 #pvDlg p{margin:0}
@@ -12298,7 +12743,7 @@ function pvD2(a,b){var x=a[0]-b[0],y=a[1]-b[1],z=a[2]-b[2];return x*x+y*y+z*z}
 function pvMed(v){if(!v.length)return null;v.sort(function(x,y){return x-y});return v[v.length>>1]}
 function pvPix(im,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h)}
 /* olds : [{f: numero du filament, c: [r,g,b] couleur du modele}] */
-function pvPrep(L,F,olds){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=w*h,ix=[],i,j,k,x0=w,y0=h,x1=-1,y1=-1;
+function pvPrep(L,F,olds,ids){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=w*h,ix=[],i,j,k,x0=w,y0=h,x1=-1,y1=-1;
  for(i=0;i<N;i++)if(ld[i*4+3]>0){ix.push(i);var x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  var n=ix.length;if(!n||!olds.length)return null;
  var lc=new Float32Array(n*3),fc=new Float32Array(n*3),al=new Uint8Array(n),solid=new Uint8Array(n),D=[],Df=[];
@@ -12308,10 +12753,13 @@ function pvPrep(L,F,olds){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=
   for(k=0;k<n;k++)if(solid[k]==1){var key=((fc[k*3]+.5)|0)*65536+((fc[k*3+1]+.5)|0)*256+((fc[k*3+2]+.5)|0);cnt[key]=(cnt[key]||0)+1}
   keys=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
   for(i=0;i<keys.length&&D.length<16&&cnt[keys[i]]>=mn;i++){var v=+keys[i];D.push([v>>16&255,v>>8&255,v&255])}
-  D.forEach(function(d){var best=-1,bd=3600;olds.forEach(function(q){var e=Math.min(pvD2(d,q.c),pvD2(d,pvShow(q.c)));if(e<bd){bd=e;best=q.f}});Df.push(best)});
+  if(ids)D.forEach(function(d){Df.push(ids["#"+d.map(function(v){return(v<16?"0":"")+v.toString(16)}).join("").toUpperCase()]||-1)});   /* apercu dessine : couleurs-reperes */
+  else D.forEach(function(d){var best=-1,bd=3600;olds.forEach(function(q){var e=Math.min(pvD2(d,q.c),pvD2(d,pvShow(q.c)));if(e<bd){bd=e;best=q.f}});Df.push(best)});
   if(!Df.some(function(f){return f>=0}))return null}   /* vignette qui ne montre aucune couleur du modele (refaite ailleurs) : pas d'apercu */
  else olds.forEach(function(q){D.push(q.c);Df.push(q.f);var sh=pvShow(q.c);if(sh!==q.c){D.push(sh);Df.push(q.f)}});
  var K=D.length;if(!K)return null;
+ /* couleur montree sous chaque aplat : la sienne, ou celle du filament pour une couleur-repere */
+ var Bc=D.map(function(d,i){if(!ids)return d;var q=null;olds.forEach(function(o){if(o.f===Df[i])q=o.c});return q?pvShow(q):d});
  var di=new Uint8Array(n),dj=new Uint8Array(n),tt=new Float32Array(n),bad=new Uint8Array(n),P=[0,0,0],Q=[0,0,0],Lp=[0,0,0];
  for(k=0;k<n;k++){P[0]=fc[k*3];P[1]=fc[k*3+1];P[2]=fc[k*3+2];Lp[0]=lc[k*3];Lp[1]=lc[k*3+1];Lp[2]=lc[k*3+2];var be=1e18,bi=0,bj=0,bt=1;
   if(!fd){/* sans vignette sans lumiere : la couleur du modele qui, ombree (a × couleur + b), va le mieux */
@@ -12326,8 +12774,8 @@ function pvPrep(L,F,olds){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=
    Q[0]=Dj[0]+t*dx;Q[1]=Dj[1]+t*dy;Q[2]=Dj[2]+t*dz;var e2=pvD2(P,Q)+20;if(e2<be){be=e2;bi=i;bj=j;bt=t}}
   di[k]=bi;dj[k]=bj;tt[k]=bt;if(be>(solid[k]?2500:6400))bad[k]=1}
  /* ombre a et reflet b de chaque point */
- var aa=new Float32Array(n),bb=new Float32Array(n),mn2=new Uint8Array(n),dkp=new Uint8Array(n),relG=[],relC=[],dk=D.map(function(d){return Math.max(d[0],d[1],d[2])<70});
- for(k=0;k<n;k++){if(bad[k])continue;var I=D[di[k]],J=D[dj[k]],t2=tt[k];for(j=0;j<3;j++){Q[j]=t2*I[j]+(1-t2)*J[j];Lp[j]=lc[k*3+j]}
+ var aa=new Float32Array(n),bb=new Float32Array(n),mn2=new Uint8Array(n),dkp=new Uint8Array(n),relG=[],relC=[],dk=Bc.map(function(d){return Math.max(d[0],d[1],d[2])<70});
+ for(k=0;k<n;k++){if(bad[k])continue;var I=Bc[di[k]],J=Bc[dj[k]],t2=tt[k];for(j=0;j<3;j++){Q[j]=t2*I[j]+(1-t2)*J[j];Lp[j]=lc[k*3+j]}
   var mf=(Q[0]+Q[1]+Q[2])/3,ml2=(Lp[0]+Lp[1]+Lp[2])/3,vf=0,cov=0;for(j=0;j<3;j++){vf+=(Q[j]-mf)*(Q[j]-mf);cov+=(Q[j]-mf)*(Lp[j]-ml2)}
   var a2=vf>300?cov/vf:pvLum(Lp[0],Lp[1],Lp[2])/Math.max(pvLum(Q[0],Q[1],Q[2]),1);mn2[k]=t2>=.5?di[k]:dj[k];
   aa[k]=a2;bb[k]=ml2-a2*mf;if(!dk[mn2[k]]&&solid[k]==1&&di[k]==dj[k])(vf>300?relC:relG).push(Math.max(0,Math.min(1.3,a2)))}
@@ -12339,7 +12787,7 @@ function pvPrep(L,F,olds){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=
   else{aa[k]=Math.max(0,Math.min(1.3,aa[k]));bb[k]=Math.max(0,Math.min(255,bb[k]))}}
  /* cadre : le modele et une marge */
  var mg=Math.round(Math.max(x1-x0,y1-y0)*.06)+3,cx=Math.max(0,x0-mg),cy=Math.max(0,y0-mg),cw=Math.min(w,x1+mg+1)-cx,ch=Math.min(h,y1+mg+1)-cy;
- return{w:w,h:h,L:L,ix:ix,n:n,D:D,Df:Df,di:di,dj:dj,tt:tt,aa:aa,bb:bb,al:al,bad:bad,dk:dkp,AgC:AgC,AgG:AgG,crop:[cx,cy,cw,ch]}}
+ return{w:w,h:h,L:L,ix:ix,n:n,D:Bc,Df:Df,di:di,dj:dj,tt:tt,aa:aa,bb:bb,al:al,bad:bad,dk:dkp,AgC:AgC,AgG:AgG,crop:[cx,cy,cw,ch]}}
 /* vignette repeinte : nw = {filament: [r,g,b]} les couleurs qui changent */
 function pvPaint(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=cr[2];c.height=cr[3];var x=c.getContext("2d"),L=m.L,ld=L.data,
   im=x.createImageData(cr[2],cr[3]),od=im.data,w=m.w,k,j,ok=false;
@@ -12352,10 +12800,12 @@ function pvPaint(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=
   for(j=0;j<3;j++){var v=a*C[j]+b;od[o+j]=Math.round((v<0?0:v>255?255:v)*A)}}
  x.putImageData(im,0,0);return c.toDataURL("image/png")}
 /* couleurs du modele sur la plaque : [{f, c}] */
-function pvOlds(a,p){var out=[];(a.filaments||[]).forEach(function(f){var c=f.known===false?null:pvRgb(f.color);if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0))out.push({f:f.index,c:c})});return out}
+function pvOlds(a,p){var out=[],dr=!!(p.pv&&p.pv.ids);(a.filaments||[]).forEach(function(f){var c=f.known===false&&!dr?null:pvRgb(f.color);if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0))out.push({f:f.index,c:c})});return out}
 /* ce qui change sur la plaque : {filament: [r,g,b]} ; cols = {filament: "#RRGGBB"} */
 function pvNew(a,p,cols){var nw={},any=false;(a.filaments||[]).forEach(function(f){var c=cols[f.index];if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0)&&pvHex(c)!=pvHex(f.color)&&pvRgb(c)){nw[f.index]=pvRgb(c);any=true}});return any?nw:null}
 function pvSig(nw){return nw?Object.keys(nw).sort().map(function(f){return f+":"+nw[f].join(",")}).join("|"):""}
+/* apercu dessine arrive apres l'analyse (message « preview ») : {index de plaque: apercu} */
+function pvTake(a,plates){if(!a)return;(a.plates||[]).forEach(function(p){var v=plates&&plates[String(p.index)];if(v)p.pv=v})}
 function pvHas(p){var m=p&&p.pv&&p.pv.lit&&PV.m[p.index+"|"+p.pv.lit.length];return!!(p&&p.pv&&p.pv.lit)&&!(m&&m.st==3)}
 /* image a montrer pour la plaque p : tout de suite ce qui est pret (sinon la vignette telle quelle), le reste se
    prepare en arriere-plan puis pvDone() remet les images a jour */
@@ -12369,7 +12819,7 @@ function pvUrl(a,p,cols){if(!pvHas(p))return p.thumb||"";var tok=String(a.token|
 function pvStart(m,a,p){var olds=pvOlds(a,p),n=p.pv.flat?2:1,got={},tok=PV.tok;m.st=1;
  function fail(){if(m.st==3)return;m.st=3;if(PV.tok===tok&&typeof pvDone=="function")pvDone(true)}
  function one(k,url){var im=new Image();im.onload=function(){got[k]=im;if(--n==0)done()};im.onerror=fail;im.src=url}
- function done(){if(PV.tok!==tok||m.st==3)return;try{var L=got.lit,w=L.naturalWidth,h=L.naturalHeight;m.d=pvPrep(pvPix(L,w,h),got.flat?pvPix(got.flat,w,h):null,olds)}catch(e){m.d=null}
+ function done(){if(PV.tok!==tok||m.st==3)return;try{var L=got.lit,w=L.naturalWidth,h=L.naturalHeight;m.d=pvPrep(pvPix(L,w,h),got.flat?pvPix(got.flat,w,h):null,olds,p.pv.ids||null)}catch(e){m.d=null}
   if(!m.d){fail();return}m.orig=pvPaint(m.d,{});m.st=2;if(typeof pvDone=="function")pvDone(true)}
  one("lit",p.pv.lit);if(p.pv.flat)one("flat",p.pv.flat)}
 function pvRun(){if(PV.run)return;PV.run=true;setTimeout(function(){PV.run=false;var m=PV.q.shift();if(!m)return;
@@ -12641,7 +13091,7 @@ function pvRefresh(){var a=S.an;if(!a)return;var ch=pvChanged(a);if(!ch)S.pvBefo
 function pvBig(){var a=S.an,p=a&&plateOf(S.pvOpen);if(!p||!pvHas(p)||V()!="an"){pvClose();return}
  $("pvTitle").textContent=pvName(p);$("pvX").setAttribute("aria-label",t("close"));
  $("pvImg").setAttribute("data-pv",p.index);$("pvImg").src=pvSrc(p);$("pvTog2").innerHTML=pvChanged(a)?pvToggle():"";$("pvLeg").innerHTML=pvLegend(a,p);
- $("pvDlg").classList.remove("hidden")}
+ $("pvDlg").querySelector("p").textContent=t(p.pv.ids?"pv_note2":"pv_note");$("pvImg").classList.toggle("dr",!!p.pv.ids);$("pvDlg").classList.remove("hidden")}
 function pvClose(){if(S.pvOpen==null)return;var i=S.pvOpen;S.pvOpen=null;$("pvDlg").classList.add("hidden");
  var b=document.querySelector('#plates button.pvb[data-pv="'+i+'"]');if(b)b.focus()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.pvb,button.pvo,#pvX");
@@ -12753,6 +13203,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
  else if(m.command=="choices"){S.choices=m.n;renderMem()}
+ else if(m.command=="preview"){if(S.an&&S.an.token==m.token){pvTake(S.an,m.plates);renderPlates(S.an);pvRefresh();renderHead()}}
  else if(m.command=="analysis"){(m.files||[]).forEach(initAtoms);S.mgOpen=null;
   if(m.relabel){if(S.an&&S.an.token==m.token){keepBases(S.an,m);renderAnalysis(m,false)}return}
   if(S.skip>0){S.skip--;return}
@@ -12927,6 +13378,7 @@ body[data-v=rest] .pmode{margin-top:0}
 #pvX{width:32px;height:32px;padding:0;flex:none}
 #pvBig .pvbig{position:relative;flex:1;min-height:120px;border-radius:10px;background:var(--card);overflow:hidden}
 #pvBig .pvbig img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+#pvBig .pvbig img.dr{object-fit:scale-down}
 #pvTog2{display:flex;justify-content:center}
 .pvleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}.pvleg span{display:inline-flex;align-items:center;gap:5px}
 .pvleg .ar{font-style:normal;color:var(--muted);font-size:12px;margin:0}
@@ -13103,7 +13555,8 @@ function pvLegendP(p){var a=P.an,cols=pvColsP(p);return p.filaments.map(function
 function pvDone(st){if(!P.an)return;if(st&&P.v=="an"){pvRefreshP();return}Array.prototype.forEach.call(document.querySelectorAll("img.pvi"),function(im){var p=plateOfP(+im.getAttribute("data-pv"));if(!p)return;var u=pvSrcP(p);if(u&&im.getAttribute("src")!=u)im.setAttribute("src",u)})}
 function pvBigP(){var p=plateOfP(P.pvOpen);if(P.v!="an"||!p||!pvHas(p)){pvCloseP();return}
  $("pvTitle").textContent=pvNameP(p);$("pvX").setAttribute("aria-label",t("close"));
- $("pvImg").setAttribute("data-pv",p.index);$("pvImg").src=pvSrcP(p);$("pvTog2").innerHTML=pvChangedP()?pvToggleP():"";$("pvLeg").innerHTML=pvLegendP(p);show("pvBig",true)}
+ $("pvImg").setAttribute("data-pv",p.index);$("pvImg").src=pvSrcP(p);$("pvTog2").innerHTML=pvChangedP()?pvToggleP():"";$("pvLeg").innerHTML=pvLegendP(p);
+ document.querySelector("#pvBig .pvnote").textContent=t(p.pv.ids?"pv_note2":"pv_note");$("pvImg").classList.toggle("dr",!!p.pv.ids);show("pvBig",true)}
 function pvCloseP(){if(P.pvOpen==null)return;var i=P.pvOpen;P.pvOpen=null;show("pvBig",false);
  var b=document.querySelector('#pvw button.pvb[data-pv="'+i+'"]');if(b)b.focus()}
 function pvRefreshP(){if(P.v!="an"||!P.an){show("pvw",false);pvCloseP();return}var h=pvHtmlP();$("pvw").innerHTML=h;show("pvw",!!h);if(P.pvOpen!=null)pvBigP()}
@@ -13212,6 +13665,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;var c=m.command,v=P.v,mine=!
   if(m.relabel){if(mine){P.an=m;if(v=="an")render(true)}return}
   if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa)carryMergesP(oa,of,m,P.files,!!m.kept);P.mgOpen=null;
    P.padsOpen={};P.res=null;P.text="";P.tok=m.token;view("an",!!m.replay||(mine&&v=="an"))}}
+ else if(c=="preview"){if(mine){pvTake(P.an,m.plates);pvRefreshP()}}
  else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;P.mgOpen=null;if(v=="an")render(true)}}}
  else if(c=="built"){send({command:"write",token:m.token})}
  else if(c=="result"){
@@ -13731,6 +14185,15 @@ class Converter:
                 failed(tr("err_analyse", name, e))
             if on_done:
                 on_done(name, ok)
+            if ok:
+                # 0.9.1 : les plaques sans vignette utilisable sont ensuite dessinees a partir du modele
+                try:
+                    draw_previews(src, src.plates, time.time() + PV_RENDER_BUDGET, alive=lambda: self.alive(token),
+                                  on_plate=lambda i, pv: self.post({"command": "preview", "token": token,
+                                                                    "plates": {str(i): pv}, "_origin": origin}))
+                except Exception:
+                    import traceback
+                    log_error(traceback.format_exc())
         threading.Thread(target=worker, daemon=True).start()
         return token
 
@@ -14142,6 +14605,10 @@ class Panel:
                 self.last = {"analysis": data}
             elif cmd == "plan":
                 self.last["plan"] = data
+            elif cmd == "preview" and self.last.get("analysis"):
+                for pl in self.last["analysis"].get("plates") or []:
+                    if str(pl.get("index")) in (data.get("plates") or {}):
+                        pl["pv"] = data["plates"][str(pl["index"])]
             elif cmd == "progress":
                 self.last["progress"] = data
             elif cmd == "result":

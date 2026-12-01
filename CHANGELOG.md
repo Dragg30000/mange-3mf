@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.9.1 — 02/12/2026
+
+- **Aperçu dessiné à partir du modèle** (vu par Dragg avec sa Cardabelle, un 3MF fait par un script, qui ne dit pas les couleurs de ses filaments et dont la vignette n'est pas un rendu d'Orca : la 0.9.0 ne pouvait pas la repeindre). Quand la vignette du 3MF ne suffit pas, Munch-3MF dessine lui-même chaque plaque à partir des pièces du modèle. Ça arrive quand il n'y a pas de vignette sans lumière (projets PrusaSlicer, 3MF de CAO ou faits par un script, pas de vignette du tout) ou quand le 3MF ne donne pas la couleur d'un filament. Chaque pièce prend la couleur de son filament, la peinture est redécoupée comme dans Orca, avec ombres et reflets ; vue de dessus pour une pièce plate, de trois quarts sinon. Une couleur inconnue est montrée en gris.
+- Le dessin arrive quelques secondes après l'analyse, sans la ralentir (8 s au plus pour tout le projet ; au-delà de 2,5 millions de triangles, pas de dessin). Ensuite tout marche comme en 0.9.0 : vignette repeinte avec tes couleurs, « Couleurs du modèle » / « Tes couleurs », en grand au clic. La note sous la grande vignette dit quand c'est un aperçu dessiné. 1 texte de plus dans les 23 langues.
+- La 0.9.0 n'a pas été publiée seule : elle arrive avec la 0.9.1.
+- Tests : 938 vérifications (`test_preview.py` : dragon peint dessiné, couleurs-repères, peinture redécoupée, temps limité) ; dans Chrome, `check_090.py` essaie aussi un 3MF sans vignette sans lumière, sans vignette et sans couleurs, dans l'onglet et le panneau.
+
 ## 0.9.0 — 01/12/2026
 
 - **Aperçu des couleurs** (demandé par Dragg : « rajouter une visualisation quand on change les couleurs ») : la vignette de chaque plaque est **repeinte avec tes couleurs** dès que tu en changes une. Couleur choisie avec la pastille, fusion de deux couleurs, « Tout en une couleur », plan venu de l'autre côté : la pièce change de couleur sur la vignette, ombres et reflets gardés, et les couleurs qui ne changent pas restent telles quelles.
