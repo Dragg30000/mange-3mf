@@ -7,7 +7,7 @@ const [pageFile, dataDir, outFile, lang, chrome] = process.argv.slice(2);
 const load = n => JSON.parse(fs.readFileSync(path.join(dataDir, n)));
 const STEPS = { fr: ['Elle réclame le 3MF', 'Tu choisis couleurs et profils', 'Le projet est prêt'],
                 en: ['She asks for the 3MF', 'You pick colors and profiles', 'The project is ready'] }[lang];
-const W = 340, H = 700;
+const W = 340, H = 780;   // 0.9.0 : la vignette de la plaque au-dessus des couleurs
 (async () => {
   const browser = await chromium.launch({ executablePath: chrome || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const shots = [];

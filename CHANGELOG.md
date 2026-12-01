@@ -1,5 +1,14 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.9.0 — 01/12/2026
+
+- **Aperçu des couleurs** (demandé par Dragg : « rajouter une visualisation quand on change les couleurs ») : la vignette de chaque plaque est **repeinte avec tes couleurs** dès que tu en changes une. Couleur choisie avec la pastille, fusion de deux couleurs, « Tout en une couleur », plan venu de l'autre côté : la pièce change de couleur sur la vignette, ombres et reflets gardés, et les couleurs qui ne changent pas restent telles quelles.
+- Dans l'onglet, les vignettes des plaques sont plus grandes (toute la largeur pour une plaque) et leurs pastilles suivent tes couleurs. Dès qu'une couleur change, deux boutons **« Couleurs du modèle »** / **« Tes couleurs »** à côté de « Les plaques » comparent avant et après. **Un clic sur une vignette la montre en grand**, avec la liste des couleurs (celle du modèle → la tienne) ; Échap, ✕ ou un clic à côté la referme. La vignette de l'en-tête suit aussi.
+- Dans le **panneau de Préparer**, la vignette de la plaque (ou une rangée de petites vignettes numérotées) s'affiche au-dessus des couleurs, avec les mêmes boutons ; un clic la montre en grand dans le panneau.
+- Précis pour les projets Bambu Studio (MakerWorld), OrcaSlicer et Snapmaker Orca : leur vignette sans lumière dit quel filament est où. Pour un projet PrusaSlicer, le plugin devine le filament de chaque point à sa couleur (aperçu approché). Sans vignette (3MF de CAO), ce sont les pastilles de la plaque qui prennent tes couleurs. C'est un aperçu : proche de la vraie pièce, pas exact (une note le dit sous la grande vignette).
+- Le plugin envoie à la page les vignettes du 3MF telles quelles (600 Ko au plus chacune, 4 Mo pour toutes les plaques) ; tout le dessin se fait dans la page, rien ne change dans le fichier converti. 4 textes de plus dans les 23 langues.
+- Tests : 890 vérifications, dont `test_preview.py` (nouveau). Dans Chrome, `check_090.py` (nouveau) vérifie l'aperçu point par point dans l'onglet et le panneau (dragon de MakerWorld, sans vignette sans lumière, sans vignette, 6 plaques) ; les autres vérifications dans Chrome passent toujours. Captures refaites (vignettes des plaques dessinées éclairées et sans lumière), capture `12_apercu` nouvelle.
+
 ## 0.8.3 — 30/11/2026
 
 - **Correction** : deux couleurs fusionnées restent fusionnées quand tu coches puis décoches « Un fichier par plaque ». Avant, deux couleurs fusionnées qui sont sur des plaques différentes revenaient séparées au retour à un seul fichier (aucun fichier d'une plaque ne les a ensemble). Les fusions du fichier unique sont retenues pour ce 3MF, dans l'onglet comme dans le panneau de Préparer ; « séparer » les oublie.

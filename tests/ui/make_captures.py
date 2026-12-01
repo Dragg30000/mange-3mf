@@ -42,19 +42,16 @@ def captures(lang, out):
     tab.on_message({"command": "analyze", "path": os.path.join(dl, "Capsulas Pokeballs GachaPop.3mf"), "template": "saved"})
     an = w.wait("analysis")
 
-    # vignettes de plaques dessinees (les exemples ont tous la meme image)
+    # vignettes de plaques dessinees (les exemples ont tous la meme image) : un disque par filament, eclaire et
+    # sans lumiere comme Bambu Studio (0.9.0 : la page les repeint avec tes couleurs)
     try:
-        from PIL import Image, ImageDraw
+        from check_090 import disks
         cols = {f["index"]: f["color"] for f in an["filaments"]}
+        url = lambda b: "data:image/png;base64," + base64.b64encode(b).decode()
         for p in an["plates"]:
-            im = Image.new("RGB", (240, 160), (28, 30, 34)); d = ImageDraw.Draw(im)
-            fs = p["filaments"] or [1]
-            for k, f in enumerate(fs):
-                x = 120 + (k - (len(fs) - 1) / 2) * 62
-                c = cols.get(f, "#808080")
-                d.ellipse((x - 26, 54, x + 26, 106), fill=c, outline=(200, 200, 200))
-            buf = io.BytesIO(); im.save(buf, "PNG")
-            p["thumb"] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+            lit, flat, _c = disks([cols.get(f, "#808080")[:7] for f in (p["filaments"] or [1])])
+            p["thumb"] = url(lit)
+            p["pv"] = {"lit": url(lit), "flat": url(flat)}
     except ImportError:
         pass
 

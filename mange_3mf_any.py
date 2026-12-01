@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.8.3"
+# version = "0.9.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.8.3"
+VERSION = "0.9.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -306,6 +306,10 @@ TEXTS = {
         "merge_do": "Les fusionner",
         "merge_btn": "Fusionner",
         "merge_btn_t": "Mettre cette couleur sur le filament d'une autre couleur",
+        "pv_model": "Couleurs du modèle",
+        "pv_mine": "Tes couleurs",
+        "pv_zoom": "Voir en grand",
+        "pv_note": "Aperçu fait sur la vignette du modèle : proche de la vraie pièce, pas exact.",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -649,6 +653,10 @@ TEXTS = {
         "merge_do": "Merge them",
         "merge_btn": "Merge",
         "merge_btn_t": "Put this color on another color's filament",
+        "pv_model": "Model colors",
+        "pv_mine": "Your colors",
+        "pv_zoom": "View larger",
+        "pv_note": "Preview made from the model's thumbnail: close to the real print, not exact.",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -987,6 +995,10 @@ TEXTS = {
         "merge_do": "Zusammenführen",
         "merge_btn": "Zusammenführen",
         "merge_btn_t": "Diese Farbe auf das Filament einer anderen Farbe legen",
+        "pv_model": "Farben des Modells",
+        "pv_mine": "Deine Farben",
+        "pv_zoom": "Größer anzeigen",
+        "pv_note": "Vorschau aus dem Vorschaubild des Modells: nah am echten Druck, nicht exakt.",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1326,6 +1338,10 @@ TEXTS = {
         "merge_do": "Fusionar",
         "merge_btn": "Fusionar",
         "merge_btn_t": "Poner este color en el filamento de otro color",
+        "pv_model": "Colores del modelo",
+        "pv_mine": "Tus colores",
+        "pv_zoom": "Ver en grande",
+        "pv_note": "Vista previa hecha con la miniatura del modelo: parecida a la pieza real, no exacta.",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1666,6 +1682,10 @@ TEXTS = {
         "merge_do": "Unisci",
         "merge_btn": "Unisci",
         "merge_btn_t": "Mettere questo colore sul filamento di un altro colore",
+        "pv_model": "Colori del modello",
+        "pv_mine": "I tuoi colori",
+        "pv_zoom": "Vedi più grande",
+        "pv_note": "Anteprima fatta sulla miniatura del modello: vicina al pezzo reale, non esatta.",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -2004,6 +2024,10 @@ TEXTS = {
         "merge_do": "Fusiona",
         "merge_btn": "Fusiona",
         "merge_btn_t": "Posa aquest color al filament d'un altre color",
+        "pv_model": "Colors del model",
+        "pv_mine": "Els teus colors",
+        "pv_zoom": "Mostra-ho més gran",
+        "pv_note": "Previsualització feta amb la miniatura del model: propera a la peça real, no exacta.",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2348,6 +2372,10 @@ TEXTS = {
         "merge_do": "Sloučit",
         "merge_btn": "Sloučit",
         "merge_btn_t": "Dát tuto barvu na filament jiné barvy",
+        "pv_model": "Barvy modelu",
+        "pv_mine": "Tvoje barvy",
+        "pv_zoom": "Zobrazit větší",
+        "pv_note": "Náhled podle miniatury modelu: blízko skutečnému výtisku, ne přesně.",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2685,6 +2713,10 @@ TEXTS = {
         "merge_do": "Batu",
         "merge_btn": "Batu",
         "merge_btn_t": "Kolore hau beste kolore baten filamentuan jarri",
+        "pv_model": "Ereduaren koloreak",
+        "pv_mine": "Zure koloreak",
+        "pv_zoom": "Ikusi handiago",
+        "pv_note": "Ereduaren miniaturarekin egindako aurrebista: benetako piezaren antzekoa, ez zehatza.",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -3036,6 +3068,10 @@ TEXTS = {
         "merge_do": "Összevonás",
         "merge_btn": "Összevonás",
         "merge_btn_t": "Ez a szín menjen egy másik szín filamentjére",
+        "pv_model": "A modell színei",
+        "pv_mine": "A te színeid",
+        "pv_zoom": "Nagyobb nézet",
+        "pv_note": "Előnézet a modell bélyegképe alapján: közel áll a valódi nyomathoz, de nem pontos.",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3381,6 +3417,10 @@ TEXTS = {
         "merge_do": "統合する",
         "merge_btn": "統合",
         "merge_btn_t": "この色を別の色のフィラメントにまとめる",
+        "pv_model": "モデルの色",
+        "pv_mine": "あなたの色",
+        "pv_zoom": "拡大して見る",
+        "pv_note": "モデルのサムネイルから作ったプレビュー：実物に近いですが、正確ではありません。",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3719,6 +3759,10 @@ TEXTS = {
         "merge_do": "합치기",
         "merge_btn": "합치기",
         "merge_btn_t": "이 색을 다른 색의 필라멘트에 넣기",
+        "pv_model": "모델 색",
+        "pv_mine": "내 색",
+        "pv_zoom": "크게 보기",
+        "pv_note": "모델 썸네일로 만든 미리보기: 실제 출력물과 비슷하지만 정확하지는 않습니다.",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -4054,6 +4098,10 @@ TEXTS = {
         "merge_do": "Sujungti",
         "merge_btn": "Sujungti",
         "merge_btn_t": "Dėti šią spalvą ant kitos spalvos gijos",
+        "pv_model": "Modelio spalvos",
+        "pv_mine": "Tavo spalvos",
+        "pv_zoom": "Rodyti didesnį",
+        "pv_note": "Peržiūra pagal modelio miniatiūrą: artima tikram spaudiniui, bet ne tiksli.",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4396,6 +4444,10 @@ TEXTS = {
         "merge_do": "Samenvoegen",
         "merge_btn": "Samenvoegen",
         "merge_btn_t": "Deze kleur op het filament van een andere kleur zetten",
+        "pv_model": "Kleuren van het model",
+        "pv_mine": "Jouw kleuren",
+        "pv_zoom": "Groter bekijken",
+        "pv_note": "Voorbeeld gemaakt van de miniatuur van het model: dicht bij de echte print, niet exact.",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4740,6 +4792,10 @@ TEXTS = {
         "merge_do": "Połącz",
         "merge_btn": "Połącz",
         "merge_btn_t": "Przenieś ten kolor na filament innego koloru",
+        "pv_model": "Kolory modelu",
+        "pv_mine": "Twoje kolory",
+        "pv_zoom": "Powiększ",
+        "pv_note": "Podgląd na podstawie miniatury modelu: zbliżony do prawdziwego wydruku, ale nie dokładny.",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -5079,6 +5135,10 @@ TEXTS = {
         "merge_do": "Juntar",
         "merge_btn": "Juntar",
         "merge_btn_t": "Colocar esta cor no filamento de outra cor",
+        "pv_model": "Cores do modelo",
+        "pv_mine": "Suas cores",
+        "pv_zoom": "Ver maior",
+        "pv_note": "Prévia feita a partir da miniatura do modelo: próxima da peça real, não exata.",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5418,6 +5478,10 @@ TEXTS = {
         "merge_do": "Объединить",
         "merge_btn": "Объединить",
         "merge_btn_t": "Поставить этот цвет на филамент другого цвета",
+        "pv_model": "Цвета модели",
+        "pv_mine": "Твои цвета",
+        "pv_zoom": "Увеличить",
+        "pv_note": "Предпросмотр по миниатюре модели: близко к настоящей печати, но не точно.",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5754,6 +5818,10 @@ TEXTS = {
         "merge_do": "Slå ihop",
         "merge_btn": "Slå ihop",
         "merge_btn_t": "Lägg den här färgen på en annan färgs filament",
+        "pv_model": "Modellens färger",
+        "pv_mine": "Dina färger",
+        "pv_zoom": "Visa större",
+        "pv_note": "Förhandsvisning gjord från modellens miniatyrbild: nära den riktiga utskriften, inte exakt.",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -6091,6 +6159,10 @@ TEXTS = {
         "merge_do": "รวม",
         "merge_btn": "รวม",
         "merge_btn_t": "ใส่สีนี้ในเส้นพลาสติกของสีอื่น",
+        "pv_model": "สีของโมเดล",
+        "pv_mine": "สีของคุณ",
+        "pv_zoom": "ดูภาพใหญ่",
+        "pv_note": "ภาพตัวอย่างจากภาพย่อของโมเดล: ใกล้เคียงชิ้นงานจริง แต่ไม่ตรงทั้งหมด",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6414,6 +6486,10 @@ TEXTS = {
         "merge_do": "Birleştir",
         "merge_btn": "Birleştir",
         "merge_btn_t": "Bu rengi başka bir rengin filamentine koy",
+        "pv_model": "Modelin renkleri",
+        "pv_mine": "Senin renklerin",
+        "pv_zoom": "Büyük göster",
+        "pv_note": "Modelin küçük resminden yapılan önizleme: gerçek baskıya yakın, ama tam değil.",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6754,6 +6830,10 @@ TEXTS = {
         "merge_do": "Об'єднати",
         "merge_btn": "Об'єднати",
         "merge_btn_t": "Поставити цей колір на філамент іншого кольору",
+        "pv_model": "Кольори моделі",
+        "pv_mine": "Твої кольори",
+        "pv_zoom": "Збільшити",
+        "pv_note": "Попередній перегляд за мініатюрою моделі: близько до справжнього друку, але не точно.",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -7092,6 +7172,10 @@ TEXTS = {
         "merge_do": "Gộp lại",
         "merge_btn": "Gộp",
         "merge_btn_t": "Đặt màu này vào filament của màu khác",
+        "pv_model": "Màu của mô hình",
+        "pv_mine": "Màu của bạn",
+        "pv_zoom": "Xem lớn hơn",
+        "pv_note": "Bản xem trước làm từ ảnh thu nhỏ của mô hình: gần giống bản in thật, nhưng không chính xác.",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7427,6 +7511,10 @@ TEXTS = {
         "merge_do": "合并",
         "merge_btn": "合并",
         "merge_btn_t": "把这种颜色放到另一种颜色的耗材上",
+        "pv_model": "模型的颜色",
+        "pv_mine": "你的颜色",
+        "pv_zoom": "放大查看",
+        "pv_note": "根据模型缩略图生成的预览：接近实际打印效果，但不完全准确。",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7748,6 +7836,10 @@ TEXTS = {
         "merge_do": "合併",
         "merge_btn": "合併",
         "merge_btn_t": "把這個顏色放到另一個顏色的線材上",
+        "pv_model": "模型的顏色",
+        "pv_mine": "你的顏色",
+        "pv_zoom": "放大檢視",
+        "pv_note": "根據模型縮圖產生的預覽：接近實際列印效果，但不完全準確。",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -11213,6 +11305,37 @@ def plate_thumbnail(src, plate):
     return ""
 
 
+# Apercu des couleurs (0.9.0) : vignettes de chaque plaque envoyees a la page, qui les repeint avec tes couleurs.
+PREVIEW_MAX = 600000            # une vignette : 600 Ko au plus
+PREVIEW_TOTAL = 4 * 1048576     # toutes les plaques d'une analyse : 4 Mo au plus (au-dela, vignettes simples)
+_PNG_SIG = b"\x89PNG\r\n\x1a\n"
+
+
+def _png_url(src, name):
+    if name not in src.nameset:
+        return ""
+    try:
+        data = src.raw(name)
+    except KeyError:
+        return ""
+    if len(data) > PREVIEW_MAX or not data.startswith(_PNG_SIG):
+        return ""
+    return "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+
+
+def plate_preview(src, plate, single=False):
+    """Vignettes pour l'apercu des couleurs : la plaque eclairee (plate_N.png, 512 px) et, si le 3MF l'a, la meme
+    sans lumiere (plate_no_light_N.png : chaque filament en aplat de sa couleur, la page sait ainsi quel filament
+    est ou). Bambu Studio, OrcaSlicer et Snapmaker Orca ecrivent les deux. Un projet PrusaSlicer n'a qu'une
+    vignette eclairee pour tout le plateau (Metadata/thumbnail.png) : la page devine alors les filaments a la
+    couleur (apercu approche). {} s'il n'y a pas de vignette."""
+    lit = _png_url(src, "Metadata/plate_%d.png" % plate.id)
+    flat = _png_url(src, "Metadata/plate_no_light_%d.png" % plate.id) if lit else ""
+    if not lit and single:
+        lit = _png_url(src, "Metadata/thumbnail.png")
+    return {"lit": lit, "flat": flat} if lit else {}
+
+
 def _check_source(src):
     if src.is_sliced_only:
         raise ConvertError(tr("err_sliced"))
@@ -11240,12 +11363,18 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
                           "preset": f["name"], "mixed": f["mixed"],
                           "plates": [p.id for p in src.plates if idx in p.filaments]})
     plates = []
-    for p in src.plates:
-        if not p.instances:
-            continue
+    shown = [p for p in src.plates if p.instances]
+    budget = PREVIEW_TOTAL
+    for p in shown:
+        pv = plate_preview(src, p, len(src.plates) == 1) if with_thumbs else {}
+        cost = sum(len(v) for v in pv.values())
+        if cost > budget:
+            pv = {}
+        else:
+            budget -= cost
         plates.append({"index": p.index, "id": p.id, "name": p.name, "objects": len(p.instances),
                        "filaments": sorted(p.filaments),
-                       "thumb": plate_thumbnail(src, p) if with_thumbs else ""})
+                       "thumb": plate_thumbnail(src, p) if with_thumbs else "", "pv": pv})
     files = []
     multiple = len(plan) > 1
     for f in plan:
@@ -11854,6 +11983,26 @@ main{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr)
 .plate .pl{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;min-width:0}
 .plate .pl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plate .ds{display:flex;gap:3px;margin-left:auto;flex:none}
+/* apercu des couleurs (0.9.0) : vignettes plus grandes, repeintes avec tes couleurs ; en grand au clic */
+.plates.pv1{grid-template-columns:1fr}.plates.pv1 .pv{height:220px}
+.plates.pv2{grid-template-columns:repeat(2,minmax(0,1fr))}.plates.pv2 .pv{height:130px}
+.plates.pvn .pv{height:88px}
+.plate .pvb{display:block;width:100%;height:100%;padding:0;border:0;border-radius:6px;background:none;cursor:zoom-in}
+.plate .pvb img{display:block;width:100%;height:100%;object-fit:contain}
+.pvt{display:inline-flex;gap:4px;flex:none}
+.pvt button{height:26px;padding:0 10px;font-size:12px;border-radius:999px;color:var(--muted)}
+.pvt button.on{background:var(--teal-card);border-color:var(--teal);color:var(--fg);cursor:default}
+#pvTog{margin-left:auto;align-self:center}
+#pvDlg{position:fixed;inset:0;z-index:45;background:rgba(12,13,15,.78);display:grid;place-items:center;padding:20px}
+#pvDlg>div{width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;background:var(--ground);border:1px solid var(--edge2);border-radius:14px;padding:14px 16px 12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#pvDlg .pvtop{display:flex;align-items:center;gap:10px;min-width:0}
+#pvDlg .pvtop b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto;min-width:0}
+#pvX{width:34px;padding:0;flex:none}
+#pvDlg .pvbig{position:relative;height:min(62vh,540px);border-radius:10px;background:var(--bar);overflow:hidden}
+#pvDlg .pvbig img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.pvleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.pvleg span{display:inline-flex;align-items:center;gap:6px}
+.pvleg .ar{font-style:normal;color:var(--muted);font-size:12px}
+#pvDlg p{margin:0}
 .notes{display:flex;flex-direction:column;gap:8px}
 .notes div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}.notes .mk{margin-top:5px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
@@ -11969,7 +12118,7 @@ body[data-v=home] .vh.grd,body[data-v=busy] .vb.grd,body[data-v=an] .va.grd,body
  <div class="zone v vh vb vr" id="u1zone" role="button" tabindex="0" data-tt="u1_title"><div id="u1small"></div><div class="say" id="say"></div><div class="say2" id="say2"></div><div class="bar2 v vb" id="zbar"><i></i></div></div>
  <div class="row v vh" id="pathRow" style="flex-wrap:wrap"><input type="text" id="path" data-tp="path_ph" style="flex:1 1 100%"><button id="go" data-t="analyse"></button><button id="browse" data-t="browse"></button><input type="file" id="file" accept=".3mf" class="hidden"></div>
  <div class="v va mini" id="miniWrap"><div id="mini"></div><div><div class="say" id="miniSay"></div><div class="say2" data-t="mini2"></div></div></div>
- <div class="v va blk" id="platesWrap"><div class="sec" style="margin-bottom:8px"><h2 data-t="h_plates"></h2></div><div class="plates" id="plates"></div></div>
+ <div class="v va blk" id="platesWrap"><div class="sec" style="margin-bottom:8px"><h2 data-t="h_plates"></h2><span id="pvTog"></span></div><div class="plates" id="plates"></div></div>
  <div class="v va blk" id="notesWrap"><div class="sec" style="margin-bottom:8px"><h2 data-t="h_before"></h2></div><div class="notes" id="notes"></div></div>
  <div class="v va" id="opWrap" style="flex-direction:column;gap:14px"></div>
 </div>
@@ -12024,6 +12173,12 @@ body[data-v=home] .vh.grd,body[data-v=busy] .vb.grd,body[data-v=an] .va.grd,body
 </div></div>
 
 <div id="eat" class="hidden"><div class="ring"><div id="eatU"></div><div id="eatCap"></div></div></div>
+<div id="pvDlg" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pvTitle"><div>
+ <div class="pvtop"><b id="pvTitle"></b><span id="pvTog2"></span><button id="pvX">✕</button></div>
+ <div class="pvbig"><img class="pvi" id="pvImg" alt=""></div>
+ <div class="pvleg" id="pvLeg"></div>
+ <p class="muted small" data-t="pv_note"></p>
+</div></div>
 <template id="u1t"><svg class="u1 idle" viewBox="0 -80 260 316" aria-hidden="true" focusable="false">
 <ellipse cx="130" cy="227" rx="98" ry="6" fill="rgba(0,0,0,.35)"/>
 <g class="u-bd">
@@ -12099,7 +12254,7 @@ function navLang(c){c=String(c||"").toLowerCase().replace(/-/g,"_");var b=c.spli
 var lang="__LANG__";if(!L[lang])lang=navLang(nav);
 function t(k){var a=arguments,s=L[lang]&&L[lang][k];if(s==null)s=L.en&&L.en[k];if(s==null)s=k;
  return String(s).replace(/\{(\d+)\}/g,function(_,i){var v=a[+i+1];return v==null?"":v})}
-var S={tpl:null,cur:null,choice:"saved",an:null,res:null,rec:null,opened:null,token:null,busy:false,conv:false,onePer:false,langChoice:"auto",copied:false,busyName:"",busyText:"",skip:0,upId:null,pmode:"panel",runTok:null,dead:{}};
+var S={tpl:null,cur:null,choice:"saved",an:null,res:null,rec:null,opened:null,token:null,busy:false,conv:false,onePer:false,langChoice:"auto",copied:false,busyName:"",busyText:"",skip:0,upId:null,pmode:"panel",runTok:null,dead:{},pvBefore:false,pvOpen:null};
 function $(id){return document.getElementById(id)}
 function esc(x){var d=document.createElement("span");d.textContent=x==null?"":String(x);return d.innerHTML}
 function send(m){orca.postMessage(m)}
@@ -12127,7 +12282,101 @@ function spool(c){c=String(c||"#808080").slice(0,7);var d=dark(c),h='<svg class=
 function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
 /* fin de phrase entre deux textes : « . » (« 。 » en chinois et en japonais, une espace en thai) */
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
-function view(v){document.body.setAttribute("data-v",v);renderHead()}
+/* ---- apercu des couleurs (0.9.0) : debut (repris tel quel par le panneau de Preparer) ----
+   La vignette eclairee de la plaque (plate_N.png) est repeinte avec tes couleurs. La meme vignette sans lumiere
+   (plate_no_light_N.png) dit quel filament est sous chaque point : une couleur du modele en aplat (les tres
+   foncees en gris #333, comme les montre Bambu Studio), ou un melange de deux sur les bords. Chaque point garde
+   son ombre et son reflet (eclaire = a × aplat + b) ; dans une couleur foncee, l'ombre se lit mal : elle prend
+   l'eclairage moyen des autres couleurs. Sans vignette sans lumiere (PrusaSlicer), le filament de chaque point
+   est devine a sa couleur (apercu approche). Les points d'une couleur qui ne change pas restent tels quels. */
+var PV={m:{},tok:null,q:[],run:false};
+function pvRgb(c){c=String(c||"").replace("#","");return /^[0-9a-fA-F]{6}/.test(c)?[parseInt(c.substr(0,2),16),parseInt(c.substr(2,2),16),parseInt(c.substr(4,2),16)]:null}
+function pvHex(c){return String(c||"").slice(0,7).toUpperCase()}
+function pvLum(r,g,b){return .2126*r+.7152*g+.0722*b}
+function pvShow(c){return Math.max(c[0],c[1],c[2])<51?[51,51,51]:c}
+function pvD2(a,b){var x=a[0]-b[0],y=a[1]-b[1],z=a[2]-b[2];return x*x+y*y+z*z}
+function pvMed(v){if(!v.length)return null;v.sort(function(x,y){return x-y});return v[v.length>>1]}
+function pvPix(im,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h)}
+/* olds : [{f: numero du filament, c: [r,g,b] couleur du modele}] */
+function pvPrep(L,F,olds){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=w*h,ix=[],i,j,k,x0=w,y0=h,x1=-1,y1=-1;
+ for(i=0;i<N;i++)if(ld[i*4+3]>0){ix.push(i);var x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ var n=ix.length;if(!n||!olds.length)return null;
+ var lc=new Float32Array(n*3),fc=new Float32Array(n*3),al=new Uint8Array(n),solid=new Uint8Array(n),D=[],Df=[];
+ for(k=0;k<n;k++){var o=ix[k]*4,A=ld[o+3],s=255/A;al[k]=A;for(j=0;j<3;j++)lc[k*3+j]=Math.min(255,ld[o+j]*s);
+  if(fd){var B=fd[o+3];if(B>0){var u=255/B;for(j=0;j<3;j++)fc[k*3+j]=Math.min(255,fd[o+j]*u);solid[k]=B>=250?1:0}else solid[k]=2}}
+ if(fd){var cnt={},keys,mn=Math.max(12,n*.0015);
+  for(k=0;k<n;k++)if(solid[k]==1){var key=((fc[k*3]+.5)|0)*65536+((fc[k*3+1]+.5)|0)*256+((fc[k*3+2]+.5)|0);cnt[key]=(cnt[key]||0)+1}
+  keys=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+  for(i=0;i<keys.length&&D.length<16&&cnt[keys[i]]>=mn;i++){var v=+keys[i];D.push([v>>16&255,v>>8&255,v&255])}
+  D.forEach(function(d){var best=-1,bd=3600;olds.forEach(function(q){var e=Math.min(pvD2(d,q.c),pvD2(d,pvShow(q.c)));if(e<bd){bd=e;best=q.f}});Df.push(best)});
+  if(!Df.some(function(f){return f>=0}))return null}   /* vignette qui ne montre aucune couleur du modele (refaite ailleurs) : pas d'apercu */
+ else olds.forEach(function(q){D.push(q.c);Df.push(q.f);var sh=pvShow(q.c);if(sh!==q.c){D.push(sh);Df.push(q.f)}});
+ var K=D.length;if(!K)return null;
+ var di=new Uint8Array(n),dj=new Uint8Array(n),tt=new Float32Array(n),bad=new Uint8Array(n),P=[0,0,0],Q=[0,0,0],Lp=[0,0,0];
+ for(k=0;k<n;k++){P[0]=fc[k*3];P[1]=fc[k*3+1];P[2]=fc[k*3+2];Lp[0]=lc[k*3];Lp[1]=lc[k*3+1];Lp[2]=lc[k*3+2];var be=1e18,bi=0,bj=0,bt=1;
+  if(!fd){/* sans vignette sans lumiere : la couleur du modele qui, ombree (a × couleur + b), va le mieux */
+   for(i=0;i<K;i++){var R=D[i],mr=(R[0]+R[1]+R[2])/3,ml=(Lp[0]+Lp[1]+Lp[2])/3,vr=0,cv=0;for(j=0;j<3;j++){vr+=(R[j]-mr)*(R[j]-mr);cv+=(R[j]-mr)*(Lp[j]-ml)}
+    var a=vr>300?cv/vr:pvLum(Lp[0],Lp[1],Lp[2])/Math.max(pvLum(R[0],R[1],R[2]),1),b;a=Math.max(.15,Math.min(1.35,a));b=vr>300?Math.max(0,Math.min(160,ml-a*mr)):0;
+    var e=0;for(j=0;j<3;j++){var z=Lp[j]-(a*R[j]+b);e+=z*z}if(e<be){be=e;bi=i}}
+   di[k]=dj[k]=bi;tt[k]=1;solid[k]=al[k]>=250?1:0;for(j=0;j<3;j++)fc[k*3+j]=D[bi][j];continue}
+  if(solid[k]==2){bad[k]=1;continue}
+  for(i=0;i<K;i++){var e1=pvD2(P,D[i]);if(e1<be){be=e1;bi=bj=i;bt=1}}
+  if(be>36)for(i=0;i<K;i++)for(j=i+1;j<K;j++){var Di=D[i],Dj=D[j],dx=Di[0]-Dj[0],dy=Di[1]-Dj[1],dz=Di[2]-Dj[2],dd=dx*dx+dy*dy+dz*dz;if(!dd)continue;
+   var t=((P[0]-Dj[0])*dx+(P[1]-Dj[1])*dy+(P[2]-Dj[2])*dz)/dd;t=t<0?0:t>1?1:t;
+   Q[0]=Dj[0]+t*dx;Q[1]=Dj[1]+t*dy;Q[2]=Dj[2]+t*dz;var e2=pvD2(P,Q)+20;if(e2<be){be=e2;bi=i;bj=j;bt=t}}
+  di[k]=bi;dj[k]=bj;tt[k]=bt;if(be>(solid[k]?2500:6400))bad[k]=1}
+ /* ombre a et reflet b de chaque point */
+ var aa=new Float32Array(n),bb=new Float32Array(n),mn2=new Uint8Array(n),dkp=new Uint8Array(n),relG=[],relC=[],dk=D.map(function(d){return Math.max(d[0],d[1],d[2])<70});
+ for(k=0;k<n;k++){if(bad[k])continue;var I=D[di[k]],J=D[dj[k]],t2=tt[k];for(j=0;j<3;j++){Q[j]=t2*I[j]+(1-t2)*J[j];Lp[j]=lc[k*3+j]}
+  var mf=(Q[0]+Q[1]+Q[2])/3,ml2=(Lp[0]+Lp[1]+Lp[2])/3,vf=0,cov=0;for(j=0;j<3;j++){vf+=(Q[j]-mf)*(Q[j]-mf);cov+=(Q[j]-mf)*(Lp[j]-ml2)}
+  var a2=vf>300?cov/vf:pvLum(Lp[0],Lp[1],Lp[2])/Math.max(pvLum(Q[0],Q[1],Q[2]),1);mn2[k]=t2>=.5?di[k]:dj[k];
+  aa[k]=a2;bb[k]=ml2-a2*mf;if(!dk[mn2[k]]&&solid[k]==1&&di[k]==dj[k])(vf>300?relC:relG).push(Math.max(0,Math.min(1.3,a2)))}
+ /* eclairage moyen d'une couleur grise ou claire (AgG) et d'une couleur vive (AgC) : une zone foncee le prend selon sa nouvelle couleur */
+ var AgC=pvMed(relC),AgG=pvMed(relG);AgC=AgC||AgG||.85;AgG=AgG||AgC;var med=D.map(function(){return[]});
+ for(k=0;k<n;k++)if(!bad[k]&&dk[mn2[k]])med[mn2[k]].push(pvLum(lc[k*3],lc[k*3+1],lc[k*3+2]));
+ med=med.map(function(v){return pvMed(v)||1});
+ for(k=0;k<n;k++){if(bad[k])continue;if(dk[mn2[k]]){aa[k]=Math.min(1.6,pvLum(lc[k*3],lc[k*3+1],lc[k*3+2])/Math.max(med[mn2[k]],8));bb[k]=0;dkp[k]=1}
+  else{aa[k]=Math.max(0,Math.min(1.3,aa[k]));bb[k]=Math.max(0,Math.min(255,bb[k]))}}
+ /* cadre : le modele et une marge */
+ var mg=Math.round(Math.max(x1-x0,y1-y0)*.06)+3,cx=Math.max(0,x0-mg),cy=Math.max(0,y0-mg),cw=Math.min(w,x1+mg+1)-cx,ch=Math.min(h,y1+mg+1)-cy;
+ return{w:w,h:h,L:L,ix:ix,n:n,D:D,Df:Df,di:di,dj:dj,tt:tt,aa:aa,bb:bb,al:al,bad:bad,dk:dkp,AgC:AgC,AgG:AgG,crop:[cx,cy,cw,ch]}}
+/* vignette repeinte : nw = {filament: [r,g,b]} les couleurs qui changent */
+function pvPaint(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=cr[2];c.height=cr[3];var x=c.getContext("2d"),L=m.L,ld=L.data,
+  im=x.createImageData(cr[2],cr[3]),od=im.data,w=m.w,k,j,ok=false;
+ var N=m.D.map(function(d,i){var f=m.Df[i];return f>=0&&nw[f]?pvShow(nw[f]):null});
+ for(var y=0;y<cr[3];y++){var s=((cr[1]+y)*w+cr[0])*4,d=y*cr[2]*4;for(j=0;j<cr[2]*4;j++)od[d+j]=ld[s+j]}
+ for(k=0;k<m.n;k++){var Ni=N[m.di[k]],Nj=N[m.dj[k]];if(m.bad[k]||(!Ni&&!Nj))continue;ok=true;
+  var I=Ni||m.D[m.di[k]],J=Nj||m.D[m.dj[k]],t=m.tt[k],a=m.aa[k],b=m.bb[k],A=m.al[k]/255,p=m.ix[k],px=p%w-cr[0],py=((p/w)|0)-cr[1],o=(py*cr[2]+px)*4,C=[0,0,0];
+  for(j=0;j<3;j++)C[j]=t*I[j]+(1-t)*J[j];
+  if(m.dk[k])a*=Math.max(C[0],C[1],C[2])-Math.min(C[0],C[1],C[2])>60?m.AgC:m.AgG;   /* zone foncee du modele : eclairage moyen */
+  for(j=0;j<3;j++){var v=a*C[j]+b;od[o+j]=Math.round((v<0?0:v>255?255:v)*A)}}
+ x.putImageData(im,0,0);return c.toDataURL("image/png")}
+/* couleurs du modele sur la plaque : [{f, c}] */
+function pvOlds(a,p){var out=[];(a.filaments||[]).forEach(function(f){var c=f.known===false?null:pvRgb(f.color);if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0))out.push({f:f.index,c:c})});return out}
+/* ce qui change sur la plaque : {filament: [r,g,b]} ; cols = {filament: "#RRGGBB"} */
+function pvNew(a,p,cols){var nw={},any=false;(a.filaments||[]).forEach(function(f){var c=cols[f.index];if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0)&&pvHex(c)!=pvHex(f.color)&&pvRgb(c)){nw[f.index]=pvRgb(c);any=true}});return any?nw:null}
+function pvSig(nw){return nw?Object.keys(nw).sort().map(function(f){return f+":"+nw[f].join(",")}).join("|"):""}
+function pvHas(p){var m=p&&p.pv&&p.pv.lit&&PV.m[p.index+"|"+p.pv.lit.length];return!!(p&&p.pv&&p.pv.lit)&&!(m&&m.st==3)}
+/* image a montrer pour la plaque p : tout de suite ce qui est pret (sinon la vignette telle quelle), le reste se
+   prepare en arriere-plan puis pvDone() remet les images a jour */
+function pvUrl(a,p,cols){if(!pvHas(p))return p.thumb||"";var tok=String(a.token||""),key=p.index+"|"+p.pv.lit.length;
+ if(PV.tok!==tok){PV.tok=tok;PV.m={};PV.q=[]}
+ var m=PV.m[key];if(!m){m=PV.m[key]={st:0,urls:{},last:""};pvStart(m,a,p)}
+ if(m.st!=2)return p.pv.lit;
+ var nw=cols?pvNew(a,p,cols):null,sig=pvSig(nw);if(!sig)return m.orig;
+ if(m.urls[sig])return m.last=m.urls[sig];
+ m.want=sig;m.nw=nw;if(PV.q.indexOf(m)<0)PV.q.push(m);pvRun();return m.last||m.orig}
+function pvStart(m,a,p){var olds=pvOlds(a,p),n=p.pv.flat?2:1,got={},tok=PV.tok;m.st=1;
+ function fail(){if(m.st==3)return;m.st=3;if(PV.tok===tok&&typeof pvDone=="function")pvDone(true)}
+ function one(k,url){var im=new Image();im.onload=function(){got[k]=im;if(--n==0)done()};im.onerror=fail;im.src=url}
+ function done(){if(PV.tok!==tok||m.st==3)return;try{var L=got.lit,w=L.naturalWidth,h=L.naturalHeight;m.d=pvPrep(pvPix(L,w,h),got.flat?pvPix(got.flat,w,h):null,olds)}catch(e){m.d=null}
+  if(!m.d){fail();return}m.orig=pvPaint(m.d,{});m.st=2;if(typeof pvDone=="function")pvDone(true)}
+ one("lit",p.pv.lit);if(p.pv.flat)one("flat",p.pv.flat)}
+function pvRun(){if(PV.run)return;PV.run=true;setTimeout(function(){PV.run=false;var m=PV.q.shift();if(!m)return;
+ if(m.want&&!m.urls[m.want]){var ks=Object.keys(m.urls);if(ks.length>24)delete m.urls[ks[0]];try{m.urls[m.want]=pvPaint(m.d,m.nw)}catch(e){m.urls[m.want]=m.orig}m.last=m.urls[m.want]}
+ if(typeof pvDone=="function")pvDone();if(PV.q.length)pvRun()},0)}
+/* ---- apercu des couleurs : fin ---- */
+function view(v){document.body.setAttribute("data-v",v);if(v!="an")pvClose();renderHead()}
 function V(){return document.body.getAttribute("data-v")}
 function statics(){document.documentElement.lang=lang.replace("_","-");
  each("[data-t]",function(e){e.textContent=t(e.getAttribute("data-t"))});
@@ -12148,8 +12397,9 @@ function docIcon(band,label){return '<svg width="30" height="35" viewBox="0 0 40
 /* ---- head ---- */
 function legendHtml(){var a=S.an;if(!a||!a.files.length)return"";var seen={},h="",f0=a.files[0];
  f0.slots.forEach(function(sl){if(sl.pad||sl.extra||seen[sl.n])return;   /* les couleurs du modele seulement */seen[sl.n]=1;h+='<span><em>'+sl.n+'</em>'+dot(slotCol(a,sl))+esc(cap1(sl.merged?t("all_colors",sl.merged):rowName(f0,sl)))+'</span>'});return h}
-function thumbHtml(){var a=S.an;if(!a)return"";var p=a.plates.length==1&&a.plates[0].thumb?a.plates[0]:null;
- if(p)return '<img src="'+p.thumb+'" alt="">';return '<div style="display:flex;flex-wrap:wrap;gap:3px;width:46px;justify-content:center">'+a.filaments.slice(0,9).map(function(f){return dot(f.color,12)}).join("")+'</div>'}
+function thumbHtml(){var a=S.an;if(!a)return"";var p=a.plates.length==1?a.plates[0]:null;
+ if(p&&pvHas(p))return '<img class="pvi" data-pv="'+p.index+'" src="'+esc(pvSrc(p))+'" alt="">';
+ if(p&&p.thumb)return '<img src="'+p.thumb+'" alt="">';return '<div style="display:flex;flex-wrap:wrap;gap:3px;width:46px;justify-content:center">'+a.filaments.slice(0,9).map(function(f){return dot(f.color,12)}).join("")+'</div>'}
 function renderHead(){var v=V(),title="",sub="",leg="",th="";
  if(v=="home"){title=t("h_src");sub=esc(t("home_sub"))}
  else if(v=="busy"){title=S.busyName||t("h_src");sub=esc(S.busyText||t("analysing"))}
@@ -12300,6 +12550,10 @@ function mgChooser(a,f,fi,si){var sl=f.slots[si],h='<div class="mgc" role="group
 function mergeOpts(a,f,sl){if(a.one_color||!isModel(sl))return"";var o="";
  f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))o+='<option value="m'+j+'">'+esc(y.n+" · "+cap1(rowName(f,y)))+'</option>'});
  return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
+/* plaques : la vignette repeinte avec tes couleurs (0.9.0 ; plus grande, en grand au clic), sinon celle du 3MF, sinon les couleurs */
+function renderPlates(a){var npv=a.plates.filter(pvHas).length,np=a.plates.length;$("plates").className="plates"+(npv?(np==1?" pv1":np==2?" pv2":" pvn"):"");
+ $("plates").innerHTML=a.plates.map(function(p){var img=pvHas(p)?'<button class="pvb" data-pv="'+p.index+'" title="'+esc(t("pv_zoom"))+'" aria-label="'+esc(t("pv_zoom")+" : "+pvName(p))+'"><img class="pvi" data-pv="'+p.index+'" src="'+esc(pvSrc(p))+'" alt=""></button>':p.thumb?'<img src="'+p.thumb+'" alt="">':'';
+  return '<div class="plate"><div class="pv">'+(img||pvDots(a,p,20))+'</div><div class="pl"><span class="num gr">'+p.id+'</span><span>'+esc(/^(plaque|plate)\s*\d+$/i.test(p.name||"")?"":p.name||"")+'</span><span class="ds"'+(img?' data-pv="'+p.index+'">'+pvDots(a,p,10):'>')+'</span></div></div>'}).join("");}
 function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null)S.onePer=!!a.one_per_plate;var h="";a.files.forEach(initAtoms);
  a.files.forEach(function(f,fi){
   h+='<div class="grp"'+(fi?' style="margin-top:18px"':'')+'>'+(a.files.length>1?'<h3>'+esc(t("file_n",fi+1))+esc(f.name)+' <span>'+esc(colors(f.colors))+' → '+esc(t("n_filaments",f.slots.length))+'</span></h3>':'');
@@ -12330,7 +12584,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  $("analysis").innerHTML=h;
  /* left column: the U1 burps, the plates, what to know, one file per plate */
  var ncol=a.filaments.length;$("miniSay").textContent=t("u1_burp",colors(ncol));
- $("plates").innerHTML=a.plates.map(function(p){return '<div class="plate"><div class="pv">'+(p.thumb?'<img src="'+p.thumb+'" alt="">':p.filaments.map(function(i){return dot(fil(i).color,20)}).join(""))+'</div><div class="pl"><span class="num gr">'+p.id+'</span><span>'+esc(/^(plaque|plate)\s*\d+$/i.test(p.name||"")?"":p.name||"")+'</span><span class="ds">'+(p.thumb?p.filaments.map(function(i){return dot(fil(i).color,10)}).join(""):'')+'</span></div></div>'}).join("");
+ renderPlates(a);
  var nn="",maxf=0;a.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra}).length)});
  capNotes(a,maxf,a.plates.length>1&&!S.onePer).forEach(function(n){nn+='<div><i class="mk'+(n[0]?" "+n[0]:"")+'"></i><span>'+esc(n[1])+'</span></div>'});
  twins(a).slice(0,3).forEach(function(w){var f=a.files[w[0]];
@@ -12363,9 +12617,40 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  each("button.addc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(f.slots.length>=(a.max_filaments||16))return;
   f.slots.push({n:f.slots.length+1,src:[],extra:true,base:nextBase(a,f),pick:null});renderAnalysis(a)}});
  each("button.rmc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-rf")];f.slots.splice(+b.getAttribute("data-rs"),1);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
- each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});planSync(a)}
+ each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});pvRefresh();planSync(a)}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
 function slotCol(a,sl){return sl.pick||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
+/* ---- apercu des couleurs dans l'onglet (0.9.0) : vignettes des plaques repeintes avec tes couleurs, en grand au clic ---- */
+function plateOf(i){var a=S.an;if(!a)return null;for(var k=0;k<a.plates.length;k++)if(a.plates[k].index==i)return a.plates[k];return null}
+/* couleur de chaque filament du modele sur la plaque p avec tes choix : couleur choisie, fusion (la couleur de sa ligne), « Tout en une couleur » */
+function pvCols(a,p){var cols={};a.files.forEach(function(f){if((f.plates||[]).indexOf(p.index)<0)return;f.slots.forEach(function(sl){if(!isModel(sl))return;var c=String(slotCol(a,sl)).slice(0,7);sl.src.forEach(function(i){cols[i]=c})})});return cols}
+function pvSrc(p){return pvUrl(S.an,p,S.pvBefore?null:pvCols(S.an,p))}
+function pvChanged(a){return a.plates.some(function(p){return pvHas(p)&&!!pvNew(a,p,pvCols(a,p))})}
+function pvToggle(){var b=!!S.pvBefore;return '<span class="pvt" role="group"><button class="pvo'+(b?' on':'')+'" data-pb="1" aria-pressed="'+b+'">'+esc(t("pv_model"))+'</button><button class="pvo'+(b?'':' on')+'" data-pb="0" aria-pressed="'+!b+'">'+esc(t("pv_mine"))+'</button></span>'}
+/* pastilles d'une plaque : tes couleurs (celles du modele si « Couleurs du modele » est choisi) */
+function pvDots(a,p,size){var cols=S.pvBefore?{}:pvCols(a,p);return p.filaments.map(function(i){return dot(cols[i]||fil(i).color,size)}).join("")}
+/* legende du grand apercu : la couleur du modele, puis la tienne si elle change */
+function pvLegend(a,p){var cols=pvCols(a,p);return p.filaments.map(function(i){var m=fil(i),c=cols[i],ch=c&&pvHex(c)!=pvHex(m.color);
+ return '<span>'+dot(m.color)+(ch?'<i class="ar">→</i>'+dot(c):'')+esc(cap1(m.name))+'</span>'}).join("")}
+function pvName(p){return cap1(t("plate1"))+" "+p.id+(p.name&&!/^(plaque|plate)\s*\d+$/i.test(p.name)?" · "+p.name:"")}
+/* images pretes (moteur) : chaque vignette prend la sienne */
+function pvDone(st){if(!S.an)return;if(st){renderPlates(S.an);pvRefresh();renderHead();return}each("img.pvi",function(im){var p=plateOf(+im.getAttribute("data-pv"));if(!p)return;var u=pvSrc(p);if(u&&im.getAttribute("src")!=u)im.setAttribute("src",u)})}
+function pvRefresh(){var a=S.an;if(!a)return;var ch=pvChanged(a);if(!ch)S.pvBefore=false;$("pvTog").innerHTML=ch?pvToggle():"";
+ each("#plates .ds[data-pv]",function(d){var p=plateOf(+d.getAttribute("data-pv"));if(p)d.innerHTML=pvDots(a,p,10)});
+ if(S.pvOpen!=null)pvBig();pvDone()}
+function pvBig(){var a=S.an,p=a&&plateOf(S.pvOpen);if(!p||!pvHas(p)||V()!="an"){pvClose();return}
+ $("pvTitle").textContent=pvName(p);$("pvX").setAttribute("aria-label",t("close"));
+ $("pvImg").setAttribute("data-pv",p.index);$("pvImg").src=pvSrc(p);$("pvTog2").innerHTML=pvChanged(a)?pvToggle():"";$("pvLeg").innerHTML=pvLegend(a,p);
+ $("pvDlg").classList.remove("hidden")}
+function pvClose(){if(S.pvOpen==null)return;var i=S.pvOpen;S.pvOpen=null;$("pvDlg").classList.add("hidden");
+ var b=document.querySelector('#plates button.pvb[data-pv="'+i+'"]');if(b)b.focus()}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.pvb,button.pvo,#pvX");
+ if(!b){if(e.target===$("pvDlg"))pvClose();return}
+ if(b.id=="pvX")pvClose();
+ else if(b.classList.contains("pvb")){S.pvOpen=+b.getAttribute("data-pv");pvBig();$("pvX").focus()}
+ else{var v=b.getAttribute("data-pb")=="1",big=!!b.closest("#pvDlg");if(S.pvBefore!=v){S.pvBefore=v;pvRefresh();
+  var nb=(big?$("pvTog2"):$("pvTog")).querySelector('button[data-pb="'+(v?1:0)+'"]');if(nb)nb.focus()}}});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&S.pvOpen!=null){e.stopImmediatePropagation();pvClose()}},true);
 /* plus de couleurs que ton imprimante n'en tient a la fois : [[marque, texte]...] */
 function capNotes(a,maxf,split){var P=a.printer||{kind:"tools",capacity:4,u1:true,short:"U1"},out=[];
  if(maxf<=(P.capacity||1))return out;
@@ -12626,12 +12911,33 @@ code{display:block;width:100%;background:var(--card);border:1px solid var(--edge
 body[data-v=rest] .pmode{margin-top:0}
 .pmode select{height:26px;max-width:100%;background:#1f2023;color:var(--fg);border:1px solid var(--edge2);border-radius:6px;padding:0 4px;font:inherit;font-size:12px}
 .pmode select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+/* apercu des couleurs (0.9.0), comme l'onglet */
+.pvw{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pvs{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pvs .pvb{position:relative;width:auto;height:64px;padding:2px;border:1px solid var(--edge);border-radius:8px;background:var(--card);cursor:zoom-in;flex:0 0 auto}
+.pvs .pvb img{display:block;height:100%;width:auto;max-width:110px;object-fit:contain}
+.pvs.one .pvb{width:100%;height:120px}.pvs.one .pvb img{width:100%;max-width:none}
+.pvs .pvb .num{position:absolute;left:3px;top:3px;min-width:18px;height:18px;padding:0 4px;font-size:11px}
+.pvt{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pvt button{width:auto;height:26px;padding:0 10px;font-size:12px;border-radius:999px;color:var(--muted)}
+.pvt button.on{background:var(--teal-card);border-color:var(--teal);color:var(--fg);cursor:default}
+#pvBig{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--ground);text-align:left}
+#pvBig .pvtop{display:flex;align-items:center;gap:8px;min-width:0}
+#pvBig .pvtop b{flex:1;min-width:0;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvX{width:32px;height:32px;padding:0;flex:none}
+#pvBig .pvbig{position:relative;flex:1;min-height:120px;border-radius:10px;background:var(--card);overflow:hidden}
+#pvBig .pvbig img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+#pvTog2{display:flex;justify-content:center}
+.pvleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}.pvleg span{display:inline-flex;align-items:center;gap:5px}
+.pvleg .ar{font-style:normal;color:var(--muted);font-size:12px;margin:0}
+.pvnote{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 __U1CSS__
 </style></head><body data-v="rest"><div id="pn">
 <div id="u"></div>
 <div class="say" id="say"></div>
 <p class="say2" id="say2"></p>
 <div class="card hidden" id="card"></div>
+<div class="pvw hidden" id="pvw"></div>
 <div class="map hidden" id="map"></div>
 <div class="notes hidden" id="notes"></div>
 <div class="paths hidden" id="paths"></div>
@@ -12649,6 +12955,7 @@ __U1CSS__
 <label class="pmode hidden" id="pmode"><span data-t="pn_mode_label"></span><select id="pmodeSel"><option value="panel" data-t="pn_opt_panel"></option><option value="notif" data-t="pn_opt_notif"></option><option value="off" data-t="pn_opt_off"></option></select></label>
 <input type="file" id="file" accept=".3mf" class="hidden">
 </div>
+<div id="pvBig" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pvTitle"><div class="pvtop"><b id="pvTitle"></b><button id="pvX">✕</button></div><div class="pvbig"><img class="pvi" id="pvImg" alt=""></div><div id="pvTog2"></div><div class="pvleg" id="pvLeg"></div><p class="pvnote" data-t="pv_note"></p></div>
 __U1SVG__
 <script>
 (function(){
@@ -12659,7 +12966,7 @@ function t(k){var a=arguments,s=L[lang]&&L[lang][k];if(s==null)s=L.en&&L.en[k];i
  return String(s).replace(/\{(\d+)\}/g,function(_,i){var v=a[+i+1];return v==null?"":v})}
 /* v : ecran du panneau. rest (j'ai faim), drag (un fichier passe dessus), offer (Miam : projet ouvert pas regle pour la U1),
    busy (analyse), an (Burp : couleurs et profils), conv (conversion), done (c'est pret), err (pouah). */
-var P={v:"rest",back:"rest",mode:"panel",offer:null,an:null,files:[],padsOpen:{},res:null,text:"",err:"",upId:null,tok:null,dead:{}};
+var P={v:"rest",back:"rest",mode:"panel",offer:null,an:null,files:[],padsOpen:{},res:null,text:"",err:"",upId:null,tok:null,dead:{},pvBefore:false,pvOpen:null};
 var UP=window.M3D_UP={CHUNK:16*1048576,MAXUP:500*1048576};   /* comme l'onglet : morceaux de 16 Mo, 500 Mo au plus */
 var PARTS={rest:["zone","pmode"],drag:["zone"],offer:["card","eat","later","hint","pmode"],busy:["bar","cancel"],an:["map","notes","convert","hint"],
  conv:["bar"],done:["paths","copy","notes","hint"],err:["ok"],bye:[]};
@@ -12670,6 +12977,7 @@ function send(m){orca.postMessage(m)}
 function show(id,on){$(id).classList.toggle("hidden",!on)}
 function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
+__PVJS__
 /* mot apres un nombre : 0 apres 1, 1 apres 2 a 4 (russe, ukrainien, polonais, tcheque, lituanien), 2 sinon */
 function pform(n){var a=n%10,b=n%100;
  if(lang=="ru"||lang=="uk")return a==1&&b!=11?0:a>=2&&a<=4&&(b<12||b>14)?1:2;
@@ -12779,6 +13087,33 @@ function fromPlan(a,files){if(!a||!files||files.length!=a.files.length)return nu
  return ok?out:null}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
 function slotCol(a,s){if(s.pick)return s.pick;if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
+/* ---- apercu des couleurs dans le panneau (0.9.0), comme l'onglet : vignettes repeintes, en grand au clic ---- */
+function plateOfP(i){var a=P.an;if(!a)return null;for(var k=0;k<a.plates.length;k++)if(a.plates[k].index==i)return a.plates[k];return null}
+function pvColsP(p){var a=P.an,cols={};P.files.forEach(function(f){if((f.plates||[]).indexOf(p.index)<0)return;f.slots.forEach(function(s){if(!isModelP(s))return;var c=String(slotCol(a,s)).slice(0,7);s.src.forEach(function(i){cols[i]=c})})});return cols}
+function pvSrcP(p){return pvUrl(P.an,p,P.pvBefore?null:pvColsP(p))}
+function pvChangedP(){var a=P.an;return!!a&&a.plates.some(function(p){return pvHas(p)&&!!pvNew(a,p,pvColsP(p))})}
+function pvToggleP(){var b=!!P.pvBefore;return '<span class="pvt" role="group"><button class="pvo'+(b?' on':'')+'" data-pb="1" aria-pressed="'+b+'">'+esc(t("pv_model"))+'</button><button class="pvo'+(b?'':' on')+'" data-pb="0" aria-pressed="'+!b+'">'+esc(t("pv_mine"))+'</button></span>'}
+function pvNameP(p){return cap1(t("plate1"))+" "+p.id+(p.name&&!/^(plaque|plate)\s*\d+$/i.test(p.name)?" · "+p.name:"")}
+function pvHtmlP(){var a=P.an,ps=a.plates.filter(pvHas),one=a.plates.length==1;if(!ps.length)return"";
+ var ch=pvChangedP();if(!ch)P.pvBefore=false;
+ return '<div class="pvs'+(one?' one':'')+'">'+ps.map(function(p){var lb=t("pv_zoom")+(one?"":" : "+pvNameP(p));
+  return '<button class="pvb" data-pv="'+p.index+'" title="'+esc(lb)+'" aria-label="'+esc(lb)+'"><img class="pvi" data-pv="'+p.index+'" src="'+esc(pvSrcP(p))+'" alt="">'+(one?'':'<span class="num gr">'+p.id+'</span>')+'</button>'}).join("")+'</div>'+(ch?pvToggleP():"")}
+function pvLegendP(p){var a=P.an,cols=pvColsP(p);return p.filaments.map(function(i){var m=fil(a,i),c=cols[i],ch=c&&pvHex(c)!=pvHex(m.color);
+ return '<span>'+dot(m.color)+(ch?'<i class="ar">→</i>'+dot(c):'')+esc(cap1(m.name))+'</span>'}).join("")}
+function pvDone(st){if(!P.an)return;if(st&&P.v=="an"){pvRefreshP();return}Array.prototype.forEach.call(document.querySelectorAll("img.pvi"),function(im){var p=plateOfP(+im.getAttribute("data-pv"));if(!p)return;var u=pvSrcP(p);if(u&&im.getAttribute("src")!=u)im.setAttribute("src",u)})}
+function pvBigP(){var p=plateOfP(P.pvOpen);if(P.v!="an"||!p||!pvHas(p)){pvCloseP();return}
+ $("pvTitle").textContent=pvNameP(p);$("pvX").setAttribute("aria-label",t("close"));
+ $("pvImg").setAttribute("data-pv",p.index);$("pvImg").src=pvSrcP(p);$("pvTog2").innerHTML=pvChangedP()?pvToggleP():"";$("pvLeg").innerHTML=pvLegendP(p);show("pvBig",true)}
+function pvCloseP(){if(P.pvOpen==null)return;var i=P.pvOpen;P.pvOpen=null;show("pvBig",false);
+ var b=document.querySelector('#pvw button.pvb[data-pv="'+i+'"]');if(b)b.focus()}
+function pvRefreshP(){if(P.v!="an"||!P.an){show("pvw",false);pvCloseP();return}var h=pvHtmlP();$("pvw").innerHTML=h;show("pvw",!!h);if(P.pvOpen!=null)pvBigP()}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.pvb,button.pvo,#pvX");
+ if(!b){if(e.target===$("pvBig"))pvCloseP();return}
+ if(b.id=="pvX")pvCloseP();
+ else if(b.classList.contains("pvb")){P.pvOpen=+b.getAttribute("data-pv");pvBigP();$("pvX").focus()}
+ else{var v=b.getAttribute("data-pb")=="1",big=!!b.closest("#pvBig");if(P.pvBefore!=v){P.pvBefore=v;pvRefreshP();
+  var nb=(big?$("pvTog2"):$("pvw")).querySelector('button[data-pb="'+(v?1:0)+'"]');if(nb)nb.focus()}}});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&P.pvOpen!=null){e.stopImmediatePropagation();pvCloseP()}},true);
 /* plan envoye au plugin : exactement celui que l'onglet enverrait */
 function planOf(){var a=P.an;return P.files.map(function(f,fi){return{plates:f.plates,slots:f.slots.map(function(s){
  return{src:s.src,base:s.base,color:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})}})}
@@ -12843,7 +13178,7 @@ function pathsHtml(){var r=P.res,many=r.files.length>1,h="";
  r.files.forEach(function(f,i){h+='<code>'+esc(f.path)+'</code>'+(many?'<button data-c="'+i+'">'+esc(t("copy_path"))+'</button>':'')});return h}
 function offerInfo(o){return [o.label||cap1(t("another_slicer")),o.printer].filter(Boolean).join(", ")}
 function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
- ALL.forEach(function(id){show(id,PARTS[v].indexOf(id)>=0)});
+ ALL.forEach(function(id){show(id,PARTS[v].indexOf(id)>=0)});pvRefreshP();
  if(v=="rest"){say=t("say_idle");say2=P.mode=="panel"?t("pn_rest2"):P.printer?t("pn_rest2b",P.printer):t("pn_rest2c");$("zone").textContent=t("pn_zone")}
  else if(v=="drag"){say=t("pn_drag");say2=t("pn_drag2");$("zone").textContent=t("pn_zone_drag")}
  else if(v=="offer"){var o=P.offer||{};say=t("pn_offer");say2=P.printer?t("pn_offer2",P.printer):t("pn_offer2g");hint=esc(t("pn_offer_hint"));
@@ -12973,7 +13308,8 @@ def panel_html(lang=None):
             .replace("__LANG__", lang or current_language())
             .replace("__FONT__", _page_part("@font-face{", "}", True))
             .replace("__U1CSS__", _page_part(".u1{display:block;height:auto}", "</style>"))
-            .replace("__U1SVG__", _page_part('<template id="u1t">', "</template>", True)))
+            .replace("__U1SVG__", _page_part('<template id="u1t">', "</template>", True))
+            .replace("__PVJS__", _page_part("/* ---- apercu des couleurs (0.9.0) : debut", "/* ---- apercu des couleurs : fin ---- */", True)))
 
 
 # Icone de l'onglet : la U1 en couleur (ses 4 tetes, un 3MF dans la bouche), dessinee pour les 20 px d'Orca.
