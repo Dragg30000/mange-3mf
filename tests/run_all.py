@@ -18,6 +18,7 @@ TESTS = [
     ("test_printers.py", "toutes les imprimantes (vrais profils d'Orca) : familles, emplacements, purge, réglages par imprimante"),
     ("test_merge.py", "fusion de couleurs : deux couleurs du modèle sur un filament, conversion, alertes, choix gardés"),
     ("test_preview.py", "aperçu des couleurs : vignettes de chaque plaque envoyées à la page, limites, PrusaSlicer"),
+    ("test_palette.py", "palette de couleurs : la même dans l'onglet et le panneau, couleurs, texte dans les 23 langues"),
 ]
 
 SAMPLES = os.path.join(HERE, "samples")

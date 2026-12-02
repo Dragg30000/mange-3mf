@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.9.1"
+# version = "0.9.2"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -58,7 +58,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.9.1"
+VERSION = "0.9.2"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -311,6 +311,7 @@ TEXTS = {
         "pv_zoom": "Voir en grand",
         "pv_note": "Aperçu fait sur la vignette du modèle : proche de la vraie pièce, pas exact.",
         "pv_note2": "Aperçu dessiné par Munch-3MF à partir des pièces du modèle : couleurs justes, rendu simplifié.",
+        "pal_custom": "Personnalisé…",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -659,6 +660,7 @@ TEXTS = {
         "pv_zoom": "View larger",
         "pv_note": "Preview made from the model's thumbnail: close to the real print, not exact.",
         "pv_note2": "Preview drawn by Munch-3MF from the model's parts: right colors, simplified rendering.",
+        "pal_custom": "Custom…",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -1002,6 +1004,7 @@ TEXTS = {
         "pv_zoom": "Größer anzeigen",
         "pv_note": "Vorschau aus dem Vorschaubild des Modells: nah am echten Druck, nicht exakt.",
         "pv_note2": "Vorschau von Munch-3MF aus den Teilen des Modells gezeichnet: richtige Farben, vereinfachte Darstellung.",
+        "pal_custom": "Eigene Farbe…",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1346,6 +1349,7 @@ TEXTS = {
         "pv_zoom": "Ver en grande",
         "pv_note": "Vista previa hecha con la miniatura del modelo: parecida a la pieza real, no exacta.",
         "pv_note2": "Vista previa dibujada por Munch-3MF a partir de las piezas del modelo: colores correctos, dibujo simplificado.",
+        "pal_custom": "Personalizado…",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1691,6 +1695,7 @@ TEXTS = {
         "pv_zoom": "Vedi più grande",
         "pv_note": "Anteprima fatta sulla miniatura del modello: vicina al pezzo reale, non esatta.",
         "pv_note2": "Anteprima disegnata da Munch-3MF a partire dalle parti del modello: colori giusti, resa semplificata.",
+        "pal_custom": "Personalizzato…",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -2034,6 +2039,7 @@ TEXTS = {
         "pv_zoom": "Mostra-ho més gran",
         "pv_note": "Previsualització feta amb la miniatura del model: propera a la peça real, no exacta.",
         "pv_note2": "Previsualització dibuixada per Munch-3MF a partir de les peces del model: colors correctes, dibuix simplificat.",
+        "pal_custom": "Personalitzat…",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2383,6 +2389,7 @@ TEXTS = {
         "pv_zoom": "Zobrazit větší",
         "pv_note": "Náhled podle miniatury modelu: blízko skutečnému výtisku, ne přesně.",
         "pv_note2": "Náhled nakreslený Munch-3MF z dílů modelu: správné barvy, zjednodušené vykreslení.",
+        "pal_custom": "Vlastní…",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2725,6 +2732,7 @@ TEXTS = {
         "pv_zoom": "Ikusi handiago",
         "pv_note": "Ereduaren miniaturarekin egindako aurrebista: benetako piezaren antzekoa, ez zehatza.",
         "pv_note2": "Munch-3MF-k ereduaren piezetatik marraztutako aurrebista: kolore zuzenak, marrazki sinplifikatua.",
+        "pal_custom": "Pertsonalizatua…",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -3081,6 +3089,7 @@ TEXTS = {
         "pv_zoom": "Nagyobb nézet",
         "pv_note": "Előnézet a modell bélyegképe alapján: közel áll a valódi nyomathoz, de nem pontos.",
         "pv_note2": "A Munch-3MF által a modell részeiből rajzolt előnézet: helyes színek, egyszerűsített megjelenítés.",
+        "pal_custom": "Egyéni…",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3431,6 +3440,7 @@ TEXTS = {
         "pv_zoom": "拡大して見る",
         "pv_note": "モデルのサムネイルから作ったプレビュー：実物に近いですが、正確ではありません。",
         "pv_note2": "Munch-3MF がモデルのパーツから描いたプレビュー：色は正確、描画は簡略化されています。",
+        "pal_custom": "カスタム…",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3774,6 +3784,7 @@ TEXTS = {
         "pv_zoom": "크게 보기",
         "pv_note": "모델 썸네일로 만든 미리보기: 실제 출력물과 비슷하지만 정확하지는 않습니다.",
         "pv_note2": "Munch-3MF가 모델의 파트로 그린 미리보기: 색은 정확하고, 그림은 단순화되어 있습니다.",
+        "pal_custom": "사용자 지정…",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -4114,6 +4125,7 @@ TEXTS = {
         "pv_zoom": "Rodyti didesnį",
         "pv_note": "Peržiūra pagal modelio miniatiūrą: artima tikram spaudiniui, bet ne tiksli.",
         "pv_note2": "Munch-3MF nupiešta peržiūra pagal modelio dalis: spalvos teisingos, vaizdas supaprastintas.",
+        "pal_custom": "Kita spalva…",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4461,6 +4473,7 @@ TEXTS = {
         "pv_zoom": "Groter bekijken",
         "pv_note": "Voorbeeld gemaakt van de miniatuur van het model: dicht bij de echte print, niet exact.",
         "pv_note2": "Voorbeeld getekend door Munch-3MF op basis van de onderdelen van het model: juiste kleuren, vereenvoudigde weergave.",
+        "pal_custom": "Aangepast…",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4810,6 +4823,7 @@ TEXTS = {
         "pv_zoom": "Powiększ",
         "pv_note": "Podgląd na podstawie miniatury modelu: zbliżony do prawdziwego wydruku, ale nie dokładny.",
         "pv_note2": "Podgląd narysowany przez Munch-3MF na podstawie części modelu: kolory prawidłowe, uproszczony rysunek.",
+        "pal_custom": "Własny…",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -5154,6 +5168,7 @@ TEXTS = {
         "pv_zoom": "Ver maior",
         "pv_note": "Prévia feita a partir da miniatura do modelo: próxima da peça real, não exata.",
         "pv_note2": "Prévia desenhada pelo Munch-3MF a partir das peças do modelo: cores certas, desenho simplificado.",
+        "pal_custom": "Personalizado…",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5498,6 +5513,7 @@ TEXTS = {
         "pv_zoom": "Увеличить",
         "pv_note": "Предпросмотр по миниатюре модели: близко к настоящей печати, но не точно.",
         "pv_note2": "Предпросмотр нарисован Munch-3MF по деталям модели: цвета верные, изображение упрощённое.",
+        "pal_custom": "Свой цвет…",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5839,6 +5855,7 @@ TEXTS = {
         "pv_zoom": "Visa större",
         "pv_note": "Förhandsvisning gjord från modellens miniatyrbild: nära den riktiga utskriften, inte exakt.",
         "pv_note2": "Förhandsvisning ritad av Munch-3MF utifrån modellens delar: rätt färger, förenklad bild.",
+        "pal_custom": "Anpassad…",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -6181,6 +6198,7 @@ TEXTS = {
         "pv_zoom": "ดูภาพใหญ่",
         "pv_note": "ภาพตัวอย่างจากภาพย่อของโมเดล: ใกล้เคียงชิ้นงานจริง แต่ไม่ตรงทั้งหมด",
         "pv_note2": "ภาพตัวอย่างที่ Munch-3MF วาดจากชิ้นส่วนของโมเดล: สีถูกต้อง แต่ภาพเรียบง่ายกว่า",
+        "pal_custom": "กำหนดเอง…",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6509,6 +6527,7 @@ TEXTS = {
         "pv_zoom": "Büyük göster",
         "pv_note": "Modelin küçük resminden yapılan önizleme: gerçek baskıya yakın, ama tam değil.",
         "pv_note2": "Munch-3MF'in modelin parçalarından çizdiği önizleme: renkler doğru, görüntü basitleştirilmiş.",
+        "pal_custom": "Özel…",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6854,6 +6873,7 @@ TEXTS = {
         "pv_zoom": "Збільшити",
         "pv_note": "Попередній перегляд за мініатюрою моделі: близько до справжнього друку, але не точно.",
         "pv_note2": "Попередній перегляд, намальований Munch-3MF за деталями моделі: кольори правильні, зображення спрощене.",
+        "pal_custom": "Свій колір…",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -7197,6 +7217,7 @@ TEXTS = {
         "pv_zoom": "Xem lớn hơn",
         "pv_note": "Bản xem trước làm từ ảnh thu nhỏ của mô hình: gần giống bản in thật, nhưng không chính xác.",
         "pv_note2": "Bản xem trước do Munch-3MF vẽ từ các phần của mô hình: màu đúng, hình vẽ đơn giản hóa.",
+        "pal_custom": "Tùy chỉnh…",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7537,6 +7558,7 @@ TEXTS = {
         "pv_zoom": "放大查看",
         "pv_note": "根据模型缩略图生成的预览：接近实际打印效果，但不完全准确。",
         "pv_note2": "由 Munch-3MF 根据模型的零件绘制的预览：颜色准确，画面经过简化。",
+        "pal_custom": "自定义…",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7863,6 +7885,7 @@ TEXTS = {
         "pv_zoom": "放大檢視",
         "pv_note": "根據模型縮圖產生的預覽：接近實際列印效果，但不完全準確。",
         "pv_note2": "由 Munch-3MF 根據模型的零件繪製的預覽：顏色準確，畫面經過簡化。",
+        "pal_custom": "自訂…",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -12467,6 +12490,17 @@ button.rmc{width:34px;padding:0;flex:none;font-size:18px;font-weight:500;color:v
 input.pick{-webkit-appearance:none;appearance:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .15s}
 input.pick:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}input.pick:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--teal)}
 input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swatch{border:none;border-radius:50%}
+/* palette (0.9.2) : debut */
+.pal{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--card);border:1px solid var(--edge2);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pal .palg{display:grid;grid-template-columns:repeat(8,22px);gap:6px}
+.pal button.palc{width:22px;height:22px;min-width:0;padding:0;margin:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .12s}
+.pal button.palc:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}
+.pal button.palc.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--card),0 0 0 4px var(--fg)}
+.pal button.palc:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--card),0 0 0 4px var(--teal)}
+.pal button.palx{width:100%;height:30px;padding:0 10px;gap:8px;justify-content:flex-start;font-size:13px;font-weight:600;border-radius:7px}
+.pal button.palx:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.pal .palx i{width:16px;height:16px;flex:none;border-radius:50%;background:conic-gradient(#f33,#fd0,#3d5,#2cd,#36f,#c3f,#f33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+/* palette : fin */
 .prof{display:flex;align-items:center;gap:8px;min-width:0}.prof select{flex:1}
 .warn{display:flex;gap:7px;align-items:center;color:#F3C98A;font-size:12px;margin-top:3px}
 a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
@@ -12826,6 +12860,58 @@ function pvRun(){if(PV.run)return;PV.run=true;setTimeout(function(){PV.run=false
  if(m.want&&!m.urls[m.want]){var ks=Object.keys(m.urls);if(ks.length>24)delete m.urls[ks[0]];try{m.urls[m.want]=pvPaint(m.d,m.nw)}catch(e){m.urls[m.want]=m.orig}m.last=m.urls[m.want]}
  if(typeof pvDone=="function")pvDone();if(PV.q.length)pvRun()},0)}
 /* ---- apercu des couleurs : fin ---- */
+/* ---- palette (0.9.2) : debut (reprise telle quelle par le panneau de Preparer) ----
+   Un clic sur une pastille de couleur ouvre d'abord une palette de couleurs courantes de filament ; le bouton
+   « Personnalise… » ouvre le selecteur complet du systeme. Choisir une couleur fait comme le selecteur : la
+   valeur de la pastille change et son evenement « change » part, la page fait le reste comme avant. */
+var PAL=["#FFFFFF","#F7E6DE","#D1D3D5","#A6A9AA","#8E9089","#545454","#000000","#6F5034",
+ "#EC008C","#F55A74","#9D2235","#C12E1F","#FF6A13","#FEC600","#F4EE2A","#E4BD68",
+ "#BECF00","#00AE42","#3F8E43","#00B1B7","#0086D6","#0056B8","#0A2989","#5E43B7"];
+var palEl=null,palFor=null,palPass=false;
+/* la pastille peut etre redessinee pendant que la palette est ouverte : on la retrouve par ses data-… */
+function palSel(inp){var a=inp.attributes,k="input.pick";for(var i=0;i<a.length;i++)if(/^data-/.test(a[i].name))k+="["+a[i].name+'="'+String(a[i].value).replace(/["\\]/g,"")+'"]';return k}
+function palLive(){if(!palFor)return null;return document.contains(palFor.el)?palFor.el:document.querySelector(palFor.sel)}
+/* retour a la pastille (redessinee ou non) ; une seconde fois plus tard seulement si rien d'autre n'a pris la main */
+function palFocus(sel){function f(){var i=document.querySelector(sel);if(i&&document.activeElement!==i)try{i.focus({preventScroll:true})}catch(e){}}f();
+ setTimeout(function(){var a=document.activeElement;if(!palEl&&(!a||a===document.body))f()},0)}
+function palClose(back){if(!palEl)return;var sel=palFor&&palFor.sel;palEl.remove();palEl=null;palFor=null;if(back&&sel)palFocus(sel)}
+function palSet(c){var i=palLive(),sel=palFor&&palFor.sel;palClose(false);if(!i||i.disabled)return;
+ if(String(i.value).toUpperCase()!=c){i.value=c;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))}
+ if(sel)palFocus(sel)}
+function palCustom(){var i=palLive();palClose(false);if(!i||i.disabled)return;
+ try{if(i.showPicker){i.showPicker();return}}catch(e){}
+ palPass=true;try{i.click()}finally{palPass=false}}
+function palOpen(inp){palClose(false);
+ var cur=String(inp.value||"").toUpperCase(),d=document.createElement("div"),h='<div class="palg">';
+ d.className="pal";d.setAttribute("role","dialog");d.setAttribute("aria-label",inp.getAttribute("aria-label")||inp.title||"");
+ PAL.forEach(function(c){var on=c==cur;h+='<button type="button" class="palc'+(on?' on':'')+'" data-c="'+c+'" style="background:'+c+'" title="'+c+'" aria-label="'+c+'" aria-pressed="'+on+'"></button>'});
+ d.innerHTML=h+'</div><button type="button" class="palx"><i></i><span></span></button>';
+ d.querySelector(".palx span").textContent=t("pal_custom");
+ d.addEventListener("mousedown",function(e){if(!(e.target.closest&&e.target.closest("button")))e.preventDefault()});
+ d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;if(b.classList.contains("palx"))palCustom();else palSet(b.getAttribute("data-c"))});
+ d.addEventListener("focusout",function(){setTimeout(function(){if(palEl===d&&!d.contains(document.activeElement)&&document.hasFocus())palClose(false)},0)});
+ document.body.appendChild(d);palEl=d;palFor={el:inp,sel:palSel(inp)};
+ var r=inp.getBoundingClientRect(),w=d.offsetWidth,hh=d.offsetHeight,de=document.documentElement,vw=de.clientWidth,vh=de.clientHeight,
+  x=Math.max(6,Math.min(r.left-9,vw-w-6)),y=r.bottom+7;
+ if(y+hh>vh-6&&r.top-hh-7>=6)y=r.top-hh-7;y=Math.max(6,Math.min(y,vh-hh-6));
+ d.style.left=Math.round(x)+"px";d.style.top=Math.round(y)+"px";
+ var f=d.querySelector(".palc.on")||d.querySelector(".palc");try{f.focus({preventScroll:true})}catch(e){}}
+/* le clic sur une pastille ouvre la palette au lieu du selecteur (sauf pour « Personnalise… ») */
+document.addEventListener("click",function(e){var el=e.target;
+ if(palEl&&palEl.contains(el))return;
+ if(el&&el.matches&&el.matches("input.pick")){if(palPass)return;e.preventDefault();e.stopPropagation();
+  if(palEl&&palLive()===el){palClose(true);return}if(!el.disabled)palOpen(el);return}
+ if(palEl)palClose(false)},true);
+window.addEventListener("keydown",function(e){if(!palEl)return;
+ if(e.key=="Escape"){e.preventDefault();e.stopPropagation();palClose(true);return}
+ var bs=[].slice.call(palEl.querySelectorAll(".palc")),k=bs.indexOf(document.activeElement),
+  m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+ if(m==null)return;var x=palEl.querySelector(".palx");e.preventDefault();e.stopPropagation();
+ if(k<0){if(document.activeElement===x&&e.key=="ArrowUp")bs[bs.length-1].focus();return}
+ var n=k+m;if(n>=0&&n<bs.length)bs[n].focus();else if(e.key=="ArrowDown")x.focus()},true);
+window.addEventListener("resize",function(){palClose(false)});
+document.addEventListener("scroll",function(e){if(palEl&&!palEl.contains(e.target))palClose(false)},true);
+/* ---- palette : fin ---- */
 function view(v){document.body.setAttribute("data-v",v);if(v!="an")pvClose();renderHead()}
 function V(){return document.body.getAttribute("data-v")}
 function statics(){document.documentElement.lang=lang.replace("_","-");
@@ -13324,6 +13410,7 @@ body[data-v=drag] .zone{border-color:var(--teal);color:var(--fg);background:var(
 .pick:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}
 .pick:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--teal)}
 .pick::-webkit-color-swatch-wrapper{padding:0}.pick::-webkit-color-swatch{border:none;border-radius:50%}
+__PALCSS__
 .map button.rmc,.map button.rst{width:26px;height:26px;padding:0;flex:none;border-radius:6px;font-size:16px;font-weight:500;color:var(--muted)}
 .map button.rmc:hover{color:var(--coral);border-color:var(--coral)}.map button.rst{border-color:transparent;font-size:15px}.map button.rst:hover{color:var(--fg);border-color:var(--edge2)}
 .map button.padg{height:auto;font-weight:400;justify-content:flex-start;text-align:left;background:var(--card);border-color:var(--edge);padding:6px 9px 6px 8px}
@@ -13430,6 +13517,7 @@ function show(id,on){$(id).classList.toggle("hidden",!on)}
 function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
 __PVJS__
+__PALJS__
 /* mot apres un nombre : 0 apres 1, 1 apres 2 a 4 (russe, ukrainien, polonais, tcheque, lituanien), 2 sinon */
 function pform(n){var a=n%10,b=n%100;
  if(lang=="ru"||lang=="uk")return a==1&&b!=11?0:a>=2&&a<=4&&(b<12||b>14)?1:2;
@@ -13756,14 +13844,17 @@ def _page_part(start, end, keep_end=False):
 
 def panel_html(lang=None):
     """Page du panneau de Preparer : ses textes dans chaque langue, la U1 et la police de l'onglet."""
-    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE)) & set(TEXTS[DEFAULT_LANG])
+    pal_js = _page_part("/* ---- palette (0.9.2) : debut", "/* ---- palette : fin ---- */", True)
+    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js)) & set(TEXTS[DEFAULT_LANG])
     texts = json.dumps({code: {k: v for k, v in t.items() if k in keys} for code, t in TEXTS.items()})
     return (_html_lang(PANEL_PAGE, lang or current_language()).replace("__TEXTS__", texts.replace("</", "<\\/"))
             .replace("__LANG__", lang or current_language())
             .replace("__FONT__", _page_part("@font-face{", "}", True))
             .replace("__U1CSS__", _page_part(".u1{display:block;height:auto}", "</style>"))
             .replace("__U1SVG__", _page_part('<template id="u1t">', "</template>", True))
-            .replace("__PVJS__", _page_part("/* ---- apercu des couleurs (0.9.0) : debut", "/* ---- apercu des couleurs : fin ---- */", True)))
+            .replace("__PVJS__", _page_part("/* ---- apercu des couleurs (0.9.0) : debut", "/* ---- apercu des couleurs : fin ---- */", True))
+            .replace("__PALCSS__", _page_part("/* palette (0.9.2) : debut */", "/* palette : fin */", True))
+            .replace("__PALJS__", pal_js))
 
 
 # Icone de l'onglet : la U1 en couleur (ses 4 tetes, un 3MF dans la bouche), dessinee pour les 20 px d'Orca.

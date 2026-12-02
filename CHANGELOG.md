@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.9.2 — 02/12/2026
+
+- **Palette de couleurs** (demandée par Dragg : « peux-tu proposer une palette de couleurs normale ? et après un bouton personnalisé ? ») : un clic sur la pastille de couleur d'un filament ouvre d'abord une palette de 24 couleurs courantes de filament (blancs, gris, noir, marron, rouges, roses, orange, jaunes, verts, bleus, violet) au lieu du grand sélecteur du système. La couleur actuelle y est entourée ; un clic sur une couleur la donne au filament, comme avant (« couleur changée », aperçu repeint, plan envoyé à l'autre côté). Le bouton **« Personnalisé… »** ouvre le sélecteur complet, comme avant.
+- Dans l'onglet et dans le panneau de Préparer. Au clavier : Entrée ou Espace sur la pastille l'ouvre, les flèches choisissent, Échap referme et revient à la pastille ; un clic à côté la referme sans rien changer. Elle s'ouvre sous la pastille, ou au-dessus quand il n'y a pas la place, et reste dans la fenêtre (panneau étroit compris).
+- 1 texte de plus dans les 23 langues (« Personnalisé… »).
+- Tests : 949 vérifications, dont `test_palette.py` (nouveau : même palette dans l'onglet et le panneau, couleurs, texte dans les 23 langues). Dans Chrome, `check_092.py` (nouveau) essaie la palette dans l'onglet et le panneau (souris, clavier, « Personnalisé… » avec et sans `showPicker`, page redessinée pendant que la palette est ouverte, bas de fenêtre) ; les autres vérifications dans Chrome passent toujours. Capture `13_palette` nouvelle.
+
 ## 0.9.1 — 02/12/2026
 
 - **Aperçu dessiné à partir du modèle** (vu par Dragg avec sa Cardabelle, un 3MF fait par un script, qui ne dit pas les couleurs de ses filaments et dont la vignette n'est pas un rendu d'Orca : la 0.9.0 ne pouvait pas la repeindre). Quand la vignette du 3MF ne suffit pas, Munch-3MF dessine lui-même chaque plaque à partir des pièces du modèle. Ça arrive quand il n'y a pas de vignette sans lumière (projets PrusaSlicer, 3MF de CAO ou faits par un script, pas de vignette du tout) ou quand le 3MF ne donne pas la couleur d'un filament. Chaque pièce prend la couleur de son filament, la peinture est redécoupée comme dans Orca, avec ombres et reflets ; vue de dessus pour une pièce plate, de trois quarts sinon. Une couleur inconnue est montrée en gris.
