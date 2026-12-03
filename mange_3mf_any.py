@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.9.2"
+# version = "0.10.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -47,6 +47,7 @@ import itertools
 import json
 import math
 import os
+import struct
 import re
 import threading
 import time
@@ -58,7 +59,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.9.2"
+VERSION = "0.10.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -195,7 +196,10 @@ FILAMENT_VARIANT_KEYS = frozenset("""
 
 # Reglages du projet lies a la place du filament (tete et buse prevues pour lui).
 FILAMENT_POSITION_KEYS = ("filament_map", "filament_volume_map", "filament_nozzle_map")
-# Couleurs melangees d'Orca : remises a zero (le projet converti n'a que des filaments pleins).
+# Filament melange (0.10.0) : ce qu'Orca lui donne en le creant (PresetBundle::set_num_filaments).
+MIX_POSITION = {"filament_map": "1", "filament_volume_map": "0", "filament_nozzle_map": "0"}
+MIX_LO, MIX_HI = 0.1, 0.9         # parts du premier filament d'un degrade (kGradientMinRatio / MaxRatio d'Orca)
+# Couleurs melangees d'Orca : remises a zero, sauf les melanges faits dans le plugin (0.10.0).
 FILAMENT_MIXED_DEFAULTS = {
     "filament_is_mixed": "0", "filament_mixed_components": "", "filament_mixed_sublayer_ratios": "",
     "filament_mixed_gradient": "0", "filament_mixed_gradient_range": "", "filament_mixed_gradient_curve": "",
@@ -312,6 +316,34 @@ TEXTS = {
         "pv_note": "Aperçu fait sur la vignette du modèle : proche de la vraie pièce, pas exact.",
         "pv_note2": "Aperçu dessiné par Munch-3MF à partir des pièces du modèle : couleurs justes, rendu simplifié.",
         "pal_custom": "Personnalisé…",
+        "mix_btn": "Mélange",
+        "mix_btn_t": "Faire cette couleur avec un mélange de tes filaments (couches qui alternent)",
+        "mix_title": "Mélange pour « {0} »",
+        "mix_target": "Couleur du modèle",
+        "mix_want": "Couleur voulue",
+        "mix_effect": "Effet obtenu",
+        "mix_fils": "Filaments mélangés",
+        "mix_add": "+ Ajouter un filament",
+        "mix_rm": "Retirer ce filament",
+        "mix_ratio": "Proportions",
+        "mix_grad": "Dégradé du bas vers le haut",
+        "mix_grad_s": "dégradé",
+        "mix_dir": "Sens",
+        "mix_curve": "Courbe : clique pour ajouter un point, fais-le glisser, clic droit pour le retirer.",
+        "mix_line": "Ligne droite",
+        "mix_per_part": "Un dégradé par pièce",
+        "mix_recos": "Mélanges conseillés (du plus proche au plus loin de la couleur du modèle)",
+        "mix_same": "Pas la même matière ({0}) : choisis des filaments de la même matière.",
+        "mix_note": "La couleur vient de couches qui alternent : elle se voit surtout sur les côtés.",
+        "mix_purge": "Ton imprimante n'a qu'une buse : chaque changement de filament purge, et un mélange en change à chaque couche.",
+        "mix_ok": "Mélanger",
+        "mix_of": "mélange de {0}",
+        "mix_edit": "modifier",
+        "mix_undo": "défaire",
+        "mix_prof": "profil du filament {0}",
+        "mix_used": "sert au mélange {0}",
+        "mix_bad": "Mélange à refaire : un de ses filaments a changé.",
+        "err_mix": "filament {0}, mélange : {1}",
         "remove_color": "Retirer cette couleur",
         "max_colors": "{0} filaments au plus",
         "color_reset_prof": "remettre celle du profil",
@@ -661,6 +693,34 @@ TEXTS = {
         "pv_note": "Preview made from the model's thumbnail: close to the real print, not exact.",
         "pv_note2": "Preview drawn by Munch-3MF from the model's parts: right colors, simplified rendering.",
         "pal_custom": "Custom…",
+        "mix_btn": "Mix",
+        "mix_btn_t": "Make this color by mixing your filaments (alternating layers)",
+        "mix_title": "Mix for “{0}”",
+        "mix_target": "Model color",
+        "mix_want": "Wanted color",
+        "mix_effect": "Result",
+        "mix_fils": "Mixed filaments",
+        "mix_add": "+ Add a filament",
+        "mix_rm": "Remove this filament",
+        "mix_ratio": "Ratio",
+        "mix_grad": "Gradient from bottom to top",
+        "mix_grad_s": "gradient",
+        "mix_dir": "Direction",
+        "mix_curve": "Curve: click to add a point, drag it, right-click to remove it.",
+        "mix_line": "Straight line",
+        "mix_per_part": "One gradient per part",
+        "mix_recos": "Suggested mixes (closest to the model color first)",
+        "mix_same": "Not the same material ({0}): pick filaments of the same material.",
+        "mix_note": "The color comes from alternating layers: it shows mostly on the sides.",
+        "mix_purge": "Your printer has a single nozzle: every filament change purges, and a mix changes filament on every layer.",
+        "mix_ok": "Mix",
+        "mix_of": "mix of {0}",
+        "mix_edit": "edit",
+        "mix_undo": "undo",
+        "mix_prof": "profile of filament {0}",
+        "mix_used": "used in mix {0}",
+        "mix_bad": "Mix to redo: one of its filaments changed.",
+        "err_mix": "filament {0}, mix: {1}",
         "remove_color": "Remove this color",
         "max_colors": "{0} filaments at most",
         "color_reset_prof": "back to the profile's color",
@@ -1005,6 +1065,34 @@ TEXTS = {
         "pv_note": "Vorschau aus dem Vorschaubild des Modells: nah am echten Druck, nicht exakt.",
         "pv_note2": "Vorschau von Munch-3MF aus den Teilen des Modells gezeichnet: richtige Farben, vereinfachte Darstellung.",
         "pal_custom": "Eigene Farbe…",
+        "mix_btn": "Mischen",
+        "mix_btn_t": "Diese Farbe aus deinen Filamenten mischen (abwechselnde Schichten)",
+        "mix_title": "Mischung für „{0}“",
+        "mix_target": "Farbe des Modells",
+        "mix_want": "Gewünschte Farbe",
+        "mix_effect": "Ergebnis",
+        "mix_fils": "Gemischte Filamente",
+        "mix_add": "+ Filament hinzufügen",
+        "mix_rm": "Dieses Filament entfernen",
+        "mix_ratio": "Anteile",
+        "mix_grad": "Verlauf von unten nach oben",
+        "mix_grad_s": "Verlauf",
+        "mix_dir": "Richtung",
+        "mix_curve": "Kurve: Klicken fügt einen Punkt hinzu, Ziehen verschiebt ihn, Rechtsklick entfernt ihn.",
+        "mix_line": "Gerade Linie",
+        "mix_per_part": "Ein Verlauf pro Teil",
+        "mix_recos": "Empfohlene Mischungen (die der Modellfarbe nächste zuerst)",
+        "mix_same": "Nicht dasselbe Material ({0}): Wähle Filamente aus demselben Material.",
+        "mix_note": "Die Farbe entsteht durch abwechselnde Schichten: Sie ist vor allem an den Seiten zu sehen.",
+        "mix_purge": "Dein Drucker hat nur eine Düse: Jeder Filamentwechsel spült, und eine Mischung wechselt in jeder Schicht.",
+        "mix_ok": "Mischen",
+        "mix_of": "Mischung aus {0}",
+        "mix_edit": "ändern",
+        "mix_undo": "rückgängig",
+        "mix_prof": "Profil von Filament {0}",
+        "mix_used": "für Mischung {0}",
+        "mix_bad": "Mischung neu machen: Eines ihrer Filamente hat sich geändert.",
+        "err_mix": "Filament {0}, Mischung: {1}",
         "remove_color": "Diese Farbe entfernen",
         "max_colors": "höchstens {0} Filamente",
         "color_reset_prof": "zurück zur Farbe des Profils",
@@ -1350,6 +1438,34 @@ TEXTS = {
         "pv_note": "Vista previa hecha con la miniatura del modelo: parecida a la pieza real, no exacta.",
         "pv_note2": "Vista previa dibujada por Munch-3MF a partir de las piezas del modelo: colores correctos, dibujo simplificado.",
         "pal_custom": "Personalizado…",
+        "mix_btn": "Mezcla",
+        "mix_btn_t": "Hacer este color mezclando tus filamentos (capas alternas)",
+        "mix_title": "Mezcla para «{0}»",
+        "mix_target": "Color del modelo",
+        "mix_want": "Color deseado",
+        "mix_effect": "Resultado",
+        "mix_fils": "Filamentos mezclados",
+        "mix_add": "+ Añadir un filamento",
+        "mix_rm": "Quitar este filamento",
+        "mix_ratio": "Proporciones",
+        "mix_grad": "Degradado de abajo arriba",
+        "mix_grad_s": "degradado",
+        "mix_dir": "Sentido",
+        "mix_curve": "Curva: haz clic para añadir un punto, arrástralo, clic derecho para quitarlo.",
+        "mix_line": "Línea recta",
+        "mix_per_part": "Un degradado por pieza",
+        "mix_recos": "Mezclas sugeridas (la más cercana al color del modelo primero)",
+        "mix_same": "No es el mismo material ({0}): elige filamentos del mismo material.",
+        "mix_note": "El color sale de capas que se alternan: se ve sobre todo en los lados.",
+        "mix_purge": "Tu impresora tiene una sola boquilla: cada cambio de filamento purga, y una mezcla cambia en cada capa.",
+        "mix_ok": "Mezclar",
+        "mix_of": "mezcla de {0}",
+        "mix_edit": "modificar",
+        "mix_undo": "deshacer",
+        "mix_prof": "perfil del filamento {0}",
+        "mix_used": "usado en la mezcla {0}",
+        "mix_bad": "Mezcla por rehacer: uno de sus filamentos ha cambiado.",
+        "err_mix": "filamento {0}, mezcla: {1}",
         "remove_color": "Quitar este color",
         "max_colors": "{0} filamentos como máximo",
         "color_reset_prof": "volver al color del perfil",
@@ -1696,6 +1812,34 @@ TEXTS = {
         "pv_note": "Anteprima fatta sulla miniatura del modello: vicina al pezzo reale, non esatta.",
         "pv_note2": "Anteprima disegnata da Munch-3MF a partire dalle parti del modello: colori giusti, resa semplificata.",
         "pal_custom": "Personalizzato…",
+        "mix_btn": "Miscela",
+        "mix_btn_t": "Ottieni questo colore mescolando i tuoi filamenti (strati alternati)",
+        "mix_title": "Miscela per «{0}»",
+        "mix_target": "Colore del modello",
+        "mix_want": "Colore voluto",
+        "mix_effect": "Risultato",
+        "mix_fils": "Filamenti miscelati",
+        "mix_add": "+ Aggiungi un filamento",
+        "mix_rm": "Togli questo filamento",
+        "mix_ratio": "Proporzioni",
+        "mix_grad": "Sfumatura dal basso verso l'alto",
+        "mix_grad_s": "sfumatura",
+        "mix_dir": "Verso",
+        "mix_curve": "Curva: clicca per aggiungere un punto, trascinalo, clic destro per toglierlo.",
+        "mix_line": "Linea retta",
+        "mix_per_part": "Una sfumatura per pezzo",
+        "mix_recos": "Miscele consigliate (prima la più vicina al colore del modello)",
+        "mix_same": "Non è lo stesso materiale ({0}): scegli filamenti dello stesso materiale.",
+        "mix_note": "Il colore nasce da strati alternati: si vede soprattutto sui lati.",
+        "mix_purge": "La tua stampante ha un solo ugello: ogni cambio di filamento spurga, e una miscela cambia a ogni strato.",
+        "mix_ok": "Miscela",
+        "mix_of": "miscela di {0}",
+        "mix_edit": "modifica",
+        "mix_undo": "annulla",
+        "mix_prof": "profilo del filamento {0}",
+        "mix_used": "usato nella miscela {0}",
+        "mix_bad": "Miscela da rifare: uno dei suoi filamenti è cambiato.",
+        "err_mix": "filamento {0}, miscela: {1}",
         "remove_color": "Rimuovi questo colore",
         "max_colors": "{0} filamenti al massimo",
         "color_reset_prof": "torna al colore del profilo",
@@ -2040,6 +2184,34 @@ TEXTS = {
         "pv_note": "Previsualització feta amb la miniatura del model: propera a la peça real, no exacta.",
         "pv_note2": "Previsualització dibuixada per Munch-3MF a partir de les peces del model: colors correctes, dibuix simplificat.",
         "pal_custom": "Personalitzat…",
+        "mix_btn": "Barreja",
+        "mix_btn_t": "Fes aquest color barrejant els teus filaments (capes alternes)",
+        "mix_title": "Barreja per a «{0}»",
+        "mix_target": "Color del model",
+        "mix_want": "Color volgut",
+        "mix_effect": "Resultat",
+        "mix_fils": "Filaments barrejats",
+        "mix_add": "+ Afegeix un filament",
+        "mix_rm": "Treu aquest filament",
+        "mix_ratio": "Proporcions",
+        "mix_grad": "Degradat de baix a dalt",
+        "mix_grad_s": "degradat",
+        "mix_dir": "Sentit",
+        "mix_curve": "Corba: fes clic per afegir un punt, arrossega'l, clic dret per treure'l.",
+        "mix_line": "Línia recta",
+        "mix_per_part": "Un degradat per peça",
+        "mix_recos": "Barreges suggerides (primer la més propera al color del model)",
+        "mix_same": "No és el mateix material ({0}): tria filaments del mateix material.",
+        "mix_note": "El color surt de capes que s'alternen: es veu sobretot als costats.",
+        "mix_purge": "La teva impressora només té un broquet: cada canvi de filament purga, i una barreja en canvia a cada capa.",
+        "mix_ok": "Barreja",
+        "mix_of": "barreja de {0}",
+        "mix_edit": "modifica",
+        "mix_undo": "desfés",
+        "mix_prof": "perfil del filament {0}",
+        "mix_used": "serveix per a la barreja {0}",
+        "mix_bad": "Barreja per refer: un dels seus filaments ha canviat.",
+        "err_mix": "filament {0}, barreja: {1}",
         "remove_color": "Treu aquest color",
         "max_colors": "{0} filaments com a màxim",
         "color_reset_prof": "torna al color del perfil",
@@ -2390,6 +2562,34 @@ TEXTS = {
         "pv_note": "Náhled podle miniatury modelu: blízko skutečnému výtisku, ne přesně.",
         "pv_note2": "Náhled nakreslený Munch-3MF z dílů modelu: správné barvy, zjednodušené vykreslení.",
         "pal_custom": "Vlastní…",
+        "mix_btn": "Míchání",
+        "mix_btn_t": "Udělat tuto barvu smícháním tvých filamentů (střídající se vrstvy)",
+        "mix_title": "Míchání pro „{0}“",
+        "mix_target": "Barva modelu",
+        "mix_want": "Požadovaná barva",
+        "mix_effect": "Výsledek",
+        "mix_fils": "Míchané filamenty",
+        "mix_add": "+ Přidat filament",
+        "mix_rm": "Odebrat tento filament",
+        "mix_ratio": "Poměry",
+        "mix_grad": "Přechod zdola nahoru",
+        "mix_grad_s": "přechod",
+        "mix_dir": "Směr",
+        "mix_curve": "Křivka: kliknutím přidáš bod, tažením ho posuneš, pravým tlačítkem ho odebereš.",
+        "mix_line": "Přímka",
+        "mix_per_part": "Přechod pro každý díl",
+        "mix_recos": "Doporučená míchání (nejbližší barvě modelu první)",
+        "mix_same": "Není to stejný materiál ({0}): vyber filamenty ze stejného materiálu.",
+        "mix_note": "Barva vzniká střídáním vrstev: je vidět hlavně na bocích.",
+        "mix_purge": "Tvoje tiskárna má jen jednu trysku: každá výměna filamentu proplachuje a míchání mění filament v každé vrstvě.",
+        "mix_ok": "Smíchat",
+        "mix_of": "směs {0}",
+        "mix_edit": "upravit",
+        "mix_undo": "zrušit",
+        "mix_prof": "profil filamentu {0}",
+        "mix_used": "použito ve směsi {0}",
+        "mix_bad": "Směs je třeba udělat znovu: jeden z jejích filamentů se změnil.",
+        "err_mix": "filament {0}, směs: {1}",
         "remove_color": "Odebrat tuto barvu",
         "max_colors": "nejvýš {0} filamentů",
         "color_reset_prof": "vrátit barvu profilu",
@@ -2733,6 +2933,34 @@ TEXTS = {
         "pv_note": "Ereduaren miniaturarekin egindako aurrebista: benetako piezaren antzekoa, ez zehatza.",
         "pv_note2": "Munch-3MF-k ereduaren piezetatik marraztutako aurrebista: kolore zuzenak, marrazki sinplifikatua.",
         "pal_custom": "Pertsonalizatua…",
+        "mix_btn": "Nahasketa",
+        "mix_btn_t": "Kolore hau zure filamentuak nahastuz egin (geruza txandakatuak)",
+        "mix_title": "«{0}» kolorearen nahasketa",
+        "mix_target": "Ereduaren kolorea",
+        "mix_want": "Nahi den kolorea",
+        "mix_effect": "Emaitza",
+        "mix_fils": "Nahastutako filamentuak",
+        "mix_add": "+ Gehitu filamentu bat",
+        "mix_rm": "Kendu filamentu hau",
+        "mix_ratio": "Proportzioak",
+        "mix_grad": "Gradientea behetik gora",
+        "mix_grad_s": "gradientea",
+        "mix_dir": "Norabidea",
+        "mix_curve": "Kurba: egin klik puntu bat gehitzeko, arrastatu, eskuineko klik kentzeko.",
+        "mix_line": "Lerro zuzena",
+        "mix_per_part": "Gradiente bat pieza bakoitzeko",
+        "mix_recos": "Gomendatutako nahasketak (ereduaren koloretik hurbilena lehenik)",
+        "mix_same": "Ez da material bera ({0}): aukeratu material bereko filamentuak.",
+        "mix_note": "Kolorea txandakatzen diren geruzetatik dator: batez ere alboetan ikusten da.",
+        "mix_purge": "Zure inprimagailuak tobera bakarra du: filamentu-aldaketa bakoitzak purgatu egiten du, eta nahasketa batek geruza bakoitzean aldatzen du.",
+        "mix_ok": "Nahastu",
+        "mix_of": "{0} nahasketa",
+        "mix_edit": "aldatu",
+        "mix_undo": "desegin",
+        "mix_prof": "{0}. filamentuaren profila",
+        "mix_used": "{0}. nahasketarako",
+        "mix_bad": "Nahasketa berriz egin behar da: bere filamentuetako bat aldatu da.",
+        "err_mix": "{0}. filamentua, nahasketa: {1}",
         "remove_color": "Kendu kolore hau",
         "max_colors": "gehienez {0} filamentu",
         "color_reset_prof": "itzuli profilaren kolorera",
@@ -3090,6 +3318,34 @@ TEXTS = {
         "pv_note": "Előnézet a modell bélyegképe alapján: közel áll a valódi nyomathoz, de nem pontos.",
         "pv_note2": "A Munch-3MF által a modell részeiből rajzolt előnézet: helyes színek, egyszerűsített megjelenítés.",
         "pal_custom": "Egyéni…",
+        "mix_btn": "Keverés",
+        "mix_btn_t": "Ez a szín a filamentjeid keverésével (váltakozó rétegek)",
+        "mix_title": "Keverék ehhez: „{0}”",
+        "mix_target": "A modell színe",
+        "mix_want": "Kívánt szín",
+        "mix_effect": "Eredmény",
+        "mix_fils": "Kevert filamentek",
+        "mix_add": "+ Filament hozzáadása",
+        "mix_rm": "Filament eltávolítása",
+        "mix_ratio": "Arányok",
+        "mix_grad": "Színátmenet alulról felfelé",
+        "mix_grad_s": "színátmenet",
+        "mix_dir": "Irány",
+        "mix_curve": "Görbe: kattintással pontot adsz hozzá, húzással mozgatod, jobb kattintással törlöd.",
+        "mix_line": "Egyenes vonal",
+        "mix_per_part": "Színátmenet alkatrészenként",
+        "mix_recos": "Javasolt keverékek (a modell színéhez legközelebbi elöl)",
+        "mix_same": "Nem ugyanaz az anyag ({0}): válassz azonos anyagú filamenteket.",
+        "mix_note": "A szín váltakozó rétegekből jön: főleg az oldalakon látszik.",
+        "mix_purge": "A nyomtatódnak csak egy fúvókája van: minden filamentcsere öblít, és a keverék minden rétegben cserél.",
+        "mix_ok": "Keverés",
+        "mix_of": "{0} keveréke",
+        "mix_edit": "módosítás",
+        "mix_undo": "visszavonás",
+        "mix_prof": "a(z) {0}. filament profilja",
+        "mix_used": "a(z) {0}. keverékhez",
+        "mix_bad": "A keveréket újra kell csinálni: az egyik filamentje megváltozott.",
+        "err_mix": "{0}. filament, keverék: {1}",
         "remove_color": "A szín eltávolítása",
         "max_colors": "legfeljebb {0} filament",
         "color_reset_prof": "vissza a profil színére",
@@ -3441,6 +3697,34 @@ TEXTS = {
         "pv_note": "モデルのサムネイルから作ったプレビュー：実物に近いですが、正確ではありません。",
         "pv_note2": "Munch-3MF がモデルのパーツから描いたプレビュー：色は正確、描画は簡略化されています。",
         "pal_custom": "カスタム…",
+        "mix_btn": "ミックス",
+        "mix_btn_t": "手持ちのフィラメントを混ぜてこの色を作る（層を交互に重ねる）",
+        "mix_title": "「{0}」のミックス",
+        "mix_target": "モデルの色",
+        "mix_want": "目標の色",
+        "mix_effect": "仕上がり",
+        "mix_fils": "混ぜるフィラメント",
+        "mix_add": "+ フィラメントを追加",
+        "mix_rm": "このフィラメントを外す",
+        "mix_ratio": "割合",
+        "mix_grad": "下から上へのグラデーション",
+        "mix_grad_s": "グラデーション",
+        "mix_dir": "向き",
+        "mix_curve": "カーブ：クリックで点を追加、ドラッグで移動、右クリックで削除。",
+        "mix_line": "直線",
+        "mix_per_part": "パーツごとにグラデーション",
+        "mix_recos": "おすすめのミックス（モデルの色に近い順）",
+        "mix_same": "材料が違います（{0}）：同じ材料のフィラメントを選んでください。",
+        "mix_note": "色は交互に重なる層から生まれます：主に側面で見えます。",
+        "mix_purge": "このプリンターはノズルが1つです：フィラメント交換のたびにパージされ、ミックスは層ごとに交換します。",
+        "mix_ok": "ミックス",
+        "mix_of": "{0} のミックス",
+        "mix_edit": "変更",
+        "mix_undo": "元に戻す",
+        "mix_prof": "フィラメント {0} のプロファイル",
+        "mix_used": "ミックス {0} に使用",
+        "mix_bad": "ミックスをやり直してください：フィラメントの1つが変わりました。",
+        "err_mix": "フィラメント {0}、ミックス：{1}",
         "remove_color": "この色を削除",
         "max_colors": "最大 {0} フィラメント",
         "color_reset_prof": "プロファイルの色に戻す",
@@ -3785,6 +4069,34 @@ TEXTS = {
         "pv_note": "모델 썸네일로 만든 미리보기: 실제 출력물과 비슷하지만 정확하지는 않습니다.",
         "pv_note2": "Munch-3MF가 모델의 파트로 그린 미리보기: 색은 정확하고, 그림은 단순화되어 있습니다.",
         "pal_custom": "사용자 지정…",
+        "mix_btn": "혼합",
+        "mix_btn_t": "가진 필라멘트를 섞어 이 색을 만들기 (번갈아 쌓는 레이어)",
+        "mix_title": "'{0}' 혼합",
+        "mix_target": "모델 색",
+        "mix_want": "원하는 색",
+        "mix_effect": "결과",
+        "mix_fils": "섞을 필라멘트",
+        "mix_add": "+ 필라멘트 추가",
+        "mix_rm": "이 필라멘트 빼기",
+        "mix_ratio": "비율",
+        "mix_grad": "아래에서 위로 그라데이션",
+        "mix_grad_s": "그라데이션",
+        "mix_dir": "방향",
+        "mix_curve": "곡선: 클릭하면 점 추가, 끌어서 이동, 오른쪽 클릭으로 삭제.",
+        "mix_line": "직선",
+        "mix_per_part": "부품마다 그라데이션",
+        "mix_recos": "추천 혼합 (모델 색에 가까운 순)",
+        "mix_same": "재료가 다릅니다 ({0}): 같은 재료의 필라멘트를 고르세요.",
+        "mix_note": "색은 번갈아 쌓인 레이어에서 나옵니다: 주로 옆면에서 보입니다.",
+        "mix_purge": "프린터에 노즐이 하나뿐입니다: 필라멘트를 바꿀 때마다 퍼지하며, 혼합은 레이어마다 바꿉니다.",
+        "mix_ok": "혼합",
+        "mix_of": "{0} 혼합",
+        "mix_edit": "수정",
+        "mix_undo": "되돌리기",
+        "mix_prof": "필라멘트 {0}의 프로필",
+        "mix_used": "혼합 {0}에 사용",
+        "mix_bad": "혼합을 다시 해야 합니다: 필라멘트 중 하나가 바뀌었습니다.",
+        "err_mix": "필라멘트 {0}, 혼합: {1}",
         "remove_color": "이 색 제거",
         "max_colors": "최대 필라멘트 {0}개",
         "color_reset_prof": "프로필 색으로 되돌리기",
@@ -4126,6 +4438,34 @@ TEXTS = {
         "pv_note": "Peržiūra pagal modelio miniatiūrą: artima tikram spaudiniui, bet ne tiksli.",
         "pv_note2": "Munch-3MF nupiešta peržiūra pagal modelio dalis: spalvos teisingos, vaizdas supaprastintas.",
         "pal_custom": "Kita spalva…",
+        "mix_btn": "Maišymas",
+        "mix_btn_t": "Gauti šią spalvą maišant tavo gijas (pakaitiniai sluoksniai)",
+        "mix_title": "Maišymas spalvai „{0}“",
+        "mix_target": "Modelio spalva",
+        "mix_want": "Norima spalva",
+        "mix_effect": "Rezultatas",
+        "mix_fils": "Maišomos gijos",
+        "mix_add": "+ Pridėti giją",
+        "mix_rm": "Pašalinti šią giją",
+        "mix_ratio": "Proporcijos",
+        "mix_grad": "Perėjimas iš apačios į viršų",
+        "mix_grad_s": "perėjimas",
+        "mix_dir": "Kryptis",
+        "mix_curve": "Kreivė: spustelėk, kad pridėtum tašką, tempk jį, dešiniu pelės mygtuku pašalink.",
+        "mix_line": "Tiesi linija",
+        "mix_per_part": "Atskiras perėjimas kiekvienai daliai",
+        "mix_recos": "Siūlomi mišiniai (artimiausias modelio spalvai pirmas)",
+        "mix_same": "Ne ta pati medžiaga ({0}): pasirink tos pačios medžiagos gijas.",
+        "mix_note": "Spalva gaunama iš pakaitinių sluoksnių: ji labiausiai matoma šonuose.",
+        "mix_purge": "Tavo spausdintuvas turi tik vieną antgalį: kiekvienas gijos keitimas išvalo, o mišinys keičia giją kiekviename sluoksnyje.",
+        "mix_ok": "Maišyti",
+        "mix_of": "mišinys: {0}",
+        "mix_edit": "keisti",
+        "mix_undo": "atšaukti",
+        "mix_prof": "{0} gijos profilis",
+        "mix_used": "naudojama mišinyje {0}",
+        "mix_bad": "Mišinį reikia daryti iš naujo: viena jo gijų pasikeitė.",
+        "err_mix": "gija {0}, mišinys: {1}",
         "remove_color": "Pašalinti šią spalvą",
         "max_colors": "daugiausia gijų: {0}",
         "color_reset_prof": "grąžinti profilio spalvą",
@@ -4474,6 +4814,34 @@ TEXTS = {
         "pv_note": "Voorbeeld gemaakt van de miniatuur van het model: dicht bij de echte print, niet exact.",
         "pv_note2": "Voorbeeld getekend door Munch-3MF op basis van de onderdelen van het model: juiste kleuren, vereenvoudigde weergave.",
         "pal_custom": "Aangepast…",
+        "mix_btn": "Mengen",
+        "mix_btn_t": "Deze kleur maken door je filamenten te mengen (afwisselende lagen)",
+        "mix_title": "Menging voor ‘{0}’",
+        "mix_target": "Kleur van het model",
+        "mix_want": "Gewenste kleur",
+        "mix_effect": "Resultaat",
+        "mix_fils": "Gemengde filamenten",
+        "mix_add": "+ Filament toevoegen",
+        "mix_rm": "Dit filament weghalen",
+        "mix_ratio": "Verhouding",
+        "mix_grad": "Verloop van onder naar boven",
+        "mix_grad_s": "verloop",
+        "mix_dir": "Richting",
+        "mix_curve": "Curve: klik om een punt toe te voegen, sleep het, rechtsklik om het te verwijderen.",
+        "mix_line": "Rechte lijn",
+        "mix_per_part": "Eén verloop per onderdeel",
+        "mix_recos": "Voorgestelde mengingen (dichtst bij de modelkleur eerst)",
+        "mix_same": "Niet hetzelfde materiaal ({0}): kies filamenten van hetzelfde materiaal.",
+        "mix_note": "De kleur komt van afwisselende lagen: je ziet hem vooral aan de zijkanten.",
+        "mix_purge": "Je printer heeft maar één nozzle: elke filamentwissel spoelt, en een menging wisselt elke laag.",
+        "mix_ok": "Mengen",
+        "mix_of": "menging van {0}",
+        "mix_edit": "wijzigen",
+        "mix_undo": "ongedaan maken",
+        "mix_prof": "profiel van filament {0}",
+        "mix_used": "gebruikt in menging {0}",
+        "mix_bad": "Menging opnieuw maken: een van haar filamenten is veranderd.",
+        "err_mix": "filament {0}, menging: {1}",
         "remove_color": "Deze kleur verwijderen",
         "max_colors": "hoogstens {0} filamenten",
         "color_reset_prof": "terug naar de kleur van het profiel",
@@ -4824,6 +5192,34 @@ TEXTS = {
         "pv_note": "Podgląd na podstawie miniatury modelu: zbliżony do prawdziwego wydruku, ale nie dokładny.",
         "pv_note2": "Podgląd narysowany przez Munch-3MF na podstawie części modelu: kolory prawidłowe, uproszczony rysunek.",
         "pal_custom": "Własny…",
+        "mix_btn": "Mieszanie",
+        "mix_btn_t": "Uzyskaj ten kolor, mieszając swoje filamenty (naprzemienne warstwy)",
+        "mix_title": "Mieszanka dla „{0}”",
+        "mix_target": "Kolor modelu",
+        "mix_want": "Docelowy kolor",
+        "mix_effect": "Efekt",
+        "mix_fils": "Mieszane filamenty",
+        "mix_add": "+ Dodaj filament",
+        "mix_rm": "Usuń ten filament",
+        "mix_ratio": "Proporcje",
+        "mix_grad": "Gradient od dołu do góry",
+        "mix_grad_s": "gradient",
+        "mix_dir": "Kierunek",
+        "mix_curve": "Krzywa: kliknij, aby dodać punkt, przeciągnij go, prawy klik, aby go usunąć.",
+        "mix_line": "Linia prosta",
+        "mix_per_part": "Gradient dla każdej części",
+        "mix_recos": "Proponowane mieszanki (najbliższa kolorowi modelu na początku)",
+        "mix_same": "To nie ten sam materiał ({0}): wybierz filamenty z tego samego materiału.",
+        "mix_note": "Kolor powstaje z naprzemiennych warstw: widać go głównie po bokach.",
+        "mix_purge": "Twoja drukarka ma tylko jedną dyszę: każda zmiana filamentu oznacza przepłukanie, a mieszanka zmienia go w każdej warstwie.",
+        "mix_ok": "Wymieszaj",
+        "mix_of": "mieszanka {0}",
+        "mix_edit": "zmień",
+        "mix_undo": "cofnij",
+        "mix_prof": "profil filamentu {0}",
+        "mix_used": "użyty w mieszance {0}",
+        "mix_bad": "Mieszankę trzeba zrobić od nowa: jeden z jej filamentów się zmienił.",
+        "err_mix": "filament {0}, mieszanka: {1}",
         "remove_color": "Usuń ten kolor",
         "max_colors": "najwyżej {0} filamentów",
         "color_reset_prof": "wróć do koloru profilu",
@@ -5169,6 +5565,34 @@ TEXTS = {
         "pv_note": "Prévia feita a partir da miniatura do modelo: próxima da peça real, não exata.",
         "pv_note2": "Prévia desenhada pelo Munch-3MF a partir das peças do modelo: cores certas, desenho simplificado.",
         "pal_custom": "Personalizado…",
+        "mix_btn": "Mistura",
+        "mix_btn_t": "Fazer esta cor misturando seus filamentos (camadas alternadas)",
+        "mix_title": "Mistura para “{0}”",
+        "mix_target": "Cor do modelo",
+        "mix_want": "Cor desejada",
+        "mix_effect": "Resultado",
+        "mix_fils": "Filamentos misturados",
+        "mix_add": "+ Adicionar um filamento",
+        "mix_rm": "Remover este filamento",
+        "mix_ratio": "Proporções",
+        "mix_grad": "Degradê de baixo para cima",
+        "mix_grad_s": "degradê",
+        "mix_dir": "Sentido",
+        "mix_curve": "Curva: clique para adicionar um ponto, arraste-o, clique com o botão direito para removê-lo.",
+        "mix_line": "Linha reta",
+        "mix_per_part": "Um degradê por peça",
+        "mix_recos": "Misturas sugeridas (a mais próxima da cor do modelo primeiro)",
+        "mix_same": "Não é o mesmo material ({0}): escolha filamentos do mesmo material.",
+        "mix_note": "A cor vem de camadas alternadas: ela aparece principalmente nas laterais.",
+        "mix_purge": "Sua impressora só tem um bico: cada troca de filamento faz purga, e uma mistura troca a cada camada.",
+        "mix_ok": "Misturar",
+        "mix_of": "mistura de {0}",
+        "mix_edit": "alterar",
+        "mix_undo": "desfazer",
+        "mix_prof": "perfil do filamento {0}",
+        "mix_used": "usado na mistura {0}",
+        "mix_bad": "Refaça a mistura: um dos filamentos mudou.",
+        "err_mix": "filamento {0}, mistura: {1}",
         "remove_color": "Remover esta cor",
         "max_colors": "no máximo {0} filamentos",
         "color_reset_prof": "voltar à cor do perfil",
@@ -5514,6 +5938,34 @@ TEXTS = {
         "pv_note": "Предпросмотр по миниатюре модели: близко к настоящей печати, но не точно.",
         "pv_note2": "Предпросмотр нарисован Munch-3MF по деталям модели: цвета верные, изображение упрощённое.",
         "pal_custom": "Свой цвет…",
+        "mix_btn": "Смешать",
+        "mix_btn_t": "Получить этот цвет, смешав твои филаменты (чередующиеся слои)",
+        "mix_title": "Смесь для «{0}»",
+        "mix_target": "Цвет модели",
+        "mix_want": "Нужный цвет",
+        "mix_effect": "Результат",
+        "mix_fils": "Смешиваемые филаменты",
+        "mix_add": "+ Добавить филамент",
+        "mix_rm": "Убрать этот филамент",
+        "mix_ratio": "Пропорции",
+        "mix_grad": "Градиент снизу вверх",
+        "mix_grad_s": "градиент",
+        "mix_dir": "Направление",
+        "mix_curve": "Кривая: щёлкни, чтобы добавить точку, перетащи её, правый щелчок — удалить.",
+        "mix_line": "Прямая линия",
+        "mix_per_part": "Градиент для каждой детали",
+        "mix_recos": "Рекомендуемые смеси (сначала ближайшая к цвету модели)",
+        "mix_same": "Разные материалы ({0}): выбери филаменты из одного материала.",
+        "mix_note": "Цвет получается из чередующихся слоёв: он виден в основном по бокам.",
+        "mix_purge": "У твоего принтера одно сопло: каждая смена филамента — это продувка, а смесь меняет его на каждом слое.",
+        "mix_ok": "Смешать",
+        "mix_of": "смесь {0}",
+        "mix_edit": "изменить",
+        "mix_undo": "отменить",
+        "mix_prof": "профиль филамента {0}",
+        "mix_used": "в смеси {0}",
+        "mix_bad": "Смесь нужно сделать заново: один из её филаментов изменился.",
+        "err_mix": "филамент {0}, смесь: {1}",
         "remove_color": "Убрать этот цвет",
         "max_colors": "не больше {0} филаментов",
         "color_reset_prof": "вернуть цвет профиля",
@@ -5856,6 +6308,34 @@ TEXTS = {
         "pv_note": "Förhandsvisning gjord från modellens miniatyrbild: nära den riktiga utskriften, inte exakt.",
         "pv_note2": "Förhandsvisning ritad av Munch-3MF utifrån modellens delar: rätt färger, förenklad bild.",
         "pal_custom": "Anpassad…",
+        "mix_btn": "Blanda",
+        "mix_btn_t": "Gör den här färgen genom att blanda dina filament (växlande lager)",
+        "mix_title": "Blandning för ”{0}”",
+        "mix_target": "Modellens färg",
+        "mix_want": "Önskad färg",
+        "mix_effect": "Resultat",
+        "mix_fils": "Blandade filament",
+        "mix_add": "+ Lägg till ett filament",
+        "mix_rm": "Ta bort det här filamentet",
+        "mix_ratio": "Andelar",
+        "mix_grad": "Övergång nerifrån och upp",
+        "mix_grad_s": "övergång",
+        "mix_dir": "Riktning",
+        "mix_curve": "Kurva: klicka för att lägga till en punkt, dra den, högerklicka för att ta bort den.",
+        "mix_line": "Rak linje",
+        "mix_per_part": "En övergång per del",
+        "mix_recos": "Föreslagna blandningar (närmast modellens färg först)",
+        "mix_same": "Inte samma material ({0}): välj filament av samma material.",
+        "mix_note": "Färgen kommer från växlande lager: den syns mest på sidorna.",
+        "mix_purge": "Din skrivare har bara ett munstycke: varje filamentbyte rensar, och en blandning byter i varje lager.",
+        "mix_ok": "Blanda",
+        "mix_of": "blandning av {0}",
+        "mix_edit": "ändra",
+        "mix_undo": "ångra",
+        "mix_prof": "profil för filament {0}",
+        "mix_used": "används i blandning {0}",
+        "mix_bad": "Blandningen måste göras om: ett av dess filament har ändrats.",
+        "err_mix": "filament {0}, blandning: {1}",
         "remove_color": "Ta bort den här färgen",
         "max_colors": "högst {0} filament",
         "color_reset_prof": "tillbaka till profilens färg",
@@ -6199,6 +6679,34 @@ TEXTS = {
         "pv_note": "ภาพตัวอย่างจากภาพย่อของโมเดล: ใกล้เคียงชิ้นงานจริง แต่ไม่ตรงทั้งหมด",
         "pv_note2": "ภาพตัวอย่างที่ Munch-3MF วาดจากชิ้นส่วนของโมเดล: สีถูกต้อง แต่ภาพเรียบง่ายกว่า",
         "pal_custom": "กำหนดเอง…",
+        "mix_btn": "ผสม",
+        "mix_btn_t": "ทำสีนี้โดยผสมเส้นพลาสติกของคุณ (ชั้นสลับกัน)",
+        "mix_title": "การผสมสำหรับ “{0}”",
+        "mix_target": "สีของโมเดล",
+        "mix_want": "สีที่ต้องการ",
+        "mix_effect": "ผลลัพธ์",
+        "mix_fils": "เส้นพลาสติกที่ผสม",
+        "mix_add": "+ เพิ่มเส้นพลาสติก",
+        "mix_rm": "เอาเส้นพลาสติกนี้ออก",
+        "mix_ratio": "สัดส่วน",
+        "mix_grad": "ไล่สีจากล่างขึ้นบน",
+        "mix_grad_s": "ไล่สี",
+        "mix_dir": "ทิศทาง",
+        "mix_curve": "เส้นโค้ง: คลิกเพื่อเพิ่มจุด ลากเพื่อย้าย คลิกขวาเพื่อลบ",
+        "mix_line": "เส้นตรง",
+        "mix_per_part": "ไล่สีแยกแต่ละชิ้น",
+        "mix_recos": "การผสมที่แนะนำ (ใกล้สีของโมเดลที่สุดก่อน)",
+        "mix_same": "วัสดุไม่เหมือนกัน ({0}): เลือกเส้นพลาสติกวัสดุเดียวกัน",
+        "mix_note": "สีเกิดจากชั้นที่สลับกัน: เห็นได้ชัดที่ด้านข้างเป็นหลัก",
+        "mix_purge": "เครื่องพิมพ์ของคุณมีหัวฉีดเดียว: การเปลี่ยนเส้นพลาสติกแต่ละครั้งต้องไล่เนื้อ และการผสมจะเปลี่ยนทุกชั้น",
+        "mix_ok": "ผสม",
+        "mix_of": "ผสมจาก {0}",
+        "mix_edit": "แก้ไข",
+        "mix_undo": "ยกเลิก",
+        "mix_prof": "โปรไฟล์ของเส้นพลาสติก {0}",
+        "mix_used": "ใช้ในการผสม {0}",
+        "mix_bad": "ต้องผสมใหม่: เส้นพลาสติกเส้นหนึ่งเปลี่ยนไป",
+        "err_mix": "เส้นพลาสติก {0}, การผสม: {1}",
         "remove_color": "ลบสีนี้",
         "max_colors": "สูงสุด {0} เส้น",
         "color_reset_prof": "กลับไปใช้สีของโปรไฟล์",
@@ -6528,6 +7036,34 @@ TEXTS = {
         "pv_note": "Modelin küçük resminden yapılan önizleme: gerçek baskıya yakın, ama tam değil.",
         "pv_note2": "Munch-3MF'in modelin parçalarından çizdiği önizleme: renkler doğru, görüntü basitleştirilmiş.",
         "pal_custom": "Özel…",
+        "mix_btn": "Karışım",
+        "mix_btn_t": "Bu rengi filamentlerini karıştırarak yap (dönüşümlü katmanlar)",
+        "mix_title": "“{0}” için karışım",
+        "mix_target": "Modelin rengi",
+        "mix_want": "İstenen renk",
+        "mix_effect": "Sonuç",
+        "mix_fils": "Karıştırılan filamentler",
+        "mix_add": "+ Filament ekle",
+        "mix_rm": "Bu filamenti çıkar",
+        "mix_ratio": "Oranlar",
+        "mix_grad": "Aşağıdan yukarıya geçiş",
+        "mix_grad_s": "geçiş",
+        "mix_dir": "Yön",
+        "mix_curve": "Eğri: nokta eklemek için tıkla, sürükle, kaldırmak için sağ tıkla.",
+        "mix_line": "Düz çizgi",
+        "mix_per_part": "Her parça için ayrı geçiş",
+        "mix_recos": "Önerilen karışımlar (model rengine en yakın önce)",
+        "mix_same": "Aynı malzeme değil ({0}): aynı malzemeden filamentler seç.",
+        "mix_note": "Renk dönüşümlü katmanlardan gelir: en çok yanlarda görünür.",
+        "mix_purge": "Yazıcının tek bir nozulu var: her filament değişimi temizleme yapar ve karışım her katmanda değiştirir.",
+        "mix_ok": "Karıştır",
+        "mix_of": "{0} karışımı",
+        "mix_edit": "değiştir",
+        "mix_undo": "geri al",
+        "mix_prof": "{0}. filamentin profili",
+        "mix_used": "{0}. karışımda kullanılıyor",
+        "mix_bad": "Karışımı yeniden yap: filamentlerinden biri değişti.",
+        "err_mix": "filament {0}, karışım: {1}",
         "remove_color": "Bu rengi kaldır",
         "max_colors": "en fazla {0} filament",
         "color_reset_prof": "profilin rengine dön",
@@ -6874,6 +7410,34 @@ TEXTS = {
         "pv_note": "Попередній перегляд за мініатюрою моделі: близько до справжнього друку, але не точно.",
         "pv_note2": "Попередній перегляд, намальований Munch-3MF за деталями моделі: кольори правильні, зображення спрощене.",
         "pal_custom": "Свій колір…",
+        "mix_btn": "Змішати",
+        "mix_btn_t": "Отримати цей колір, змішавши твої філаменти (шари по черзі)",
+        "mix_title": "Суміш для «{0}»",
+        "mix_target": "Колір моделі",
+        "mix_want": "Потрібний колір",
+        "mix_effect": "Результат",
+        "mix_fils": "Філаменти в суміші",
+        "mix_add": "+ Додати філамент",
+        "mix_rm": "Прибрати цей філамент",
+        "mix_ratio": "Пропорції",
+        "mix_grad": "Градієнт знизу вгору",
+        "mix_grad_s": "градієнт",
+        "mix_dir": "Напрямок",
+        "mix_curve": "Крива: клацни, щоб додати точку, перетягни її, правий клік — прибрати.",
+        "mix_line": "Пряма лінія",
+        "mix_per_part": "Градієнт для кожної деталі",
+        "mix_recos": "Рекомендовані суміші (спершу найближча до кольору моделі)",
+        "mix_same": "Різні матеріали ({0}): вибери філаменти з одного матеріалу.",
+        "mix_note": "Колір виходить із шарів, що чергуються: його видно здебільшого з боків.",
+        "mix_purge": "У твого принтера одне сопло: кожна зміна філаменту — це продування, а суміш міняє його на кожному шарі.",
+        "mix_ok": "Змішати",
+        "mix_of": "суміш {0}",
+        "mix_edit": "змінити",
+        "mix_undo": "скасувати",
+        "mix_prof": "профіль філаменту {0}",
+        "mix_used": "у суміші {0}",
+        "mix_bad": "Суміш треба зробити знову: один з її філаментів змінився.",
+        "err_mix": "філамент {0}, суміш: {1}",
         "remove_color": "Прибрати цей колір",
         "max_colors": "не більше {0} філаментів",
         "color_reset_prof": "повернути колір профілю",
@@ -7218,6 +7782,34 @@ TEXTS = {
         "pv_note": "Bản xem trước làm từ ảnh thu nhỏ của mô hình: gần giống bản in thật, nhưng không chính xác.",
         "pv_note2": "Bản xem trước do Munch-3MF vẽ từ các phần của mô hình: màu đúng, hình vẽ đơn giản hóa.",
         "pal_custom": "Tùy chỉnh…",
+        "mix_btn": "Trộn",
+        "mix_btn_t": "Tạo màu này bằng cách trộn các filament của bạn (các lớp xen kẽ)",
+        "mix_title": "Trộn cho “{0}”",
+        "mix_target": "Màu của mô hình",
+        "mix_want": "Màu mong muốn",
+        "mix_effect": "Kết quả",
+        "mix_fils": "Các filament được trộn",
+        "mix_add": "+ Thêm một filament",
+        "mix_rm": "Bỏ filament này",
+        "mix_ratio": "Tỉ lệ",
+        "mix_grad": "Chuyển màu từ dưới lên trên",
+        "mix_grad_s": "chuyển màu",
+        "mix_dir": "Hướng",
+        "mix_curve": "Đường cong: nhấp để thêm điểm, kéo để di chuyển, nhấp chuột phải để xóa.",
+        "mix_line": "Đường thẳng",
+        "mix_per_part": "Chuyển màu riêng cho từng phần",
+        "mix_recos": "Các cách trộn gợi ý (gần màu mô hình nhất trước)",
+        "mix_same": "Không cùng vật liệu ({0}): hãy chọn các filament cùng vật liệu.",
+        "mix_note": "Màu đến từ các lớp xen kẽ: chủ yếu thấy ở các mặt bên.",
+        "mix_purge": "Máy in của bạn chỉ có một đầu phun: mỗi lần đổi filament đều xả bỏ, và cách trộn đổi filament ở mỗi lớp.",
+        "mix_ok": "Trộn",
+        "mix_of": "trộn {0}",
+        "mix_edit": "sửa",
+        "mix_undo": "hoàn tác",
+        "mix_prof": "hồ sơ của filament {0}",
+        "mix_used": "dùng trong cách trộn {0}",
+        "mix_bad": "Cần trộn lại: một filament của nó đã thay đổi.",
+        "err_mix": "filament {0}, trộn: {1}",
         "remove_color": "Xóa màu này",
         "max_colors": "tối đa {0} filament",
         "color_reset_prof": "trở về màu của profile",
@@ -7559,6 +8151,34 @@ TEXTS = {
         "pv_note": "根据模型缩略图生成的预览：接近实际打印效果，但不完全准确。",
         "pv_note2": "由 Munch-3MF 根据模型的零件绘制的预览：颜色准确，画面经过简化。",
         "pal_custom": "自定义…",
+        "mix_btn": "混色",
+        "mix_btn_t": "用你的耗材混出这个颜色（层层交替）",
+        "mix_title": "“{0}”的混色",
+        "mix_target": "模型颜色",
+        "mix_want": "想要的颜色",
+        "mix_effect": "效果",
+        "mix_fils": "混合的耗材",
+        "mix_add": "+ 添加耗材",
+        "mix_rm": "移除此耗材",
+        "mix_ratio": "比例",
+        "mix_grad": "从下到上的渐变",
+        "mix_grad_s": "渐变",
+        "mix_dir": "方向",
+        "mix_curve": "曲线：单击添加点，拖动移动，右键删除。",
+        "mix_line": "直线",
+        "mix_per_part": "每个零件单独渐变",
+        "mix_recos": "推荐混色（最接近模型颜色的在前）",
+        "mix_same": "材料不同（{0}）：请选择同一种材料的耗材。",
+        "mix_note": "颜色来自交替的层：主要在侧面看得到。",
+        "mix_purge": "你的打印机只有一个喷嘴：每次换耗材都要冲刷，而混色每层都会换。",
+        "mix_ok": "混色",
+        "mix_of": "{0} 混色",
+        "mix_edit": "修改",
+        "mix_undo": "撤销",
+        "mix_prof": "耗材 {0} 的配置",
+        "mix_used": "用于混色 {0}",
+        "mix_bad": "需要重新混色：其中一个耗材变了。",
+        "err_mix": "耗材 {0}，混色：{1}",
         "remove_color": "移除此颜色",
         "max_colors": "最多 {0} 个耗材",
         "color_reset_prof": "恢复为预设的颜色",
@@ -7886,6 +8506,34 @@ TEXTS = {
         "pv_note": "根據模型縮圖產生的預覽：接近實際列印效果，但不完全準確。",
         "pv_note2": "由 Munch-3MF 根據模型的零件繪製的預覽：顏色準確，畫面經過簡化。",
         "pal_custom": "自訂…",
+        "mix_btn": "混色",
+        "mix_btn_t": "用你的線材混出這個顏色（層層交替）",
+        "mix_title": "「{0}」的混色",
+        "mix_target": "模型顏色",
+        "mix_want": "想要的顏色",
+        "mix_effect": "效果",
+        "mix_fils": "混合的線材",
+        "mix_add": "+ 新增線材",
+        "mix_rm": "移除此線材",
+        "mix_ratio": "比例",
+        "mix_grad": "由下而上的漸層",
+        "mix_grad_s": "漸層",
+        "mix_dir": "方向",
+        "mix_curve": "曲線：點一下新增點，拖曳移動，按右鍵刪除。",
+        "mix_line": "直線",
+        "mix_per_part": "每個零件各自漸層",
+        "mix_recos": "建議的混色（最接近模型顏色的在前）",
+        "mix_same": "材料不同（{0}）：請選擇同一種材料的線材。",
+        "mix_note": "顏色來自交替的層：主要在側面看得到。",
+        "mix_purge": "你的印表機只有一個噴嘴：每次換線材都要清洗，而混色每層都會換。",
+        "mix_ok": "混色",
+        "mix_of": "{0} 混色",
+        "mix_edit": "修改",
+        "mix_undo": "復原",
+        "mix_prof": "線材 {0} 的設定檔",
+        "mix_used": "用於混色 {0}",
+        "mix_bad": "需要重新混色：其中一個線材變了。",
+        "err_mix": "線材 {0}，混色：{1}",
         "remove_color": "移除這個顏色",
         "max_colors": "最多 {0} 個線材",
         "color_reset_prof": "恢復為預設的顏色",
@@ -10558,7 +11206,7 @@ def learn_choices(choices, src, template, files, analysed):
         auto = {tuple(s.get("src") or []): s.get("auto") for s in analysed[fi].get("slots") or [] if s.get("src")}
         for s in f.get("slots") or []:
             srcs = tuple(_int(x, 0) for x in s.get("src") or [])
-            if not srcs or auto.get(srcs) is None:
+            if not srcs or auto.get(srcs) is None or s.get("mix"):
                 continue
             key = choice_key(src.filament(srcs[0]))
             if key is None:
@@ -10928,13 +11576,15 @@ def build_project_config(template, slots):
     if self_index:
         cfg["filament_self_index"] = [str(j + 1) for j, n in enumerate(counts) for _r in range(n)]
     # tete et buse prevues : celles de la case pour les premieres places, sinon celles du profil
+    mixes = [s.get("mix") for s in slots]
     for key in FILAMENT_POSITION_KEYS:
         v = cfg.get(key)
         if isinstance(v, list) and len(v) == total:
-            cfg[key] = [v[j] if j < physical else v[b] for j, b in enumerate(bases)]
+            cfg[key] = [MIX_POSITION[key] if mixes[j] else v[j] if j < physical else v[b] for j, b in enumerate(bases)]
+    # filaments melanges : les reglages d'Orca (les autres filaments a zero)
     for key, default in FILAMENT_MIXED_DEFAULTS.items():
-        if isinstance(cfg.get(key), list):
-            cfg[key] = [default] * len(bases)
+        if isinstance(cfg.get(key), list) or any(mixes):
+            cfg[key] = [mix_value(key, m) if m else default for m in mixes]
     # couleurs : celles du modele (format de l'utilisateur, avec ou sans transparence)
     colours = _cfg_list(template.config, "filament_colour")
     alpha = bool(colours) and all(len((c or "").strip().lstrip("#")) == 8 for c in colours)
@@ -10951,6 +11601,11 @@ def build_project_config(template, slots):
             new_cols.append(colours[b] if b < len(colours) else "#FFFFFF")
             new_multi.append(multi[b] if b < len(multi) else new_cols[-1])
             new_types.append(ctype[b] if b < len(ctype) else "1")
+    # couleur d'un filament melange : celle qu'Orca calcule avec ses filaments et leurs parts
+    for j, m in enumerate(mixes):
+        if m:
+            c = mix_hex([new_cols[x - 1][:7] for x in m["of"]], m["ratios"]) + ("FF" if alpha else "")
+            new_cols[j], new_multi[j], new_types[j] = c, c, "1"
     cfg["filament_colour"] = new_cols
     if isinstance(cfg.get("filament_multi_colour"), list):
         cfg["filament_multi_colour"] = new_multi
@@ -11018,6 +11673,149 @@ def build_project_config(template, slots):
         if isinstance(v, str) and _int(v, 0) > m:
             cfg[key] = "0"
     return cfg
+
+
+# --------------------------------------------------------------------------- melange de filaments (0.10.0)
+
+_MIX = {}
+
+
+def _mix_tables():
+    """Coefficients du melangeur d'Orca 2.5 (FilamentMixerModel.hpp, MIT, (c) 2026 Justin Hayes), pris dans la
+    page (MIXC, MIXI) ; puissances de chaque terme dans l'ordre de scikit-learn."""
+    if not _MIX:
+        m = re.search(r"var MIXC=\[([^\]]*)\],MIXI=\[([^\]]*)\];", PAGE)
+        _MIX["c"] = [float(x) for x in m.group(1).split(",")]
+        _MIX["i"] = [float(x) for x in m.group(2).split(",")]
+        _MIX["p"] = [tuple(sum(1 for j in comb if j == k) for k in range(7))
+                     for d in range(5) for comb in itertools.combinations_with_replacement(range(7), d)]
+    return _MIX
+
+
+def _f32(x):
+    return struct.unpack("f", struct.pack("f", x))[0]
+
+
+def mix_lerp(a, b, t):
+    """filament_mixer::lerp d'Orca : a, b en (r, g, b) 0-255, t = part de b."""
+    t = _f32(t)
+    if t <= 0:
+        return list(a)
+    if t >= 1:
+        return list(b)
+    tb = _mix_tables()
+    x = [a[0], a[1], a[2], b[0], b[1], b[2], t]
+    feats = []
+    for pw in tb["p"]:
+        val = 1.0
+        for j in range(7):
+            e = pw[j]
+            if e:
+                p = 1.0
+                for _k in range(e):
+                    p *= x[j]
+                val *= p
+        feats.append(val)
+    out = []
+    for c in range(3):
+        acc = tb["i"][c]
+        for i, fv in enumerate(feats):
+            acc += fv * tb["c"][i * 3 + c]
+        v = int(acc)
+        out.append(0 if v < 0 else 255 if v > 255 else v)
+    return out
+
+
+def mix_hex(colors, weights):
+    """blend_color_multi d'Orca : couleurs ajoutees une a une avec leur part. Retourne #RRGGBB."""
+    if not colors:
+        return "#000000"
+    def rgb8(h):
+        h = (h or "").lstrip("#")
+        return [int(h[i:i + 2], 16) for i in (0, 2, 4)] if re.fullmatch(r"[0-9A-Fa-f]{6}.*", h) else [128, 128, 128]
+    if len(colors) == 1:
+        return "#%02X%02X%02X" % tuple(rgb8(colors[0]))
+    c, acc = [128, 128, 128], 0
+    for col, w in zip(colors, weights):
+        if w <= 0:
+            continue
+        ci = rgb8(col)
+        if not acc:
+            c, acc = ci, w
+        else:
+            nt = acc + w
+            c = mix_lerp(c, ci, _f32(_f32(w) / _f32(nt)))
+            acc = nt
+    return "#%02X%02X%02X" % tuple(c) if acc else "#000000"
+
+
+def mix_curve(text):
+    """Courbe d'un degrade lue et reecrite comme Orca (parse_ / serialize_gradient_curve) : "" si elle n'a pas
+    deux points valables."""
+    pts = []
+    for seg in str(text or "").split("|"):
+        f = seg.split(",")
+        if not seg or len(f) not in (2, 4):
+            continue
+        try:
+            x, y = float(f[0]), float(f[1])
+        except ValueError:
+            continue
+        if not (math.isfinite(x) and math.isfinite(y)):
+            continue
+        tg = []
+        for v in f[2:]:
+            try:
+                n = float(v)
+            except ValueError:
+                n = float("nan")
+            tg.append(n if math.isfinite(n) else None)
+        pts.append((min(1.0, max(0.0, x)), min(MIX_HI, max(MIX_LO, y)), tg))
+    if len(pts) < 2:
+        return ""
+    pts.sort(key=lambda p: p[0])
+    out = []
+    for x, y, tg in pts:
+        if tg and any(v is not None for v in tg):
+            out.append("%.4f,%.4f,%s,%s" % (x, y, "" if tg[0] is None else "%.4f" % tg[0],
+                                             "" if tg[1] is None else "%.4f" % tg[1]))
+        else:
+            out.append("%.4f,%.4f" % (x, y))
+    return "|".join(out)
+
+
+def mix_ratios(weights):
+    """format_mixed_ratios d'Orca : parts ramenees a 1, 4 decimales."""
+    total = sum(weights) or 100
+    return ",".join("%.4f" % _f32(_f32(w) / _f32(total)) for w in weights)
+
+
+def check_mix(m, slots, template, num):
+    """Melange envoye par la page pour le filament num : of = numeros des vrais filaments (1 = le premier),
+    ratios en %, degrade (2 filaments). Memes regles qu'Orca : 2 ou 3 filaments differents de la meme matiere."""
+    of = [_int(x, 0) for x in (m.get("of") or [])]
+    if not 2 <= len(of) <= 3 or len(set(of)) != len(of) or not all(1 <= x <= len(slots) for x in of):
+        raise ConvertError(tr("err_mix", num, tr("mix_bad")))
+    ratios = [_int(x, 0) for x in (m.get("ratios") or [])]
+    if len(ratios) != len(of) or any(r <= 0 for r in ratios):
+        ratios = [50, 50] if len(of) == 2 else [33, 33, 34]
+    types = sorted({base_type(template.profile(slots[x - 1]["base"])[1]) for x in of} - {"?"})
+    if len(types) > 1:
+        raise ConvertError(tr("err_mix", num, tr("mix_same", " / ".join(types))))
+    grad = bool(m.get("gradient")) and len(of) == 2
+    d = 1 if _int(m.get("dir"), 0) else 0
+    return {"of": of, "ratios": ratios, "gradient": grad,
+            "range": ("0.1000,0.9000" if d else "0.9000,0.1000") if grad else "",
+            "curve": mix_curve(m.get("curve")) if grad else "", "per_part": grad and bool(m.get("per_part"))}
+
+
+def mix_value(key, m):
+    """Valeur d'un reglage filament_is_mixed / filament_mixed_... pour un filament melange."""
+    return {"filament_is_mixed": "1", "filament_mixed_components": ",".join(str(x) for x in m["of"]),
+            "filament_mixed_sublayer_ratios": mix_ratios(m["ratios"]),
+            "filament_mixed_gradient": "1" if m["gradient"] else "0", "filament_mixed_gradient_range": m["range"],
+            "filament_mixed_gradient_curve": m["curve"],
+            "filament_mixed_gradient_per_part": "1" if m["per_part"] else "0"}[key]
 
 
 def slot_mapping(slots):
@@ -11125,7 +11923,7 @@ def build_output(src, template, group, slots, report, keep_supports=False):
             color = s.get("pick")       # toutes les couleurs sur une bobine : la tienne, sauf choix
         else:
             color = s.get("pick") or (src.filament(s["src"][0])["color"] if s["src"] else None)
-        cfg_slots.append({"base": base, "preset": preset, "color": color})
+        cfg_slots.append({"base": base, "preset": preset, "color": None if s.get("mix") else color, "mix": s.get("mix")})
     cfg = build_project_config(template, cfg_slots)
     if keep_supports:
         copy_author_supports(src.config, cfg, mapping)
@@ -11907,7 +12705,7 @@ def check_plan(src, template, files):
         needed = set()
         for i in plates:
             needed |= src.plates[i].filaments
-        slots, got = [], set()
+        slots, got, mixed = [], set(), []
         for s in f.get("slots") or []:
             srcs = []
             for x in s.get("src") or []:
@@ -11922,18 +12720,30 @@ def check_plan(src, template, files):
             pick = pick.upper() if isinstance(pick, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", pick) else None
             # sans couleur du modele : case libre de la U1, ou couleur en plus ajoutee dans l'onglet
             # (pas utilisee par le modele, prete pour peindre ou reattribuer une piece dans Orca)
-            slots.append({"src": srcs, "base": base, "pick": pick, "extra": bool(s.get("extra")) and not srcs})
+            entry = {"src": srcs, "base": base, "pick": pick, "extra": bool(s.get("extra")) and not srcs}
+            # couleur du modele faite en melange (0.10.0) : apres les vrais filaments, comme dans Orca
+            if isinstance(s.get("mix"), dict) and (srcs or entry["extra"]):
+                entry.update(pick=None, mix=s["mix"])
+                mixed.append(entry)
+            else:
+                slots.append(entry)
         missing = needed - got
         if missing:
             raise ConvertError(tr("err_no_slot", ", ".join(str(x) for x in sorted(missing))))
         extras = sum(1 for s in slots if s["extra"])
         if extras and len(slots) > max(MAX_PAINT_FILAMENTS, len(slots) - extras):
             raise ConvertError(tr("err_too_many_extra", MAX_PAINT_FILAMENTS))
-        while len(slots) > heads and not slots[-1]["src"] and not slots[-1]["extra"]:
+        keep = max([0] + [_int(x, 0) for e in mixed for x in (e["mix"].get("of") or [])])
+        while len(slots) > max(heads, keep) and not slots[-1]["src"] and not slots[-1]["extra"]:
             slots.pop()
         while len(slots) < heads:
             slots.append({"src": [], "base": len(slots) if len(slots) < k else 0, "pick": None, "extra": False})
-        clean.append({"plates": plates, "slots": slots})
+        for j, e in enumerate(mixed):
+            e["mix"] = check_mix(e["mix"], slots, template, len(slots) + j + 1)
+            e["base"] = slots[e["mix"]["of"][0] - 1]["base"]      # profil du premier filament, comme Orca
+        if mixed and len(slots) + len(mixed) > MAX_PAINT_FILAMENTS:
+            raise ConvertError(tr("err_mix", len(slots) + len(mixed), tr("max_colors", MAX_PAINT_FILAMENTS)))
+        clean.append({"plates": plates, "slots": slots + mixed})
     missing_plates = [p.id for p in src.plates if p.instances and p.index not in seen]
     if missing_plates:
         raise ConvertError(tr("err_plates_missing", ", ".join(map(str, missing_plates))))
@@ -12501,6 +13311,41 @@ input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swa
 .pal button.palx:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 .pal .palx i{width:16px;height:16px;flex:none;border-radius:50%;background:conic-gradient(#f33,#fd0,#3d5,#2cd,#36f,#c3f,#f33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 /* palette : fin */
+/* melange (0.10.0) : debut */
+.mixw{position:fixed;inset:0;z-index:900;background:rgba(10,11,13,.62);display:flex;align-items:center;justify-content:center;padding:12px}
+.mixd{width:min(470px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--edge2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:14px 16px 16px;display:flex;flex-direction:column;gap:13px;color:var(--fg);font-size:13px;line-height:1.4;box-sizing:border-box}
+.mixd button{width:auto;height:32px;padding:0 12px;font-size:13px;flex:none}
+.mixd select{height:32px;background:#1f2023;color:var(--fg);border:1px solid var(--edge2);border-radius:7px;padding:0 6px;font:inherit;font-size:13px;min-width:0}
+.mixd input[type=number]{width:58px;height:30px;background:#1f2023;color:var(--fg);border:1px solid var(--edge2);border-radius:7px;padding:0 6px;font:inherit;box-sizing:border-box}
+.mixd select:focus-visible,.mixd input:focus-visible,.mixd button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.mxh{display:flex;align-items:center;gap:8px}.mxh b{flex:1;font-size:15px;min-width:0}
+.mixd button.mxx{width:30px;height:30px;padding:0;border-color:transparent;font-size:19px;color:var(--muted)}.mixd button.mxx:hover{color:var(--fg)}
+.mxtop{display:flex;align-items:center;justify-content:center;gap:14px}.mxtop>div{display:flex;flex-direction:column;align-items:center;gap:5px}.mxtop small{color:var(--muted);font-size:12px}.mxtop .ar{color:var(--muted);font-style:normal}
+.mxsw{display:block;width:64px;height:64px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.mxs{display:flex;flex-direction:column;gap:8px}.mxt{font-size:12px;font-weight:700;color:var(--muted)}
+.mxr{display:flex;align-items:flex-start;gap:8px}.mxr>.mxdot{margin-top:7px}.mxch{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.mixd button.mxc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 5px;border-radius:15px;font-size:13px;font-weight:700;color:var(--fg)}
+.mixd button.mxc i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.mixd button.mxc.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:rgba(34,179,165,.14)}
+.mixd button.mxc.used{opacity:.5}
+.mxdot{display:inline-block;width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.mixd button.mxrm{width:32px;padding:0;font-size:18px;color:var(--muted)}.mixd button.mxrm:hover{color:var(--coral);border-color:var(--coral)}
+.mixd button.mxadd{align-self:flex-start;border-style:dashed;color:var(--muted)}.mixd button.mxadd:hover{color:var(--fg)}
+.mxrange{width:100%;margin:0;accent-color:var(--teal)}
+.mxpc{display:flex;flex-wrap:wrap;gap:8px 14px}.mxpc label{display:flex;align-items:center;gap:6px}.mxpc span{color:var(--muted)}
+.mxtri{width:190px;max-width:100%;align-self:center;touch-action:none;cursor:crosshair;overflow:visible}
+.mxck{display:flex;align-items:center;gap:8px;cursor:pointer}.mxck input{width:16px;height:16px;margin:0;accent-color:var(--teal)}
+.mxdir{display:flex;align-items:center;gap:8px}.mxdir span{color:var(--muted)}
+.mxcv{width:100%;max-width:380px;align-self:center;touch-action:none;cursor:crosshair;font-size:9px;overflow:visible}.mxcv text{fill:var(--muted)}.mxcv .mxa{cursor:grab}
+.mxcvn{display:flex;align-items:center;gap:8px}.mxcvn small{flex:1;color:var(--muted);font-size:12px}
+.mxrc{display:flex;flex-wrap:wrap;gap:6px;max-height:100px;overflow:auto;padding:3px}
+.mixd button.mxrb{width:24px;height:24px;padding:0;border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.mixd button.mxrb:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 2px var(--edge2)}
+.mxerr{color:#F3B2AA;background:var(--coral-card,#2C2122);border:1px solid rgba(236,106,94,.45);border-radius:8px;padding:7px 10px;font-size:12.5px}
+.mxn{margin:0;color:var(--muted);font-size:12px}
+.mxf{display:flex;justify-content:flex-end;gap:8px}.mixd .mxf button{height:36px;padding:0 16px}.mixd .mxf button.go{font-size:14px}.mixd .mxf button.go:disabled{opacity:.45;cursor:default}
+button.mixsw{-webkit-appearance:none;appearance:none;padding:0;margin:0;border:0;border-radius:50%;flex:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+button.mixsw:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}button.mixsw:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--teal)}
+/* melange : fin */
 .prof{display:flex;align-items:center;gap:8px;min-width:0}.prof select{flex:1}
 .warn{display:flex;gap:7px;align-items:center;color:#F3C98A;font-size:12px;margin-top:3px}
 a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
@@ -12509,6 +13354,11 @@ a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
 .prof .mgb{flex:none;width:34px;padding:0;color:var(--muted)}.prof .mgb svg{width:15px;height:15px;flex:none}.prof .mgb span{display:none}
 @media (min-width:1500px){.prof .mgb{width:auto;padding:0 11px}.prof .mgb span{display:inline}}   /* le mot « Fusionner » quand la place le permet */
 .prof .mgb:hover,.prof .mgb.on{color:var(--teal);border-color:var(--teal)}
+.prof .mxb{flex:none;width:34px;padding:0;color:var(--muted)}.prof .mxb svg{width:16px;height:16px;flex:none}.prof .mxb span{display:none}
+@media (min-width:1500px){.prof .mxb{width:auto;padding:0 11px}.prof .mxb span{display:inline}}
+.prof .mxb:hover{color:var(--teal);border-color:var(--teal)}
+.tr.mxrow button.mixsw{width:22px;height:22px}.tr.mxrow .prof .sub{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr.mxrow .prof{align-items:center;gap:8px}
+.tr.mxrow a{cursor:pointer;color:var(--teal);text-decoration:underline}
 .mgc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.mgc .lb{color:var(--muted);font-size:12.5px;margin-right:2px}
 .mgc button{height:30px;padding:0 10px;gap:7px;font-weight:500}.mgc button .dot{width:11px;height:11px}
 .mgc button.mgx{border-color:transparent;color:var(--muted);text-decoration:underline}.mgc button.mgx:hover{color:var(--fg)}
@@ -12912,6 +13762,235 @@ window.addEventListener("keydown",function(e){if(!palEl)return;
 window.addEventListener("resize",function(){palClose(false)});
 document.addEventListener("scroll",function(e){if(palEl&&!palEl.contains(e.target))palClose(false)},true);
 /* ---- palette : fin ---- */
+/* ---- melange (0.10.0) : debut (reprise telle quelle par le panneau de Preparer) ----
+   « Melange » sur une couleur du modele : la faire avec 2 ou 3 de tes filaments, en couches qui alternent (les
+   filaments melanges d'OrcaSlicer 2.5, memes reglages que sa fenetre). */
+var MIXC=[8.709548448573147e-12,1.2792695084835988e-09,-2.0686547431633292e-09,1.0578330835477154,-0.008021192096633597,-0.07887056514454707,0.013590595445277484,0.8712679751384225,0.10489876041070494,-0.041645202609976825,0.01754653815964341,1.0022459470293155,0.04503213166612118,-0.07114091554276289,0.003912323007789027,0.017667550785192245,-0.13270927611603664,0.06369352705895098,-0.0523434830565911,0.03776817390125217,-0.020869114508750418,-0.002337225565202248,-0.0015754261146269214,-0.003051586284524788,-0.000887678609044813,0.0003831943888377347,0.0013777921244252308,-0.00211519042076832,0.0005823373625157354,0.00022405510894120482,0.0004615451255636119,0.0007728694517079159,-0.0011080063014334688,0.0010593748415734588,-0.0003144486817328422,-0.001751291824461981,0.0014904568901636306,-0.0002092208601016741,0.0005931003389081877,-0.0003512466562938527,-0.0008207430174853943,0.0005718540644808029,-0.9182046436295813,-0.22778812270277315,0.06399807930227906,9.242434913775237e-05,0.0007328413323814954,-0.0015521971841510945,0.000713695056804218,-8.464676218796857e-05,0.0006502029474425057,0.0016664086474748598,-0.00012449236277121652,0.0002682365023461564,-0.0007202536448605275,0.0007814342203841573,0.0011266108900736137,-6.830333343652382e-05,0.0007277426271594908,-0.0017804884383520458,-0.03134315719933166,-0.8576040348456503,-0.25722592065627686,-6.478672005958983e-05,-0.0011668898257245766,0.0011417451175026003,-0.0005007139256133243,-0.0006875980821113235,0.0006205980698804402,-8.56716727659589e-05,0.0009744787865935594,-0.0016589283840513951,0.0006534684787501583,0.0007516620006725167,-0.0006731963262988566,-0.044253901100010394,-0.020196535969735023,-0.9946634937613144,-0.0007391073953924031,0.000528870828612477,0.0010094718386023454,-0.002065773009337632,0.000960215813758718,-0.0003279938881808194,0.00034778328063837755,0.0008418243168507057,-0.000887458944147931,1.209605517095879,-0.07076608180598139,-0.008563328060089465,0.00021111650931893527,0.0007684908469941718,-0.0016322899549154242,0.0006476980753565161,-0.0004205891292680729,0.001183540013006149,-0.02787959452538487,1.2219920100030455,-0.20738307585884774,-5.3245738668067735e-05,-0.0009580273203157907,0.0009896673096490387,-0.09039324263062898,-0.04009692321870647,1.2628561118212007,-0.0021945363074032287,-0.0012189319004942262,-0.0019229336809308542,1.729508454159645e-06,-8.939525115601518e-09,-6.1487490064134065e-06,8.02644554976327e-06,-6.425437417234873e-06,-6.071034192279071e-06,3.2030755275531952e-06,-4.835337430934665e-06,9.135637641134731e-07,-2.1810580406751018e-06,6.195955525984363e-07,5.2139285538176094e-06,-2.4331012360434556e-06,2.172018134344658e-06,1.9409887424236272e-07,-1.5629367206525246e-06,3.952560118181104e-06,1.6879296207920197e-06,-0.0013756729525212785,0.0003597460719872621,7.389271390001573e-05,4.278220041372197e-06,-8.801874799676585e-07,2.2945313189141198e-06,7.687589379643325e-06,2.4090941058555783e-07,4.693512340708545e-06,-2.8716670994431703e-06,7.602239029011427e-07,4.57864913314468e-06,-4.012951402676546e-06,2.659292758883765e-06,-2.3657506781956522e-06,2.326930305139108e-07,2.288143967698903e-06,1.8352610769989397e-07,-0.0021821392701128726,0.0016501308392036786,0.0002319929988473231,-7.708297646936979e-06,4.2388884124067334e-07,7.300183220029441e-06,-1.2311132945291153e-06,1.5007652971891008e-06,-1.911397449282093e-06,-1.6887275643348576e-06,1.0325423682469798e-06,-1.7208110816360755e-06,1.6427692819970946e-06,-4.963502195532311e-07,-1.463493851856703e-06,0.0011273176705784368,0.0005031042811484452,0.00136398977654309,-1.054496095180893e-06,-4.069521153090075e-07,3.530624413794828e-06,-1.9874592382257417e-06,4.980219436932082e-07,3.926450613702184e-06,-1.555693779770051e-07,-4.0026285648409304e-07,-2.496091223970487e-06,0.0021800502283092467,-4.1027505706483544e-05,-0.00025977631183675995,5.413374398275522e-07,-1.8860393252860715e-06,-2.0642860615247005e-06,-6.032437998071405e-06,-3.7506786446450202e-06,-3.0570277685104674e-06,0.00230038011634901,-0.0013258116186125964,-0.001076800968991884,4.467738779105569e-06,1.8500840852852477e-08,-2.728513575702817e-06,-0.001491776365130493,-0.00019142673965417666,-0.001712063843327532,0.023166132558923774,0.22654053856306355,0.054233033704626614,-1.4056305996310026e-06,-4.505518062949011e-06,8.875428948326713e-06,-1.6678091645239146e-06,4.120654348811715e-06,-3.558650357768367e-06,2.715366220519544e-07,-3.085648589265847e-06,-1.5216436366240205e-06,2.6665963202728016e-06,-1.1943668689507348e-06,-3.257383062792857e-06,-1.436662823463275e-06,-2.519234736236397e-06,5.212051203441759e-06,0.0002829545224696122,-0.0015914745471000897,0.001276857739781671,-3.994712402942413e-06,9.973237723257672e-08,-5.281968232614953e-06,-6.39858432699425e-06,-4.598978644405069e-06,-2.397361497857159e-06,2.894574201064981e-06,-3.1042751214948976e-06,9.755532214376916e-07,-8.965182597200916e-07,-5.539966944619144e-06,1.0373396403223767e-05,0.0008821304971688759,-0.0023361840210556237,0.0013510041064124438,-2.1408852102968584e-06,2.590054103603881e-06,-9.787131715049274e-08,-4.506683370715525e-06,3.58808570076458e-06,-1.5615934900754108e-06,-1.5234510124424727e-06,2.2106676879195958e-06,-2.1955589854724678e-06,0.0020733404207476836,-0.0015633349848932952,-0.0005537629403641418,2.221517481344401e-06,-4.7472993890042975e-07,-3.467441503046849e-06,2.953890092211725e-06,-2.9631202344568633e-06,-9.003850683086956e-07,-0.0006477808483486208,0.002387722633985743,-0.000893908589731968,9.695015676450258e-07,2.4143220587295733e-06,5.569082910938938e-07,-0.0006333920661852476,0.002386138442672411,-0.0010538372563726147,0.06762501356163768,-0.055779957915145485,0.18339365237466657,3.5398689426612007e-06,5.929967171025021e-06,-7.323785361564028e-06,5.696671933624539e-06,1.2021920190870522e-06,-4.566638059562769e-06,7.114942182952222e-07,2.9306985835913114e-06,1.2321083973226843e-07,-3.4191789374179993e-06,-1.4743529177696675e-06,1.0739735437081954e-06,0.0007309318827342547,0.0011543314909464488,-0.0024002698256901972,-1.2278085990743287e-06,2.292879080840278e-06,1.8427075464087783e-06,7.715791400806152e-07,2.923781226159432e-06,-1.918009354864164e-07,-3.761072799035592e-07,-1.8315974346148987e-06,8.170896559842045e-07,-0.0011083088243005806,-0.0005109080795493393,-0.001778351762351517,-1.268397817436994e-06,-2.869422520064484e-06,4.47464983859263e-06,-1.4451871628469448e-06,-7.0336063552800445e-06,1.0489810951325867e-05,-0.0004986878880074605,0.0018699018075256726,-0.001243410181567701,-2.904798013327048e-06,-9.242722691107062e-07,7.563542220451192e-07,-0.0011645153400829415,-0.0023421680182785227,0.004914792646724473,-0.0770970926241259,0.09358555739007744,0.1506238071588469,1.1403990530754748e-06,-1.8066423518238884e-07,-5.155274413170749e-06,7.505595876974164e-06,-6.239820346867807e-06,-5.012451980641267e-06,2.378409548893859e-06,-4.15663063190342e-06,1.931188294296976e-06,-0.0015490304811095078,0.0002658321944442631,0.0005344015204449139,4.000406345071837e-06,-2.4396547469427744e-06,2.8868325141328394e-06,7.723019161604006e-06,-9.543002756254955e-07,5.50777546561021e-06,-0.0022810312659357437,0.0010265834100970607,0.0012201056746417261,-6.328180260022076e-06,9.830882092003342e-07,5.243168083434585e-06,0.0013717566077939558,0.00040118871572131394,0.0007593701992452766,-0.3331846948479176,0.07828462258231952,-0.09942700542630781,-1.7010877090932464e-06,-5.107498317344383e-06,9.802674828800206e-06,-1.793013654190559e-06,4.448396733085615e-06,-3.838374220726387e-06,0.00017191169290448337,-0.0015607748034104443,0.0013072511557901758,-3.5576393867912948e-06,1.205589662075894e-06,-5.943401146242533e-06,0.0010232545353764818,-0.0015264096076280137,0.00031097311785669254,0.003818428732958201,-0.3021148844534677,0.27826458714245667,3.4612349872620296e-06,5.059291871032084e-06,-6.85764673719752e-06,0.0004472283534899323,0.0009606722177984158,-0.0021938275801053108,0.2227118331242988,-0.041414199516280246,-0.427998216564745,-0.0017827115181704878,-0.0009810391113714643,-0.0013751301184155317,3.3530539456094743e-10,-1.267107516134125e-09,3.5424868594091663e-09,-9.269174233716981e-09,6.211909125974913e-09,1.8694225223381267e-08,-1.5668769615118094e-09,-5.443157313766989e-09,1.9382297433701012e-09,7.528977163939743e-10,-3.489231681363947e-10,-5.942177860873699e-10,2.521168551705699e-10,-2.482169039752513e-09,1.0169900130363452e-09,3.7221557745714673e-09,4.519103147249126e-10,-6.153616394222183e-09,-2.6208881666670014e-07,3.2363108668301017e-07,8.853028527228829e-07,-1.3053731984236094e-08,1.468085886191517e-08,2.67574040702101e-09,-1.2399132762186404e-08,2.6129834906907234e-08,-4.589193073733372e-09,5.030792449289834e-09,-6.737831195757771e-10,-1.139358718482697e-08,9.090657851484885e-09,-1.0430405400496667e-08,-3.2312381381682798e-09,9.556279101374798e-10,-1.4112956359113582e-08,-1.7559440013137362e-09,-1.0554966943694677e-07,8.472840961948119e-08,6.707618800914916e-07,-5.920793300084881e-10,6.317021183921412e-09,-4.515344487199258e-09,-1.0403397032732187e-09,4.6777548501353294e-09,2.793485047447586e-09,5.3875810895887e-09,-9.553806995521441e-09,6.16488249338687e-11,1.1205740918507345e-09,-3.0064518374839366e-09,-2.149406375107077e-09,-6.270046819349673e-07,8.591597864029401e-07,2.7319253766838747e-07,7.367841892147453e-10,-8.127619688380605e-10,-2.4322656458353187e-09,1.2554612349724437e-09,-6.986096146022192e-10,-5.298948127507863e-09,-8.883514757140887e-10,1.3713256502567717e-09,1.92497813869541e-09,6.109926373263491e-07,-6.134963673682173e-07,-2.19901889726877e-06,-8.59090437677068e-11,2.727727321794049e-09,1.5455403901132314e-09,-4.587989155258043e-10,4.543848519666938e-09,3.6318935081602888e-09,9.931157869333407e-08,1.6370086224504893e-07,-1.7139793740024445e-07,-1.6298536131831298e-09,-3.107621264486493e-09,1.7619349555741959e-09,6.272077375645696e-07,-1.4934305236500493e-06,8.161688701095737e-08,0.0014251873838024417,-0.0003475318915831863,-0.0002986618388005599,8.981572541255645e-09,-8.24242643235329e-09,-5.347697302343635e-09,-2.177769994893275e-08,-4.471411074735698e-09,-1.102185170909209e-08,3.196145098582903e-09,-3.328611837549733e-09,9.920167465260477e-11,-2.916603930591677e-09,5.598290997443911e-09,1.700806856463899e-09,1.2247952417901442e-09,9.207376833186842e-09,-1.1061875720974612e-10,7.705945875488823e-09,-1.3326744689866766e-06,4.5281267530873637e-07,9.460806429939517e-09,-1.9548324903251313e-08,-1.235926946202559e-08,-2.023300943454487e-09,1.1819853429351213e-10,2.347467761842914e-09,4.008399404065166e-09,-4.8071673031113704e-09,5.258024571297426e-09,-2.531152024087824e-09,2.0556317759101717e-10,5.460032703741291e-09,3.248413199720282e-08,-1.2428470583972055e-06,4.973265498630156e-07,1.3772966100944473e-09,-1.679039837720886e-09,-5.6208374898947255e-09,-3.532569375908068e-10,4.49320892992322e-09,-4.023004866737789e-09,2.4897647554755764e-09,-6.972563665330611e-09,1.4318508462229929e-09,-4.386172993385562e-09,9.450812488268111e-08,-2.9119746058556273e-07,3.2442910302687977e-09,-1.7164794360174929e-09,2.71076100455403e-09,3.869332351053023e-09,-2.8262815698898436e-09,8.244557564429655e-09,-7.466140683233535e-07,1.2769634052966529e-06,6.884130348333226e-07,-5.781186834807883e-09,1.3431900591776014e-09,-1.158988738314548e-09,4.4268697267126067e-07,6.418105887673418e-07,-1.1605840534271994e-08,0.002243991927882317,-0.0013512933647788817,-0.0007399442444982368,7.47869199901885e-09,-2.6876261216557396e-09,-7.415847880221094e-09,1.8086730828315023e-09,-2.21500551234044e-09,1.869957688693802e-09,-5.0551482930205616e-09,4.740487065391097e-09,2.529989939770161e-09,1.3244196711559297e-09,5.703392466638313e-09,7.134483004378467e-10,1.1976747529294021e-06,6.724452275828116e-07,-1.9750031960584155e-06,-1.706123992084585e-09,1.0714512055365333e-09,1.7322588224955027e-09,1.1536912744580796e-09,-5.803629965495105e-09,9.335156536671718e-10,3.3869274052023e-09,3.725310136759585e-09,-3.1806275668788686e-09,1.1478765378023642e-06,-1.8491720131962237e-06,-2.448342869207365e-07,1.4555892879908328e-09,1.1272008326734806e-09,9.009405443904939e-10,2.096540011042869e-09,4.929134225784004e-09,3.0493807479103907e-10,3.5403362321374116e-07,1.0725951669121386e-06,-6.030272059875247e-07,-2.7203823915744607e-09,-1.6007014394525676e-09,6.038538558073014e-10,-2.0323566248523807e-06,-1.0315196283426035e-06,1.9963791862845706e-06,-0.001262611750774932,-0.0004985039885064849,-0.001038758596191436,6.431827292985304e-10,8.01776645076302e-10,-1.8358979475552317e-09,4.01805119037979e-09,-5.636735522784875e-10,-1.091026506638837e-08,-1.4864896119570759e-09,5.010678615080533e-09,2.9913278104531926e-09,-8.914047548245346e-07,7.491639685816348e-07,2.125422151831244e-06,2.3864257445160852e-09,-3.476058108020652e-09,3.869355669205987e-10,-2.8003198648818284e-09,-4.251604276972465e-11,2.241829218790903e-09,-1.2699135781835125e-07,-1.4534828456883465e-07,5.687925332268154e-07,1.3922722974513135e-09,-1.8484957869935315e-09,2.249672581902673e-09,-1.1546250032849759e-06,1.8434759076176109e-06,3.6491871665449496e-07,-0.00209357112083412,1.6082040030140487e-05,0.00022741811700865595,-1.044848033787682e-08,4.8604355817882805e-09,2.0099658812333665e-09,1.4404097192777243e-08,1.4222301530919523e-09,1.997789746133183e-09,-1.624145741663946e-07,-1.3197678533956184e-06,4.439180845070001e-07,3.730619438369054e-09,1.000368224368664e-08,-1.0545097711700535e-09,-2.0655193297153956e-07,-9.721679712354622e-07,4.288619043007688e-07,-0.002160518140144253,0.0014878048850711881,0.0007799403974199779,-4.8054420442866785e-09,-1.0987077359025932e-09,6.588769919848442e-09,1.3157504569205614e-06,4.324307644811313e-07,-1.552550905415187e-06,0.001288239756402156,0.00040452128344026814,0.0017618698414188225,-0.10976725109399144,-0.049411220583834764,-0.05431029781643068,7.936912238548643e-10,1.5463951119620845e-08,-1.715183034489698e-08,2.5652384383345606e-09,-2.3104739232948646e-09,-4.297581333986486e-09,-9.877259010693251e-09,4.281273752182457e-09,2.02888056355377e-09,3.2176217246160377e-10,-5.829375052113228e-09,3.88293127512318e-09,1.632506102522413e-09,-7.021617051683471e-09,3.4659249203289333e-09,-1.4427211768308634e-07,-4.4040851098891415e-07,5.927464088728573e-07,2.7196146723529324e-09,-1.4746666863324487e-08,2.8963745263288487e-08,1.476377124763964e-08,1.1640678178326258e-09,2.0490454055721585e-09,-5.537098078656211e-09,7.055122860921692e-09,1.5615911480582056e-09,5.292686497404553e-09,2.10616986628942e-08,-3.032190044882643e-08,1.7997889069365502e-07,7.950853991326931e-07,-4.783665676078019e-07,-4.0384739389415225e-10,2.9035708559721485e-09,1.1299216562399295e-09,2.990318714868323e-09,-1.3795187978060675e-09,2.410482639880751e-09,1.2688235739855003e-09,1.3063146710179385e-09,7.995742401512018e-10,-1.4116956256748914e-08,1.2714895571319836e-06,-2.8938643970716216e-07,-2.6879441519800373e-09,8.736734044556549e-10,2.895573822381259e-09,-4.902644373805387e-09,1.8920724431659153e-09,2.2539346500316526e-09,-3.5827465466597985e-08,2.9138664652938323e-07,-4.98477764412919e-08,1.6572216585131194e-09,-1.1167374386333861e-09,-4.141311626959521e-09,-1.4775128062693987e-07,-2.4147186500084877e-07,-8.535523500496911e-07,-0.0002243529575835778,0.001609002735242847,-0.0013226075354959362,2.054976439014311e-09,1.3870298271045911e-08,-3.098875166890336e-09,3.3977049194999775e-09,9.41613393506957e-09,-7.098447385445183e-10,7.862096876309899e-10,1.935568372246621e-10,-6.586309303502347e-09,-6.868411811522535e-10,-5.571941491533394e-09,1.412141091561292e-09,2.5951607415808375e-07,1.3070318125541977e-06,-4.0245478419298486e-07,-5.794252022628399e-10,4.0507176085613494e-09,3.0238498510692935e-09,4.006779248666437e-09,-2.2561461171521913e-09,7.528190432148918e-09,2.34003759425061e-09,5.274622585926814e-09,-2.0572385461825604e-10,2.2934017476772262e-07,1.055078685744358e-06,-4.4590484496453975e-07,-3.916342458665234e-09,1.078499317630488e-09,1.8554268677029029e-09,-6.621665132877652e-09,3.863550188110132e-09,-1.878617011952244e-09,1.3211224084846984e-07,4.393396458614307e-08,-1.5938459898348634e-06,2.0248846210879634e-09,-1.4842711226759064e-09,-4.320554858328052e-09,-4.277015400455664e-07,-1.4622944339128321e-06,-2.3818636943340188e-07,-0.0009867445093687402,0.0019110409507060683,-0.0008177748434059867,2.0689182311794951e-10,-2.640609425563767e-09,1.8641936605501286e-09,8.337856349793782e-09,-1.0069717143457169e-08,-2.8410666458311695e-09,5.070579386923235e-09,-9.56246298811081e-09,-6.333999991170458e-11,-6.788083571629411e-08,-2.2161294184518468e-07,9.420316249980631e-08,-3.043000650071459e-09,5.641202310835425e-09,1.6571860689262863e-09,3.762406428076126e-09,-4.589414074468445e-09,5.061625008018211e-09,7.251498853541594e-07,-1.181497590759667e-06,-6.824063472771202e-07,-4.843581286051446e-09,4.5689304683377285e-09,2.6704433109259185e-09,-2.549397379869589e-07,-1.0610622865874636e-06,5.040133867900698e-07,-0.0021709746887250973,0.001416244001873136,0.0008113056057798996,2.2463533116967582e-10,-6.021441845138753e-09,4.158278783805702e-09,-4.554082583263508e-09,6.2031915437632534e-09,2.087608218237502e-09,2.1087185386736707e-07,-4.29346688506603e-07,1.1568362384348219e-07,1.0073207268312956e-09,3.8826775128342206e-11,-6.737986266158735e-09,5.345066278472643e-09,-8.012628199827176e-08,1.608888462262259e-06,0.000583419066552946,-0.0023647409484855155,0.0008793738656882879,-4.851587465104501e-10,-6.7878962450862446e-09,4.953856491685116e-09,3.474851422713421e-07,5.609447921014685e-07,-4.3588791068249755e-07,0.0005758249109198924,-0.002186185544136324,0.0012273649822453817,-0.025183888319570722,-0.08234877742843552,0.03336588317238066,-8.701675296984845e-09,-1.3708021950192828e-08,1.8072822877135408e-08,-4.671115716448071e-09,-2.7204100812305843e-09,7.066488838525231e-09,7.261832219061727e-10,-6.778163391674141e-09,4.528832326516907e-09,5.2885230222843305e-09,6.471610053404575e-09,-8.67298467766009e-09,-2.2546551936564185e-07,-6.460575852212935e-07,3.4815114340058795e-07,-1.3005102550422976e-09,-3.2506228889173094e-09,2.0177567949808406e-09,-5.127248098313331e-09,9.339025776669563e-10,-6.963273534166259e-10,-3.108109408733739e-09,-7.497565346348267e-10,6.873571850585236e-10,-1.52109221995822e-06,-4.229087679254173e-07,1.3862966756830741e-06,1.429553170284592e-09,-7.029684612192e-10,-3.816171600945495e-09,2.5370740092123256e-09,-1.607276228776655e-09,-4.187653668275004e-09,-2.147507389485548e-07,-6.405542769538641e-07,3.761285319939245e-07,3.830732148157878e-09,4.502962898389473e-10,2.295231948945542e-09,4.763407285557353e-07,6.832356130373474e-07,-4.722053956462968e-07,-0.0006106519961763476,-0.001067904999340573,0.0022908349665586784,3.954978233799977e-09,1.3823692815440047e-09,-6.2621882054858524e-09,1.1190493670598656e-09,-1.378699463622235e-08,-9.340497836990425e-10,1.2549924641169774e-09,-2.7363545318515037e-09,-2.9150686474063714e-09,-3.5988292400659927e-07,1.3251137373289541e-06,-1.5511020706390766e-07,1.0706849851160882e-09,8.92087770321126e-09,2.6282652443310184e-10,-2.6931654684148043e-09,9.611382800756019e-10,5.199469771399734e-09,-5.925635797009166e-07,-1.0507133953929423e-06,1.5624996460225637e-07,1.3219818018050944e-09,5.160879612553515e-09,8.463395262392481e-10,2.073232200083819e-06,1.0230926744633252e-06,-2.076615227261658e-06,0.001314023668463894,0.00037822979281336606,0.0017749679393275874,8.593014286240042e-10,-6.830717075301251e-09,3.3624968087675455e-09,5.273104244918336e-09,2.0999908506569298e-08,-3.1045994580702896e-08,-8.88666080375855e-08,4.60897593930476e-07,7.415765753866765e-07,-4.855406632309212e-10,-5.582434389750368e-09,7.404508117758724e-10,4.0314111722505874e-07,1.5203553163922745e-06,9.062065148973675e-08,0.0005610756299156205,-0.0020584790562876505,0.0011284981749290943,5.112165413212466e-09,7.262929202500601e-09,-8.971457410300587e-09,-4.2621168891421313e-07,-7.033666082102707e-07,6.279955858667918e-07,0.0011530905294398265,0.0023447431884415196,-0.004918567485074754,0.10110442779958896,-0.0422361682938473,-0.1887500075385522,3.947383322988607e-10,-7.813723973404407e-10,4.068157172243403e-09,-8.614839286380516e-09,5.374271805358433e-09,1.8173810442667637e-08,-8.480112688447061e-10,-5.338031433543833e-09,2.9970395349493417e-10,3.8915409940809206e-07,-2.4416631126851496e-07,-8.032403711350639e-07,-1.2024953643940961e-08,1.4890893192121002e-08,1.882925731999663e-09,-1.1640128916301506e-08,2.578664229369032e-08,-5.270223993325551e-09,1.3706539991192868e-07,2.1649440610236118e-08,-7.639245576621795e-07,-6.947541613191999e-10,6.650386213946646e-09,-4.317796453712219e-09,4.725421555926146e-07,-7.585469868867829e-07,-2.359134179258371e-07,0.0014613381731211324,-0.000325193103208258,-0.00030662518125499174,9.357940826725932e-09,-7.929235740222751e-09,-5.414262427283489e-09,-2.1527923915742875e-08,-4.167543390248829e-09,-1.1289648299550592e-08,2.606453698705824e-10,1.4461607112726312e-06,-3.6333405379999906e-07,9.171057413492889e-09,-2.0229523365472568e-08,-1.2000295687708551e-08,-1.2775922622609848e-07,1.2819377179112447e-06,-5.830978275223053e-07,0.0022688079186991943,-0.001340428500800924,-0.0007650920512857048,7.033740367923258e-09,-2.535089582700323e-09,-7.661329987085352e-09,-9.719787221890153e-07,-5.578365124547791e-07,1.96329328074063e-06,-0.0012611514081130434,-0.00048179207461770463,-0.001068032725378974,0.1194195648638855,0.05077667389018409,0.048764209032092595,1.1409041489329752e-09,1.5607343376022875e-08,-1.7805468407842973e-08,3.0328513034305615e-09,-1.5861533753103174e-09,-4.949283941013682e-09,2.644832802498401e-07,2.971553962916604e-07,-5.416080850950342e-07,2.6875755232413923e-09,-1.4140090764946933e-08,2.9325579672945246e-08,-2.1109461758456183e-07,-6.563556955527933e-07,3.721803216866215e-07,-0.0002550734523710796,0.0015794385931748882,-0.0012915448494093824,1.4004926662813943e-09,1.407470806569222e-08,-2.5879202183998196e-09,-2.1233036268109018e-07,-1.3052273322381597e-06,5.844176232533416e-07,-0.0009331448499096764,0.0019030557596215255,-0.0008355644179837264,0.018162480520140696,0.06849111749698195,-0.02282918825225204,-8.252312999612599e-09,-1.4022751959608115e-08,1.788095299257164e-08,1.9068949153044912e-07,7.010577360022641e-07,-4.264306292522946e-07,-0.0005851468398374999,-0.0010731121564954605,0.0023198689022273034,-0.10596239707388652,0.05515321313604108,0.18754264890945122,-0.0013749937082359952,-0.0008496194092423634,-0.0011818035670915995],MIXI=[-1.2920877240014619,6.622519528666359,-0.13590898468396517];
+/* melangeur de couleurs : le meme calcul qu'OrcaSlicer 2.5 (FilamentMixerModel.hpp, polynome de degre 4 a 7 entrees,
+   MIT, (c) 2026 Justin Hayes ; coefficients repris tels quels). MIXP : puissances de chaque terme, dans l'ordre de
+   scikit-learn (degre 0 a 4, combinaisons avec remise des 7 entrees). */
+var MIXP=(function(){var out=[];function rec(d,start,v){if(!d){out.push(v.slice());return}for(var j=start;j<7;j++){v[j]++;rec(d-1,j,v);v[j]--}}
+ for(var d=0;d<=4;d++)rec(d,0,[0,0,0,0,0,0,0]);return out})();
+function mixF(x){return Math.fround(x)}
+/* filament_mixer::lerp : a et b en [r,g,b] (0-255), t = part de b (0 a 1) */
+function mixLerp(a,b,t){t=mixF(t);if(t<=0)return a.slice();if(t>=1)return b.slice();
+ var x=[a[0],a[1],a[2],b[0],b[1],b[2],t],f=new Array(MIXP.length),out=[0,0,0];
+ for(var i=0;i<MIXP.length;i++){var val=1,pw=MIXP[i];for(var j=0;j<7;j++){var e=pw[j];if(e){var p=1;for(var k=0;k<e;k++)p*=x[j];val*=p}}f[i]=val}
+ for(var c=0;c<3;c++){var s=MIXI[c];for(var i=0;i<MIXP.length;i++)s+=f[i]*MIXC[i*3+c];var v=Math.trunc(s);out[c]=v<0?0:v>255?255:v}
+ return out}
+function mixRgb(h){h=String(h||"").replace("#","");if(!/^[0-9a-fA-F]{6}/.test(h))return[128,128,128];return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function mixHexOf(c){return"#"+c.map(function(v){return("0"+v.toString(16)).slice(-2)}).join("").toUpperCase()}
+/* blend_color_multi : couleurs ajoutees une a une, chacune avec sa part du total */
+function mixHex(cols,w){if(!cols.length)return"#000000";if(cols.length==1)return mixHexOf(mixRgb(cols[0]));
+ var c=[128,128,128],acc=0;for(var i=0;i<cols.length&&i<w.length;i++){if(!(w[i]>0))continue;var ci=mixRgb(cols[i]);
+  if(!acc){c=ci;acc=w[i]}else{var nt=acc+w[i];c=mixLerp(c,ci,mixF(w[i])/mixF(nt));acc=nt}}
+ return acc?mixHexOf(c):"#000000"}
+/* distance de deux couleurs (Lab, comme le plugin) pour ranger les melanges conseilles */
+function mixLab(h){var c=mixRgb(h).map(function(v){v/=255;return v>0.04045?Math.pow((v+0.055)/1.055,2.4):v/12.92});
+ var x=(c[0]*0.4124+c[1]*0.3576+c[2]*0.1805)/0.95047,y=c[0]*0.2126+c[1]*0.7152+c[2]*0.0722,z=(c[0]*0.0193+c[1]*0.1192+c[2]*0.9505)/1.08883;
+ function f(t){return t>0.008856?Math.cbrt(t):7.787*t+16/116}return[116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))]}
+function mixDist(a,b){var p=mixLab(a),q=mixLab(b);return Math.sqrt(Math.pow(p[0]-q[0],2)+Math.pow(p[1]-q[1],2)+Math.pow(p[2]-q[2],2))}
+/* degrade : courbe « progression en Z -> part du premier filament », comme Orca (FilamentMixer.cpp) : points x,y
+   (y entre 0,1 et 0,9), tangentes PCHIP sauf celles donnees ; texte « x,y|x,y » ou « x,y,m_in,m_out » (4 decimales) */
+var MIX_LO=0.1,MIX_HI=0.9;
+function mixCurve(s){var pts=[];String(s||"").split("|").forEach(function(seg){if(!seg)return;var f=seg.split(",");if(f.length!=2&&f.length!=4)return;
+  var x=parseFloat(f[0]),y=parseFloat(f[1]);if(!isFinite(x)||!isFinite(y))return;
+  var tg=function(v){if(v==null||v===""||/^nan$/i.test(v))return NaN;var n=parseFloat(v);return isFinite(n)?n:NaN};
+  pts.push({x:Math.max(0,Math.min(1,x)),y:Math.max(MIX_LO,Math.min(MIX_HI,y)),mi:f.length==4?tg(f[2]):NaN,mo:f.length==4?tg(f[3]):NaN})});
+ if(pts.length<2)return[];return pts.sort(function(a,b){return a.x-b.x})}
+function mixCurveStr(pts){return pts.map(function(p){var hi=isFinite(p.mi),ho=isFinite(p.mo);
+  return p.x.toFixed(4)+","+p.y.toFixed(4)+(hi||ho?","+(hi?p.mi.toFixed(4):"")+","+(ho?p.mo.toFixed(4):""):"")}).join("|")}
+function mixLine(d){return[{x:0,y:d?MIX_LO:MIX_HI,mi:NaN,mo:NaN},{x:1,y:d?MIX_HI:MIX_LO,mi:NaN,mo:NaN}]}
+function mixTangents(p){var n=p.length,m=new Array(n).fill(0);if(n<2)return m;var d=[];
+ for(var i=0;i+1<n;i++)d.push((p[i+1].y-p[i].y)/Math.max(1e-12,p[i+1].x-p[i].x));
+ m[0]=d[0];m[n-1]=d[n-2];for(var i=1;i+1<n;i++)m[i]=0.5*(d[i-1]+d[i]);
+ for(var i=0;i+1<n;i++){if(d[i]==0){m[i]=0;m[i+1]=0;continue}var a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){var tau=3/Math.sqrt(s);m[i]=tau*a*d[i];m[i+1]=tau*b*d[i]}}return m}
+function mixAt(p,t){if(p.length<2)return 0.5;if(t<=p[0].x)return p[0].y;if(t>=p[p.length-1].x)return p[p.length-1].y;var md=mixTangents(p);
+ for(var i=1;i<p.length;i++){var x0=p[i-1].x,x1=p[i].x;if(t>x1)continue;var y0=p[i-1].y,y1=p[i].y,h=Math.max(1e-12,x1-x0),
+  ml=isFinite(p[i-1].mo)?p[i-1].mo:md[i-1],mr=isFinite(p[i].mi)?p[i].mi:md[i],u=(t-x0)/h,u2=u*u,u3=u2*u,
+  y=(2*u3-3*u2+1)*y0+(u3-2*u2+u)*h*ml+(-2*u3+3*u2)*y1+(u3-u2)*h*mr;return Math.max(MIX_LO,Math.min(MIX_HI,y))}return p[p.length-1].y}
+/* couleur d'un degrade a la hauteur t (0 = bas) : part y du premier filament (sample_gradient_ramp d'Orca) */
+function mixRampAt(c0,c1,p,t){var y=mixAt(p,t);return mixHex([c0,c1],[Math.round(y*10000),Math.round((1-y)*10000)])}
+/* fond CSS d'une pastille : la couleur melangee, ou le degrade de bas en haut */
+function mixBg(m,cols){if(!m||!cols||cols.length<2)return"#808080";
+ if(m.g&&cols.length==2){var p=mixCurve(m.cv);if(!p.length)p=mixLine(m.d);var st=[];for(var i=0;i<12;i++)st.push(mixRampAt(cols[0],cols[1],p,(i+0.5)/12)+" "+Math.round((i+0.5)/12*100)+"%");
+  return"linear-gradient(to top,"+st.join(",")+")"}
+ return mixHex(cols,m.r)}
+/* ---- lignes faites en melange (onglet et panneau) ----
+   Une couleur du modele faite en melange garde ses couleurs (src) et part a la fin de la liste (Orca range les
+   filaments melanges apres les vrais). mix = {c: lignes melangees (leur numero u), r: parts en % (somme 100),
+   g: degrade (2 filaments), d: sens (0 = du 1er vers le 2e), pp: un degrade par piece, cv: courbe ("" = droite)}. */
+var MIXU=0;
+function mixId(s){return s.u||(s.u=++MIXU)}
+function mixStart(f){for(var i=0;i<f.slots.length;i++)if(f.slots[i].mix)return i;return f.slots.length}
+function mixPhys(f){return f.slots.filter(function(s){return!s.mix})}
+/* lignes du melange de s (null s'il n'est plus valable : ligne disparue ou elle-meme melangee) */
+function mixRowsOf(f,s){if(!s||!s.mix)return null;var out=[],ok=true;s.mix.c.forEach(function(k){var r=null;
+  f.slots.forEach(function(x){if(!x.mix&&x.u==k)r=x});if(!r||out.indexOf(r)>=0)ok=false;else out.push(r)});
+ return ok&&out.length>=2&&out.length<=3?out:null}
+function mixUsers(f,s){if(!s||s.mix||!s.u)return[];return f.slots.filter(function(x){return x.mix&&x.mix.c.indexOf(s.u)>=0})}
+function isComp(f,s){return mixUsers(f,s).length>0}
+/* la ligne si (couleur du modele ou couleur en plus) devient un melange : free(si) libere sa place (case libre sur une
+   tete, sinon rien), puis elle va a la fin ; sa couleur choisie (pick) reste, c'est celle que le melange imite */
+function mixPut(f,si,res,free){var x=f.slots[si];if(!x)return;free(si);x.mix=res;f.slots.push(x)}
+/* melange defait : la ligne reprend sa place (home : celle de l'analyse) et son profil (base), comme une couleur separee */
+function mixOut(f,si,home,base){var x=f.slots[si];if(!x||!x.mix)return;f.slots.splice(si,1);delete x.mix;delete x.mixCol;delete x.mixBg;if(base!=null)x.base=base;
+ if(x.extra){f.slots.splice(mixStart(f),0,x);return}
+ var h=home==null?0:home;if(f.slots[h]&&f.slots[h].pad&&!isComp(f,f.slots[h]))f.slots[h]=x;
+ else f.slots.splice(Math.min(h,f.slots.filter(function(z){return!z.extra&&!z.mix}).length),0,x)}
+/* plan : numeros des filaments melanges parmi les vrais filaments (1 = le premier), parts, degrade */
+function mixPlanOf(f,s){var rows=mixRowsOf(f,s);if(!rows)return null;var ph=mixPhys(f),m=s.mix,g=!!m.g&&rows.length==2;
+ return{of:rows.map(function(r){return ph.indexOf(r)+1}),ratios:m.r.slice(0,rows.length),gradient:g,dir:m.d?1:0,curve:g?String(m.cv||""):"",per_part:g&&!!m.pp}}
+/* plan recu -> lignes : pm[i] = melange de la ligne i du plan (ou null). false si le plan ne va pas. */
+function mixLink(rows,pm){var ph=[],ok=true,seen=false;
+ rows.forEach(function(r,i){if(pm[i])seen=true;else{if(seen)ok=false;ph.push(r)}});
+ rows.forEach(function(r,i){var m=pm[i];if(!m)return;var of=m.of||[],c=[];if(of.length<2||of.length>3||!(r.src&&r.src.length)&&!r.extra)ok=false;
+  of.forEach(function(k){var x=ph[(k|0)-1];if(!x||c.indexOf(mixId(x))>=0)ok=false;else c.push(mixId(x))});
+  var rr=(m.ratios||[]).map(function(v){return Math.round(+v)||0});if(rr.length!=c.length||rr.some(function(v){return v<=0}))rr=mixEven(c.length);
+  var g=!!m.gradient&&c.length==2;r.mix={c:c,r:rr,g:g,d:m.dir?1:0,pp:g&&!!m.per_part,cv:g?String(m.curve||""):""}});
+ return ok}
+function mixEven(n){return n==3?[33,33,34]:[50,50]}
+/* nouvelle analyse du meme 3MF : chaque melange refait s'il retrouve sa couleur et ses filaments
+   (couleur du modele : par sa couleur ; case libre : par sa place ; couleur en plus : par son rang) */
+function mixDesc(f,x){if(x.pad)return{p:f.slots.indexOf(x)};if(x.extra)return{e:f.slots.filter(function(z){return z.extra}).indexOf(x)};return{m:x.src[0]}}
+function mixFind(f,d){if(d.p!=null){var s=f.slots[d.p];return s&&s.pad&&!s.mix?s:null}if(d.e!=null)return f.slots.filter(function(z){return z.extra})[d.e]||null;
+ for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(!s.pad&&!s.extra&&!s.mix&&s.src&&s.src.indexOf(d.m)>=0)return s}return null}
+function mixCarry(of,f,put){var todo=[],sameEx=of&&of.slots.filter(function(z){return z.extra}).length==f.slots.filter(function(z){return z.extra}).length;
+ (of&&of.slots||[]).forEach(function(os){var rows=mixRowsOf(of,os);if(!rows)return;var ds=rows.map(function(x){return mixDesc(of,x)}).concat([mixDesc(of,os)]);
+  if(!sameEx&&ds.some(function(d){return d.e!=null}))return;
+  var tg=os.extra?mixFind(f,mixDesc(of,os)):mixFind(f,{m:os.src[0]}),nr=rows.map(function(x){return mixFind(f,mixDesc(of,x))});
+  if(!tg||nr.some(function(x,i){return!x||x===tg||nr.indexOf(x)!=i}))return;
+  todo.push([tg,{c:nr.map(mixId),r:os.mix.r.slice(),g:!!os.mix.g,d:os.mix.d?1:0,pp:!!os.mix.pp,cv:os.mix.cv||""}])});
+ todo.forEach(function(x){if(x[0].mix||todo.some(function(y){return y[1].c.indexOf(mixId(x[0]))>=0}))return;var i=f.slots.indexOf(x[0]);if(i>=0)put(i,x[1])})}
+/* ---- fenetre « Melange » : les memes reglages que celle d'Orca (2 ou 3 filaments de la meme matiere, parts d'au
+   moins 10 %, degrade avec sens, courbe et option par piece, melanges conseilles), plus la couleur du modele
+   a imiter. o = {title, target: couleur du modele, list: [{k, n, color, name, type}] (les vrais filaments),
+   cur: melange actuel ou rien, purge: une seule buse, back: element a qui rendre la main, ok(res)} ---- */
+var mixW=null;
+function mixType(o,k){for(var i=0;i<o.list.length;i++)if(o.list[i].k==k)return o.list[i];return null}
+function mixCols(o,st){return st.c.map(function(k){var e=mixType(o,k);return e?e.color:"#808080"})}
+function mixMats(o,st){var ts=[];st.c.forEach(function(k){var e=mixType(o,k),t=e&&e.type&&e.type!="?"?e.type:null;if(t&&ts.indexOf(t)<0)ts.push(t)});return ts}
+/* melanges conseilles : paires (ou trios) de la meme matiere, a la part qui imite le mieux la couleur du modele */
+function mixRecos(o,n){o._rc=o._rc||{};if(o._rc[n])return o._rc[n];var by={},out=[];o.list.forEach(function(e){var t=e.type&&e.type!="?"?e.type:"?";(by[t]=by[t]||[]).push(e)});
+ function best(es){var cols=es.map(function(e){return e.color}),b=null,steps=[];
+  if(es.length==2)for(var a=10;a<=90;a+=5)steps.push([a,100-a]);
+  else for(var a=10;a<=80;a+=10)for(var c=10;a+c<=90;c+=10)steps.push([a,c,100-a-c]);
+  steps.forEach(function(r){var h=mixHex(cols,r),d=o.target?mixDist(h,o.target):0;if(!b||d<b.d)b={d:d,h:h,r:r}});return b}
+ Object.keys(by).forEach(function(t){var g=by[t].concat(t=="?"?[]:by["?"]||[]);if(t=="?")g=by[t];
+  for(var i=0;i<g.length;i++)for(var j=i+1;j<g.length;j++){if(n<3){var b=best([g[i],g[j]]);out.push({c:[g[i].k,g[j].k],r:b.r,h:b.h,d:b.d})}
+   else for(var k=j+1;k<g.length;k++){var b3=best([g[i],g[j],g[k]]);out.push({c:[g[i].k,g[j].k,g[k].k],r:b3.r,h:b3.h,d:b3.d})}}});
+ var seen={};out=out.filter(function(x){var key=x.c.slice().sort().join(",");if(seen[key])return false;seen[key]=1;return true});
+ return(o._rc[n]=out.sort(function(x,y){return x.d-y.d}).slice(0,60))}
+function mixDefault(o){var r=mixRecos(o,2)[0];if(r)return{c:r.c.slice(),r:r.r.slice(),g:false,d:0,pp:false,cv:""};
+ return{c:[o.list[0].k,o.list[1].k],r:[50,50],g:false,d:0,pp:false,cv:""}}
+function mixClose(back){if(!mixW)return;var o=mixW.o;mixW.el.remove();mixW=null;if(back&&o.back)try{o.back.focus({preventScroll:true})}catch(e){}}
+function mixLbl(o,k){var e=mixType(o,k);return e?e.n+" · "+e.name:"?"}
+function mixDot(c){return '<i class="mxdot" style="background:'+c+'"></i>'}
+function mixOpen(o){mixClose(false);if(!o.list||o.list.length<2)return;
+ var st=o.cur?JSON.parse(JSON.stringify(o.cur)):mixDefault(o);st.c=st.c.filter(function(k){return!!mixType(o,k)});
+ while(st.c.length<2){var f=o.list.filter(function(e){return st.c.indexOf(e.k)<0})[0];if(!f)break;st.c.push(f.k)}
+ if(st.r.length!=st.c.length)st.r=mixEven(st.c.length);if(st.c.length!=2)st.g=false;
+ var w=document.createElement("div");w.className="mixw";w.innerHTML='<div class="mixd" role="dialog" aria-modal="true"></div>';
+ document.body.appendChild(w);mixW={el:w,o:o,st:st};
+ w.addEventListener("mousedown",function(e){if(e.target===w)e.preventDefault()});
+ w.addEventListener("click",function(e){if(e.target===w)mixClose(true)});
+ mixDraw(true)}
+/* tout redessiner (changement de filaments, de mode) ; mixLive : seulement l'effet et les parts (pendant un glisse) */
+function mixDraw(first){if(!mixW)return;var o=mixW.o,st=mixW.st,d=mixW.el.querySelector(".mixd"),cols=mixCols(o,st),n=st.c.length,ts=mixMats(o,st);
+ var h='<div class="mxh"><b>'+esc(o.title)+'</b><button class="mxx" aria-label="'+esc(t("close"))+'">×</button></div>';
+ h+='<div class="mxtop"><div><span class="mxsw" style="background:'+esc(o.target||"#808080")+'"></span><small>'+esc(o.tlabel||t("mix_target"))+'</small></div><i class="ar">→</i>'
+  +'<div><span class="mxsw mxeff"></span><small>'+esc(t("mix_effect"))+'</small></div></div>';
+ h+='<div class="mxs"><div class="mxt">'+esc(t("mix_fils"))+'</div>';
+ st.c.forEach(function(k,i){h+='<div class="mxr">'+mixDot(cols[i])+'<div class="mxch" role="radiogroup" aria-label="'+esc(t("mix_fils")+" "+(i+1))+'">'
+   +o.list.map(function(e){var on=e.k==k,other=!on&&st.c.indexOf(e.k)>=0,lb=mixLbl(o,e.k)+(e.type&&e.type!="?"?" · "+e.type:"");
+    return '<button class="mxc'+(on?' on':'')+(other?' used':'')+'" data-mi="'+i+'" data-k="'+e.k+'" role="radio" aria-checked="'+on+'" title="'+esc(lb)+'" aria-label="'+esc(lb)+'"><i style="background:'+esc(e.color)+'"></i>'+e.n+'</button>'}).join("")
+   +'</div>'+(i==2?'<button class="mxrm" title="'+esc(t("mix_rm"))+'" aria-label="'+esc(t("mix_rm"))+'">−</button>':'')+'</div>'});
+ if(n<3&&o.list.length>=3)h+='<button class="mxadd">'+esc(t("mix_add"))+'</button>';
+ h+='</div>';
+ if(ts.length>1)h+='<div class="mxerr" role="alert">'+esc(t("mix_same",ts.join(" / ")))+'</div>';
+ if(!(st.g&&n==2)){h+='<div class="mxs"><div class="mxt">'+esc(t("mix_ratio"))+'</div>';
+  if(n==2)h+='<input type="range" class="mxrange" min="10" max="90" step="1" value="'+st.r[0]+'" aria-label="'+esc(t("mix_ratio"))+'">';
+  else h+='<svg class="mxtri" viewBox="0 0 220 190" aria-hidden="true"></svg>';
+  h+='<div class="mxpc">'+st.c.map(function(k,i){return '<label>'+mixDot(cols[i])+'<input type="number" min="10" max="'+(n==2?90:80)+'" step="1" data-pi="'+i+'" value="'+st.r[i]+'" aria-label="'+esc(mixLbl(o,k))+'"><span>%</span></label>'}).join("")+'</div></div>'}
+ if(n==2){h+='<div class="mxs"><label class="mxck"><input type="checkbox" class="mxg"'+(st.g?' checked':'')+'><span>'+esc(t("mix_grad"))+'</span></label>';
+  if(st.g){var a=o.list.filter(function(e){return e.k==st.c[0]})[0],b=o.list.filter(function(e){return e.k==st.c[1]})[0];
+   h+='<label class="mxdir"><span>'+esc(t("mix_dir"))+'</span><select class="mxd2">'+[[a,b],[b,a]].map(function(p,i){return '<option value="'+i+'"'+(st.d==i?' selected':'')+'>'+esc(p[0].n+" → "+p[1].n)+'</option>'}).join("")+'</select></label>'
+    +'<svg class="mxcv" viewBox="0 0 260 130"></svg><div class="mxcvn"><small>'+esc(t("mix_curve"))+'</small><button class="mxline">'+esc(t("mix_line"))+'</button></div>'
+    +'<label class="mxck"><input type="checkbox" class="mxpp"'+(st.pp?' checked':'')+'><span>'+esc(t("mix_per_part"))+'</span></label>'}
+  h+='</div>'}
+ var rc=mixRecos(o,n);if(rc.length)h+='<div class="mxs"><div class="mxt">'+esc(t("mix_recos"))+'</div><div class="mxrc">'
+  +rc.map(function(r,i){return '<button class="mxrb" data-ri="'+i+'" style="background:'+r.h+'" title="'+esc(r.c.map(function(k,j){return mixLbl(o,k)+" "+r.r[j]+" %"}).join(" + "))+'" aria-label="'+esc(r.c.map(function(k,j){return mixLbl(o,k)+" "+r.r[j]+" %"}).join(" + "))+'"></button>'}).join("")+'</div></div>';
+ h+='<p class="mxn">'+esc(t("mix_note"))+(o.purge?" "+esc(t("mix_purge")):"")+'</p>';
+ h+='<div class="mxf"><button class="mxcancel">'+esc(t("cancel"))+'</button><button class="mxok go"'+(ts.length>1?' disabled':'')+'>'+esc(t("mix_ok"))+'</button></div>';
+ var foc=document.activeElement,fk=foc&&d.contains(foc)?(foc.getAttribute("data-mi")!=null?'.mxc.on[data-mi="'+foc.getAttribute("data-mi")+'"]':foc.className?"."+String(foc.className).split(" ")[0]:null):null;
+ d.innerHTML=h;d.setAttribute("aria-label",o.title);mixW.rc=rc;mixBind(d);mixLive();
+ var tf=first?d.querySelector(".mxc.on"):fk&&d.querySelector(fk);if(tf)try{tf.focus({preventScroll:true})}catch(e){}}
+function mixLive(){if(!mixW)return;var o=mixW.o,st=mixW.st,d=mixW.el.querySelector(".mixd"),cols=mixCols(o,st),eff=d.querySelector(".mxeff");
+ if(eff)eff.style.background=mixBg(st,cols);
+ Array.prototype.forEach.call(d.querySelectorAll("input[data-pi]"),function(inp){var i=+inp.getAttribute("data-pi");if(document.activeElement!==inp)inp.value=st.r[i]});
+ var rg=d.querySelector(".mxrange");if(rg&&document.activeElement!==rg)rg.value=st.r[0];
+ var tri=d.querySelector(".mxtri");if(tri)mixTri(tri,cols,st);var cv=d.querySelector(".mxcv");if(cv)mixCurveDraw(cv,cols,st)}
+/* parts de 3 filaments : chacune au moins 10 %, somme 100 ; i a change : les deux autres se partagent le reste */
+function mixFix3(r,i){r[i]=Math.max(10,Math.min(80,Math.round(r[i])));var rest=100-r[i],o=[0,1,2].filter(function(j){return j!=i}),s=r[o[0]]+r[o[1]];
+ var a=s>0?Math.round(rest*r[o[0]]/s):Math.round(rest/2);a=Math.max(10,Math.min(rest-10,a));r[o[0]]=a;r[o[1]]=rest-a;return r}
+var MIX_V=[[110,14],[14,176],[206,176]];
+function mixTri(svg,cols,st){var w=st.r.map(function(v){return v/100}),px=0,py=0;MIX_V.forEach(function(v,i){px+=v[0]*w[i];py+=v[1]*w[i]});
+ svg.innerHTML='<polygon points="'+MIX_V.map(function(v){return v.join(",")}).join(" ")+'" fill="'+mixHex(cols,st.r)+'" stroke="var(--edge2)" stroke-width="2"/>'
+  +'<polygon points="'+MIX_V.map(function(v){return(v[0]*0.7+110*0.3).toFixed(1)+","+(v[1]*0.7+122*0.3).toFixed(1)}).join(" ")+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3"/>'
+  +MIX_V.map(function(v,i){return '<circle cx="'+v[0]+'" cy="'+v[1]+'" r="9" fill="'+cols[i]+'" stroke="#15171a" stroke-width="2"/>'}).join("")
+  +'<circle class="mxh3" cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="8" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="10.5" fill="none" stroke="#15171a" stroke-width="1.5"/>'}
+/* point du triangle -> parts (barycentriques), chacune au moins 10 % */
+function mixTriPick(svg,e){var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*220/r.width,y=(e.clientY-r.top)*190/r.height,A=MIX_V[0],B=MIX_V[1],C=MIX_V[2];
+ var den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]),w0=((B[1]-C[1])*(x-C[0])+(C[0]-B[0])*(y-C[1]))/den,w1=((C[1]-A[1])*(x-C[0])+(A[0]-C[0])*(y-C[1]))/den,w=[w0,w1,1-w0-w1];
+ for(var k=0;k<4;k++){var s=0;w=w.map(function(v){return Math.max(0.1,v)});w.forEach(function(v){s+=v});w=w.map(function(v){return v/s})}
+ var p=w.map(function(v){return Math.round(v*100)}),d=100-p[0]-p[1]-p[2];p[p.indexOf(Math.max.apply(null,p))]+=d;return p}
+/* editeur de courbe (comme celui d'Orca) : cliquer ajoute un point, glisser le deplace, clic droit le retire ; les deux
+   bouts restent a gauche et a droite */
+var MXC={x0:28,x1:250,y0:118,y1:10};
+function mixCurvePts(st){var p=mixCurve(st.cv);return p.length?p:mixLine(st.d)}
+function mixCX(x){return MXC.x0+x*(MXC.x1-MXC.x0)}function mixCY(y){return MXC.y0-y*(MXC.y0-MXC.y1)}
+function mixCurveDraw(svg,cols,st){var p=mixCurvePts(st),a="",b="";for(var i=0;i<=60;i++){var x=i/60,y=mixAt(p,x);a+=(i?"L":"M")+mixCX(x).toFixed(1)+" "+mixCY(y).toFixed(1);b+=(i?"L":"M")+mixCX(x).toFixed(1)+" "+mixCY(1-y).toFixed(1)}
+ var h='<rect x="'+MXC.x0+'" y="'+MXC.y1+'" width="'+(MXC.x1-MXC.x0)+'" height="'+(MXC.y0-MXC.y1)+'" fill="rgba(255,255,255,.03)" stroke="var(--edge2)"/>';
+ [MIX_LO,0.5,MIX_HI].forEach(function(y){h+='<line x1="'+MXC.x0+'" x2="'+MXC.x1+'" y1="'+mixCY(y)+'" y2="'+mixCY(y)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(MXC.x0-4)+'" y="'+(mixCY(y)+3)+'" text-anchor="end">'+Math.round(y*100)+'</text>'});
+ h+='<path d="'+b+'" fill="none" stroke="'+cols[1]+'" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/><path d="'+a+'" fill="none" stroke="'+cols[0]+'" stroke-width="3"/>';
+ p.forEach(function(q,i){h+='<circle class="mxa" data-ai="'+i+'" cx="'+mixCX(q.x).toFixed(1)+'" cy="'+mixCY(q.y).toFixed(1)+'" r="6" fill="'+cols[0]+'" stroke="#fff" stroke-width="2"/>'});
+ svg.innerHTML=h}
+function mixCurveXY(svg,e){var r=svg.getBoundingClientRect(),x=((e.clientX-r.left)*260/r.width-MXC.x0)/(MXC.x1-MXC.x0),y=(MXC.y0-(e.clientY-r.top)*130/r.height)/(MXC.y0-MXC.y1);
+ return{x:Math.max(0,Math.min(1,x)),y:Math.max(MIX_LO,Math.min(MIX_HI,y))}}
+function mixCurveSet(st,p){var l=mixLine(st.d);st.cv=p.length==2&&p.every(function(q,i){return Math.abs(q.x-l[i].x)<1e-9&&Math.abs(q.y-l[i].y)<1e-9&&!isFinite(q.mi)&&!isFinite(q.mo)})?"":mixCurveStr(p)}
+function mixBind(d){var o=mixW.o,st=mixW.st;
+ d.querySelector(".mxx").onclick=function(){mixClose(true)};d.querySelector(".mxcancel").onclick=function(){mixClose(true)};
+ d.querySelector(".mxok").onclick=function(){if(mixMats(o,st).length>1)return;var res={c:st.c.slice(),r:st.r.slice(),g:!!st.g&&st.c.length==2,d:st.d?1:0,pp:!!(st.g&&st.pp),cv:st.g?st.cv||"":""};
+  var cb=o.ok;mixClose(false);cb(res)};
+ Array.prototype.forEach.call(d.querySelectorAll("button.mxc"),function(b){b.onclick=function(){var i=+b.getAttribute("data-mi"),k=+b.getAttribute("data-k"),j=st.c.indexOf(k);if(j>=0&&j!=i)st.c[j]=st.c[i];st.c[i]=k;mixDraw();
+  var nb=d.querySelector('.mxc.on[data-mi="'+i+'"]');if(nb)nb.focus()}});
+ var add=d.querySelector(".mxadd");if(add)add.onclick=function(){var f=o.list.filter(function(e){return st.c.indexOf(e.k)<0})[0];if(!f)return;st.c.push(f.k);st.r=mixEven(3);st.g=false;mixDraw();var s=d.querySelector('.mxc.on[data-mi="2"]');if(s)s.focus()};
+ var rm=d.querySelector(".mxrm");if(rm)rm.onclick=function(){st.c.pop();st.r=[Math.round(st.r[0]*100/(st.r[0]+st.r[1]))||50];st.r[0]=Math.max(10,Math.min(90,st.r[0]));st.r.push(100-st.r[0]);mixDraw();var a2=d.querySelector(".mxadd");if(a2)a2.focus()};
+ var rg=d.querySelector(".mxrange");if(rg)rg.oninput=function(){st.r=[+rg.value,100-rg.value];mixLive()};
+ Array.prototype.forEach.call(d.querySelectorAll("input[data-pi]"),function(inp){inp.onchange=function(){var i=+inp.getAttribute("data-pi"),v=Math.round(+inp.value);if(!isFinite(v))v=st.r[i];
+  if(st.c.length==2){v=Math.max(10,Math.min(90,v));st.r[i]=v;st.r[1-i]=100-v}else{st.r[i]=v;mixFix3(st.r,i)}inp.value=st.r[i];mixLive()}});
+ var tri=d.querySelector(".mxtri");if(tri){tri.onpointerdown=function(e){e.preventDefault();try{tri.setPointerCapture(e.pointerId)}catch(x){}st.r=mixTriPick(tri,e);mixLive();
+  tri.onpointermove=function(ev){st.r=mixTriPick(tri,ev);mixLive()};tri.onpointerup=tri.onpointercancel=function(){tri.onpointermove=null}}}
+ var g=d.querySelector(".mxg");if(g)g.onchange=function(){st.g=g.checked;if(!st.g)st.pp=false;mixDraw()};
+ var pp=d.querySelector(".mxpp");if(pp)pp.onchange=function(){st.pp=pp.checked};
+ var dir=d.querySelector(".mxd2");if(dir)dir.onchange=function(){var nd=+dir.value;if(nd!=st.d){var p=mixCurvePts(st).map(function(q){return{x:q.x,y:1-q.y,mi:-q.mi,mo:-q.mo}});st.d=nd;mixCurveSet(st,p)}mixLive()};
+ var ln=d.querySelector(".mxline");if(ln)ln.onclick=function(){st.cv="";mixLive()};
+ var cv=d.querySelector(".mxcv");if(cv){cv.oncontextmenu=function(e){e.preventDefault();var a=e.target.closest&&e.target.closest(".mxa");if(!a)return;var i=+a.getAttribute("data-ai"),p=mixCurvePts(st);
+   if(i>0&&i<p.length-1){p.splice(i,1);mixCurveSet(st,p);mixLive()}};
+  cv.ondblclick=cv.oncontextmenu;
+  cv.onpointerdown=function(e){if(e.button)return;e.preventDefault();var p=mixCurvePts(st),a=e.target.closest&&e.target.closest(".mxa"),i,q=mixCurveXY(cv,e);
+   if(a)i=+a.getAttribute("data-ai");else{if(p.some(function(z){return Math.abs(z.x-q.x)<0.03}))return;var np={x:q.x,y:q.y,mi:NaN,mo:NaN};p.push(np);p.sort(function(u,v){return u.x-v.x});i=p.indexOf(np);mixCurveSet(st,p);mixLive()}
+   try{cv.setPointerCapture(e.pointerId)}catch(x){}
+   cv.onpointermove=function(ev){var p2=mixCurvePts(st),z=mixCurveXY(cv,ev),pt=p2[i];if(!pt)return;
+    if(i>0&&i<p2.length-1)pt.x=Math.max(p2[i-1].x+0.02,Math.min(p2[i+1].x-0.02,z.x));pt.y=z.y;pt.mi=NaN;pt.mo=NaN;mixCurveSet(st,p2);mixLive()};
+   cv.onpointerup=cv.onpointercancel=function(){cv.onpointermove=null}}}
+ Array.prototype.forEach.call(d.querySelectorAll(".mxrb"),function(b){b.onclick=function(){var r=mixW.rc[+b.getAttribute("data-ri")];if(!r)return;st.c=r.c.slice();st.r=r.r.slice();if(st.c.length!=2)st.g=false;mixDraw()}})}
+window.addEventListener("keydown",function(e){if(!mixW)return;
+ if(e.key=="Escape"){e.preventDefault();e.stopImmediatePropagation();mixClose(true);return}
+ if(e.key=="Tab"){var f=mixW.el.querySelectorAll("button:not([disabled]),select,input"),a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  else if(!mixW.el.contains(document.activeElement)){e.preventDefault();a.focus()}}},true);
+/* ---- melange : fin ---- */
 function view(v){document.body.setAttribute("data-v",v);if(v!="an")pvClose();renderHead()}
 function V(){return document.body.getAttribute("data-v")}
 function statics(){document.documentElement.lang=lang.replace("_","-");
@@ -13050,7 +14129,7 @@ function padBase(a,i){var k=a.profiles.filter(function(p){return p.group=="slot"
 function freeAt(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
  if(i<pos)f.slots[i]={n:i+1,src:[],base:padBase(a,i),pad:true};else f.slots.splice(i,1);
  var min=(pr.kind||"tools")=="tools"?(pr.heads||a.heads||1):1;
- while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}
+ while(mixStart(f)>min){var j=mixStart(f)-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j)||isComp(f,s))break;f.slots.splice(j,1)}
  f.slots.forEach(function(s,k){s.n=k+1})}
 /* la ligne from rejoint la ligne to (un seul filament) : le profil et la couleur de to restent */
 function mergeRows(a,f,from,to){var x=f.slots[from],y=f.slots[to];S.mgOpen=null;if(!isModel(x)||!isModel(y)||x===y)return;
@@ -13060,8 +14139,8 @@ function canSplit(a,f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.lengt
 function splitRow(a,f,si,k){var sl=f.slots[si],x=parts(f,sl)[k];S.mgOpen=null;if(!x||k<1)return;noOffer(a)[pairKey(sl,x)]=1;
  if(S.mgMem&&S.mgMem.tok==a.token)S.mgMem.groups=S.mgMem.groups.map(function(g){return g.filter(function(k){return k!=x.src[0]})}).filter(function(g){return g.length>1});
  sl.src=sl.src.filter(function(i){return x.src.indexOf(i)<0});
- var r=copyAtom(x),h=x.home,nx=f.slots.filter(function(s){return!s.extra}).length;
- if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r);
+ var r=copyAtom(x),h=x.home,nx=f.slots.filter(function(s){return!s.extra&&!s.mix}).length;
+ if(f.slots[h]&&f.slots[h].pad&&!isComp(f,f.slots[h]))f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r);
  f.slots.forEach(function(s,i){s.n=i+1})}
 /* couleurs pareilles : meme profil et couleur presque identique ; [fichier, ligne gardee, ligne a fusionner] */
 function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
@@ -13072,31 +14151,31 @@ function matOf(a,sl){var b=(a.profiles[sl.base]||{}).base;return b&&b!="?"?b:(sl
 function pairKey(x,y){return[x.src[0],y.src[0]].sort(function(u,v){return u-v}).join("|")}
 function noOffer(a){if(S.noTok!=a.token){S.noTok=a.token;S.noPairs={}}return S.noPairs}
 function twins(a){var out=[],skip=noOffer(a);if(a.one_color)return out;
- a.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModel(s))rows.push(i)});
+ a.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModel(s)&&!s.mix)rows.push(i)});
   rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
-   if(matOf(a,x)==matOf(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
+   if(!isComp(f,y)&&matOf(a,x)==matOf(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
 /* « Fusionner avec », au bout de la liste des profils d'une couleur du modele : les autres couleurs du fichier */
 var MERGE_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v3.2c0 1.7 1.2 3 2.9 3.4L8 9.1l2.1-.5C11.8 8.2 13 6.9 13 5.2V2M8 9.1V14M5.6 11.7 8 14l2.4-2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* bouton « Fusionner » d'une couleur du modele (au moins deux couleurs, pas « Tout en une couleur ») et, ouvert,
    le choix de la couleur qui la prend sur son filament */
-function canMerge(a,f,sl){return!a.one_color&&isModel(sl)&&f.slots.filter(isModel).length>1}
+function canMerge(a,f,sl){return!a.one_color&&isModel(sl)&&!sl.mix&&!isComp(f,sl)&&f.slots.filter(function(y){return isModel(y)&&!y.mix}).length>1}
 function mgChooser(a,f,fi,si){var sl=f.slots[si],h='<div class="mgc" role="group" aria-label="'+esc(t("grp_merge"))+'"><span class="lb">'+esc(t("grp_merge"))+'</span>';
- f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))h+='<button class="mgt" data-mf="'+fi+'" data-ms="'+si+'" data-mt="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc(y.n+" · "+cap1(rowName(f,y)))+'</span></button>'});
+ f.slots.forEach(function(y,j){if(y!==sl&&isModel(y)&&!y.mix)h+='<button class="mgt" data-mf="'+fi+'" data-ms="'+si+'" data-mt="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc(y.n+" · "+cap1(rowName(f,y)))+'</span></button>'});
  return h+'<button class="mgx">'+esc(t("cancel"))+'</button></div>'}
-function mergeOpts(a,f,sl){if(a.one_color||!isModel(sl))return"";var o="";
- f.slots.forEach(function(y,j){if(y!==sl&&isModel(y))o+='<option value="m'+j+'">'+esc(y.n+" · "+cap1(rowName(f,y)))+'</option>'});
+function mergeOpts(a,f,sl){if(a.one_color||!isModel(sl)||sl.mix||isComp(f,sl))return"";var o="";
+ f.slots.forEach(function(y,j){if(y!==sl&&isModel(y)&&!y.mix)o+='<option value="m'+j+'">'+esc(y.n+" · "+cap1(rowName(f,y)))+'</option>'});
  return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
 /* plaques : la vignette repeinte avec tes couleurs (0.9.0 ; plus grande, en grand au clic), sinon celle du 3MF, sinon les couleurs */
 function renderPlates(a){var npv=a.plates.filter(pvHas).length,np=a.plates.length;$("plates").className="plates"+(npv?(np==1?" pv1":np==2?" pv2":" pvn"):"");
  $("plates").innerHTML=a.plates.map(function(p){var img=pvHas(p)?'<button class="pvb" data-pv="'+p.index+'" title="'+esc(t("pv_zoom"))+'" aria-label="'+esc(t("pv_zoom")+" : "+pvName(p))+'"><img class="pvi" data-pv="'+p.index+'" src="'+esc(pvSrc(p))+'" alt=""></button>':p.thumb?'<img src="'+p.thumb+'" alt="">':'';
   return '<div class="plate"><div class="pv">'+(img||pvDots(a,p,20))+'</div><div class="pl"><span class="num gr">'+p.id+'</span><span>'+esc(/^(plaque|plate)\s*\d+$/i.test(p.name||"")?"":p.name||"")+'</span><span class="ds"'+(img?' data-pv="'+p.index+'">'+pvDots(a,p,10):'>')+'</span></div></div>'}).join("");}
-function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null)S.onePer=!!a.one_per_plate;var h="";a.files.forEach(initAtoms);
+function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null)S.onePer=!!a.one_per_plate;var h="";a.files.forEach(initAtoms);mixRefresh(a);
  a.files.forEach(function(f,fi){
   h+='<div class="grp"'+(fi?' style="margin-top:18px"':'')+'>'+(a.files.length>1?'<h3>'+esc(t("file_n",fi+1))+esc(f.name)+' <span>'+esc(colors(f.colors))+' → '+esc(t("n_filaments",f.slots.length))+'</span></h3>':'');
   h+='<div class="th"><span></span><span>'+esc(t("th_color"))+'</span><span>'+esc(t("th_plates"))+'</span><span>'+esc(t("th_profile"))+'</span></div>';
   var pads=[],nex=0,maxF=a.max_filaments||16;
   /* une ligne par filament du projet : couleur du modele, case libre de la U1 (pad) ou couleur en plus (extra) */
-  f.slots.forEach(function(sl,si){var p=a.profiles[sl.base]||{},free=sl.pad||sl.extra,ps=parts(f,sl),wt=[];
+  f.slots.forEach(function(sl,si){if(sl.mix){h+=mixRowHtml(a,f,fi,sl,si);return}var p=a.profiles[sl.base]||{},free=sl.pad||sl.extra,ps=parts(f,sl),wt=[];
    /* matiere de chaque couleur de la ligne (plusieurs si elle est fusionnee) */
    (ps.length?ps:free?[]:[sl]).forEach(function(x){var ft=x.ftype;if(ft&&ft!="?"&&p.base&&p.base!="?"&&p.base!=ft&&wt.indexOf(ft)<0)wt.push(ft)});
    var warn=wt.map(function(ft){return '<div class="warn"><i class="mk"></i>'+esc(t("warn_material",ft,p.base))+'</div>'}).join("");
@@ -13105,11 +14184,13 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
    var col=slotCol(a,sl),extra=[];if(sl.pad)pads.push(sl.n);if(sl.extra)nex++;
    if(!free){if(sl.mixed)extra.push(esc(t("mixed")));if(sl.same>1&&!sl.merged)extra.push(esc(t("same_n",sl.same)));if(sl.mem!=null&&sl.base==sl.mem)extra.push(esc(t("mem_used")))}
    if(sl.pick)extra.push('<span class="changed">'+esc(t("color_changed"))+'</span> (<a class="reset" data-rf="'+fi+'" data-rs="'+si+'">'+esc(t(free?"color_reset_prof":"color_reset"))+'</a>)');
+   var us=mixUsers(f,sl);if(us.length)extra.push(esc(t("mix_used",us.map(function(x){return x.n}).join(", "))));
    var nm=free?t(sl.pad?"pad_name":"extra_name"):sl.merged?t("all_colors",sl.merged):sl.name,sub=free?t(sl.pad?"pad_sub":"extra_sub"):sl.merged?t("all_colors_sub"):[sl.type,sl.preset].filter(Boolean).join(", ");
    h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'" value="'+esc(String(col).slice(0,7))+'" title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
     +'<span class="pl">'+(free?'—':esc(platesOf(ps,sl).join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+mergeOpts(a,f,sl)+'</select>'
     +(canMerge(a,f,sl)?'<button class="mgb'+(S.mgOpen==fi+":"+si?' on':'')+'" data-mf="'+fi+'" data-ms="'+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+'" aria-expanded="'+(S.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'<span>'+esc(t("merge_btn"))+'</span></button>':'')
-    +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
+    +(canMix(a,f,sl)?'<button class="mxb" data-xf="'+fi+'" data-xs="'+si+'" title="'+esc(t("mix_btn_t"))+'" aria-label="'+esc(t("mix_btn_t"))+'">'+MIX_ICON+'<span>'+esc(t("mix_btn"))+'</span></button>':'')
+    +(sl.extra&&!us.length?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
     +(S.mgOpen==fi+":"+si&&canMerge(a,f,sl)?mgChooser(a,f,fi,si):'')+warn+'</div></div>'});
   var pk=a.printer&&a.printer.kind&&a.printer.kind!="tools"?"pads_box_":"pads_";   /* tetes de la U1, ou emplacements de ta boite */
   if(pads.length)h+='<div class="muted small" style="margin-top:6px">'+esc(pads.length>1?t(pk+"many",pads.slice(0,-1).join(", "),pads[pads.length-1]):t(pk+"one",pads[0]))+'</div>';
@@ -13121,7 +14202,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  /* left column: the U1 burps, the plates, what to know, one file per plate */
  var ncol=a.filaments.length;$("miniSay").textContent=t("u1_burp",colors(ncol));
  renderPlates(a);
- var nn="",maxf=0;a.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra}).length)});
+ var nn="",maxf=0;a.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra&&!s.mix}).length)});
  capNotes(a,maxf,a.plates.length>1&&!S.onePer).forEach(function(n){nn+='<div><i class="mk'+(n[0]?" "+n[0]:"")+'"></i><span>'+esc(n[1])+'</span></div>'});
  twins(a).slice(0,3).forEach(function(w){var f=a.files[w[0]];
   nn+='<div><i class="mk teal"></i><span>'+esc((a.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",f.slots[w[1]].n,f.slots[w[2]].n))+' <button class="mrg" data-mf="'+w[0]+'" data-mi="'+w[1]+'" data-mj="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
@@ -13151,11 +14232,54 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  if(S.mgFocus){S.mgFocus=false;var c=document.querySelector(".mgc button");if(c)c.focus()}
  each("input.pick",function(inp){inp.onchange=function(){var sl=a.files[+inp.getAttribute("data-cf")].slots[+inp.getAttribute("data-cs")],v=inp.value.toUpperCase(),was=sl.pick;delete sl.pick;if(v!=String(slotCol(a,sl)).slice(0,7).toUpperCase())sl.pick=v;else if(!was)return;renderAnalysis(a)}});
  each("button.addc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(f.slots.length>=(a.max_filaments||16))return;
-  f.slots.push({n:f.slots.length+1,src:[],extra:true,base:nextBase(a,f),pick:null});renderAnalysis(a)}});
+  f.slots.splice(mixStart(f),0,{n:0,src:[],extra:true,base:nextBase(a,f),pick:null});f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
+ /* « Melange » : la fenetre de melange ; une ligne en melange : la pastille ou « modifier » la rouvre, « defaire » */
+ each("button.mxb,button.mixsw,a.mxe",function(b){b.onclick=function(){mixFor(a,+b.getAttribute("data-xf"),+b.getAttribute("data-xs"),b)}});
+ each("a.mxu",function(x){x.onclick=function(){var fi=+x.getAttribute("data-xf"),f=a.files[fi],si=+x.getAttribute("data-xs"),sl=f.slots[si],at=sl&&atomOf(f,sl);
+  mixOut(f,si,at?at.home:0,at?at.base:null);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a);var nb=document.querySelector('button.mxb[data-xf="'+fi+'"][data-xs="'+f.slots.indexOf(sl)+'"]');if(nb)nb.focus()}});
  each("button.rmc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-rf")];f.slots.splice(+b.getAttribute("data-rs"),1);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
  each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});pvRefresh();planSync(a)}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
-function slotCol(a,sl){return sl.pick||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
+function slotCol(a,sl){if(sl.mix)return sl.mixCol||"#808080";return sl.pick||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
+/* ---- melange (0.10.0) dans l'onglet : bouton « Melange » d'une couleur du modele, ligne faite en melange ---- */
+var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+/* couleur, fond et profil de chaque ligne en melange (ceux de son premier filament, comme Orca) */
+function mixRefresh(a){a.files.forEach(function(f){f.slots.forEach(function(sl){if(!sl.mix)return;var rows=mixRowsOf(f,sl);sl.mixBad=!rows;
+ if(!rows){sl.mixCol=sl.mixBg="#808080";return}sl.base=rows[0].base;var cols=rows.map(function(r){return String(slotCol(a,r)).slice(0,7)});
+ sl.mixCol=mixHex(cols,sl.mix.r);sl.mixBg=mixBg(sl.mix,cols)})})}
+/* une couleur du modele peut etre faite en melange s'il reste au moins deux vrais filaments, et de la place */
+function canMix(a,f,sl){if(a.one_color||!(isModel(sl)||sl.extra)||sl.mix||isComp(f,sl))return false;var si=f.slots.indexOf(sl),pr=a.printer||{},pos=pr.positions||pr.heads||4;
+ return mixPhys(f).length-1>=2&&f.slots.length+(si<pos?1:0)<=(a.max_filaments||16)}
+function atomOf(f,sl){var k=sl.src&&sl.src[0],r=null;(f.atoms||[]).forEach(function(x){if(x.src.indexOf(k)>=0)r=x});return r}
+function mixNameOf(a,f,s){return cap1(s.pad?t("pad_name"):s.extra?t("extra_name"):rowName(f,s))}
+function mixSum(f,sl){var rows=mixRowsOf(f,sl);if(!rows)return"";var m=sl.mix,ns=rows.map(function(r){return r.n});
+ return t("mix_of",m.g&&rows.length==2?(m.d?ns.slice().reverse():ns).join(" → ")+", "+t("mix_grad_s"):ns.join(" + ")+", "+m.r.join(" % / ")+" %")}
+function mixRowHtml(a,f,fi,sl,si){var p=a.profiles[sl.base]||{},rows=mixRowsOf(f,sl),ps=parts(f,sl),wt=[],warn="";
+ (ps.length?ps:[sl]).forEach(function(x){var ft=x.ftype;if(ft&&ft!="?"&&p.base&&p.base!="?"&&p.base!=ft&&wt.indexOf(ft)<0)wt.push(ft)});
+ warn=wt.map(function(ft){return '<div class="warn"><i class="mk"></i>'+esc(t("warn_material",ft,p.base))+'</div>'}).join("");
+ var ts=[];(rows||[]).forEach(function(r){var m=matOf(a,r);if(m&&m!="?"&&ts.indexOf(m)<0)ts.push(m)});
+ if(!rows)warn+='<div class="warn"><i class="mk coral"></i>'+esc(t("mix_bad"))+'</div>';else if(ts.length>1)warn+='<div class="warn"><i class="mk coral"></i>'+esc(t("mix_same",ts.join(" / ")))+'</div>';
+ var at='data-xf="'+fi+'" data-xs="'+si+'"';
+ var nm=sl.extra?t("extra_name"):rowName(f,sl);
+ return '<div class="tr mxrow'+(sl.extra?' ex':'')+'"><span class="num">'+sl.n+'</span><div class="cn"><button class="mixsw" '+at+' style="background:'+esc(sl.mixBg||"#808080")+'" title="'+esc(t("mix_edit"))+'" aria-label="'+esc(t("mix_title",mixNameOf(a,f,sl))+" : "+t("mix_edit"))+'"></button>'
+  +'<div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(mixSum(f,sl))+'</span></div>'
+  +ps.slice(1).map(function(x){return '<div class="sub mg">+ '+dot(x.color)+esc(x.name)+'</div>'}).join("")
+  +'<div class="sub"><a class="mxe" '+at+'>'+esc(t("mix_edit"))+'</a> · <a class="mxu" '+at+'>'+esc(t("mix_undo"))+'</a></div></div></div>'
+  +'<span class="pl">'+esc(sl.extra?"—":platesOf(ps,sl).join(", "))+'</span><div><div class="prof mxp"><span class="sub">'+esc(rows?t("mix_prof",rows[0].n)+" · "+(p.name||p.type||"?"):"—")+'</span>'
+  +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'+warn+'</div></div>'}
+/* fenetre de melange pour la ligne si (nouveau melange, ou celui de la ligne) */
+/* place liberee par une ligne qui devient un melange : case libre sur une tete, rien pour une couleur en plus */
+function mixFree(a,f){return function(i){if(f.slots[i]&&f.slots[i].extra)f.slots.splice(i,1);else freeAt(a,f,i)}}
+function mixFor(a,fi,si,back){var f=a.files[fi],sl=f&&f.slots[si];if(!sl||!(isModel(sl)||sl.extra))return;mixRefresh(a);
+ var list=[];f.slots.forEach(function(s,i){if(s.mix||s===sl)return;list.push({k:mixId(s),n:s.n,color:String(slotCol(a,s)).slice(0,7),name:mixNameOf(a,f,s),type:matOf(a,s)})});
+ if(list.length<2)return;var pr=a.printer||{};
+ var tg=sl.extra?sl.pick||(a.profiles[sl.base]||{}).fill:sl.pick||sl.color;
+ mixOpen({title:t("mix_title",mixNameOf(a,f,sl)),target:String(tg||"#808080").slice(0,7),tlabel:sl.extra?t("mix_want"):null,list:list,cur:sl.mix&&mixRowsOf(f,sl)?sl.mix:null,purge:(pr.kind||"tools")!="tools",back:back,
+  ok:function(res){if(sl.mix)sl.mix=res;else mixPut(f,f.slots.indexOf(sl),res,mixFree(a,f));f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a);
+   var e=document.querySelector('button.mixsw[data-xf="'+fi+'"][data-xs="'+f.slots.indexOf(sl)+'"]');if(e)e.focus()}})}
+/* nouvelle analyse du meme 3MF : les melanges refaits (fichier par fichier) */
+function carryMixes(old,a){if(!old||old.files.length!=a.files.length)return;
+ a.files.forEach(function(f,fi){mixCarry(old.files[fi],f,function(i,res){mixPut(f,i,res,mixFree(a,f))});f.slots.forEach(function(s,k){s.n=k+1})})}
 /* ---- apercu des couleurs dans l'onglet (0.9.0) : vignettes des plaques repeintes avec tes couleurs, en grand au clic ---- */
 function plateOf(i){var a=S.an;if(!a)return null;for(var k=0;k<a.plates.length;k++)if(a.plates[k].index==i)return a.plates[k];return null}
 /* couleur de chaque filament du modele sur la plaque p avec tes choix : couleur choisie, fusion (la couleur de sa ligne), « Tout en une couleur » */
@@ -13199,17 +14323,19 @@ function oneColOk(a){return!!(a.one_color||(a.printer&&a.printer.kind=="single"&
    garde celle qu'elle montre (sa premiere couleur), pas celle de la bobine */
 function sendCol(a,sl,f){if(sl.pick)return sl.pick;if(f&&parts(f,sl).length>1)return sl.known===false?null:String(sl.color||"#808080").slice(0,7);if(!(sl.pad||sl.extra||sl.merged))return null;var p=a.profiles[sl.base]||{};return p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
 /* plan envoye au plugin : a la conversion, et a chaque changement (le panneau de Preparer montre et convertit le meme) */
-function planOf(a){return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(sl){return{src:sl.src,base:sl.base,color:sendCol(a,sl,f),extra:!!sl.extra}})}})}
+function planOf(a){mixRefresh(a);return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(sl){var mx=sl.mix&&mixPlanOf(f,sl);
+ return mx?{src:sl.src,base:sl.base,color:null,extra:!!sl.extra,mix:mx}:{src:sl.src,base:sl.base,color:sl.mix?null:sendCol(a,sl,f),extra:!!sl.extra}})}})}
 var lastPlan="";
 /* plan venu du panneau de Preparer : profils, couleurs choisies, couleurs en plus, fusions. false s'il ne va pas avec cette analyse. */
 function applyPlan(a,files){if(!files||files.length!=a.files.length)return false;
- var next=files.map(function(pf,fi){var f=a.files[fi],used=[],ok=true;initAtoms(f);
-  var rows=(pf.slots||[]).map(function(ps,i){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null,p=a.profiles[ps.base]||{},o;
+ var next=files.map(function(pf,fi){var f=a.files[fi],used=[],ok=true,pm=[];initAtoms(f);
+  var rows=(pf.slots||[]).map(function(ps,i){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null,p=a.profiles[ps.base]||{},o;pm.push(ps.mix&&(src.length||ps.extra)?ps.mix:null);
    if(src.length){var pt=partsOf(f,src);if(!pt||pt.some(function(x){return used.indexOf(x)>=0})){ok=false;return null}used=used.concat(pt);
-    var hd=pt[0];o=rowOfAtom(f,hd)||copyAtom(hd);o.src=src.slice();o.base=+ps.base;
-    if(c&&!(pt.length>1&&c==String(hd.color||"").slice(0,7).toUpperCase()))o.pick=c;else delete o.pick;return o}
+    var hd=pt[0];o=rowOfAtom(f,hd)||copyAtom(hd);o.src=src.slice();o.base=+ps.base;delete o.mix;
+    if(c&&!ps.mix&&!(pt.length>1&&c==String(hd.color||"").slice(0,7).toUpperCase()))o.pick=c;else if(!ps.mix)delete o.pick;return o}
    var pc=p.group!="slot"&&p.color?String(p.color).slice(0,7).toUpperCase():null;o={n:i+1,src:[],base:+ps.base,pick:c&&c!=pc?c:null};
    if(ps.extra)o.extra=true;else{o.pad=true;if(!o.pick)delete o.pick}return o});
+  if(ok&&rows.every(function(r){return!!r})&&!mixLink(rows,pm))ok=false;
   return ok&&used.length==f.atoms.length?rows:null});
  if(next.some(function(x){return!x}))return false;
  a.files.forEach(function(f,fi){f.slots=next[fi];f.slots.forEach(function(s,i){s.n=i+1})});
@@ -13228,7 +14354,7 @@ function carryExtras(old,a){var ex=[];
 function keepBases(old,a){carryMerges(old,a,false);
  if(old.files.length==a.files.length)a.files.forEach(function(f,fi){var of=old.files[fi],by={};of.slots.forEach(function(s){if(isModel(s))by[s.src[0]]=s});
   f.slots.forEach(function(sl,si){var o=isModel(sl)?by[sl.src[0]]:sl.pad&&of.slots[si]&&of.slots[si].pad?of.slots[si]:null;if(!o)return;
-   sl.base=o.base;if(o.pick)sl.pick=o.pick;else delete sl.pick})});carryExtras(old,a)}
+   sl.base=o.base;if(o.pick)sl.pick=o.pick;else delete sl.pick})});carryExtras(old,a);carryMixes(old,a)}
 /* nouvelle analyse du meme 3MF : les couleurs fusionnees le restent (fichier par fichier, sinon dans chaque fichier
    ou elles sont ; keep : profil et couleur choisie de la ligne fusionnee repris, retrouves par le nom du profil) */
 function carryMerges(old,a,keep){var same=old.files.length==a.files.length;
@@ -13295,7 +14421,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   if(S.skip>0){S.skip--;return}
   S.runTok=null;
   /* nouveau plan du meme fichier : fusions et couleurs en plus reportees (kept : tes autres choix y sont deja) */
-  if(S.an&&S.an.token==m.token){carryMerges(S.an,m,!!m.kept);if(!m.kept)carryExtras(S.an,m)}
+  if(S.an&&S.an.token==m.token){carryMerges(S.an,m,!!m.kept);if(!m.kept)carryExtras(S.an,m);carryMixes(S.an,m)}
   S.busy=false;S.copied=false;S.res=null;status();renderAnalysis(m,!m.kept);view("an");burpDots(U.mini,modelCols(m));
   if(U.on){u1Set(U.mini,"idle full");eatBurp(m)}else u1Flash(U.mini,"burp",1800)}
  else if(m.command=="plan"){if(S.an&&m.token==S.an.token&&!S.conv&&applyPlan(S.an,m.files)){S.mgOpen=null;lastPlan=S.an.token+"|"+JSON.stringify(planOf(S.an));renderAnalysis(S.an)}}
@@ -13411,6 +14537,7 @@ body[data-v=drag] .zone{border-color:var(--teal);color:var(--fg);background:var(
 .pick:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--teal)}
 .pick::-webkit-color-swatch-wrapper{padding:0}.pick::-webkit-color-swatch{border:none;border-radius:50%}
 __PALCSS__
+__MIXCSS__
 .map button.rmc,.map button.rst{width:26px;height:26px;padding:0;flex:none;border-radius:6px;font-size:16px;font-weight:500;color:var(--muted)}
 .map button.rmc:hover{color:var(--coral);border-color:var(--coral)}.map button.rst{border-color:transparent;font-size:15px}.map button.rst:hover{color:var(--fg);border-color:var(--edge2)}
 .map button.padg{height:auto;font-weight:400;justify-content:flex-start;text-align:left;background:var(--card);border-color:var(--edge);padding:6px 9px 6px 8px}
@@ -13426,6 +14553,9 @@ __PALCSS__
 .notes button.mrg{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
 .map button.mgb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mgb svg{width:14px;height:14px}
 .map button.mgb:hover,.map button.mgb.on{color:var(--teal);border-color:var(--teal)}
+.map button.mxb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mxb svg{width:15px;height:15px}.map button.mxb:hover{color:var(--teal);border-color:var(--teal)}
+.map .mxrow button.mixsw{width:17px;height:17px}.map .mxsum{color:var(--muted);font-size:12px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map button.lnk{width:auto;height:auto;padding:0;border:0;background:none;color:var(--teal);text-decoration:underline;font-weight:500;font-size:12px;display:inline}
 .map .mgc{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 2px 4px;color:var(--muted);font-size:12px}
 .map .mgc button{display:inline-flex;width:auto;height:26px;padding:0 8px;gap:5px;font-size:12px;font-weight:500;border-radius:6px}.map .mgc .dot{width:10px;height:10px}
 .map .mgc button.mgx{border-color:transparent;color:var(--muted);text-decoration:underline;padding:0 4px}.map .mgc button.mgx:hover{color:var(--fg)}
@@ -13518,6 +14648,7 @@ function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
 __PVJS__
 __PALJS__
+__MIXJS__
 /* mot apres un nombre : 0 apres 1, 1 apres 2 a 4 (russe, ukrainien, polonais, tcheque, lituanien), 2 sinon */
 function pform(n){var a=n%10,b=n%100;
  if(lang=="ru"||lang=="uk")return a==1&&b!=11?0:a>=2&&a<=4&&(b<12||b>14)?1:2;
@@ -13566,14 +14697,14 @@ function padBase(a,i){var k=a.profiles.filter(function(p){return p.group=="slot"
 function freeAtP(a,f,i){var pr=a.printer||{},pos=pr.positions||pr.heads||4;
  if(i<pos)f.slots[i]={src:[],base:padBase(a,i),pick:null,pad:true,extra:false};else f.slots.splice(i,1);
  var min=(pr.kind||"tools")=="tools"?(pr.heads||a.heads||1):1;
- while(f.slots.length>min){var j=f.slots.length-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j))break;f.slots.pop()}}
+ while(mixStart(f)>min){var j=mixStart(f)-1,s=f.slots[j];if(!s.pad||s.pick||s.base!=padBase(a,j)||isComp(f,s))break;f.slots.splice(j,1)}}
 function mergeP(a,f,from,to){var x=f.slots[from],y=f.slots[to];P.mgOpen=null;if(!isModelP(x)||!isModelP(y)||x===y)return;y.src=y.src.concat(x.src);freeAtP(a,f,from)}
 function canSplitP(f,x){var s=f.slots[x.home];return!!(s&&s.pad)||f.slots.length<(P.an.max_filaments||16)}
 function splitP(fi,si,k){var f=P.files[fi],s=f.slots[si],x=ptsOf(fi,s)[k];P.mgOpen=null;if(!x||k<1)return;noOffer()[pairKey(s,x)]=1;
  if(P.mgMem&&P.an&&P.mgMem.tok==P.an.token)P.mgMem.groups=P.mgMem.groups.map(function(g){return g.filter(function(k){return k!=x.src[0]})}).filter(function(g){return g.length>1});
  s.src=s.src.filter(function(i){return x.src.indexOf(i)<0});
- var r={src:x.src.slice(),base:x.base,pick:null,pad:false,extra:false,merged:0},h=x.home,nx=f.slots.filter(function(z){return!z.extra}).length;
- if(f.slots[h]&&f.slots[h].pad)f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r)}
+ var r={src:x.src.slice(),base:x.base,pick:null,pad:false,extra:false,merged:0},h=x.home,nx=f.slots.filter(function(z){return!z.extra&&!z.mix}).length;
+ if(f.slots[h]&&f.slots[h].pad&&!isComp(f,f.slots[h]))f.slots[h]=r;else f.slots.splice(Math.min(h,nx),0,r)}
 /* couleur d'une ligne fusionnee sans couleur choisie : celle qu'elle montre (sa premiere couleur) */
 function mergedCol(fi,s){if(ptsOf(fi,s).length<2)return null;var m=fil(P.an,s.src[0]);return m.known===false?null:String(m.color||"#808080").slice(0,7)}
 function near(c1,c2){c1=String(c1||"").replace("#","");c2=String(c2||"").replace("#","");if(c1.length<6||c2.length<6)return false;
@@ -13584,17 +14715,17 @@ function matOfP(a,s){var b=(a.profiles[s.base]||{}).base;return b&&b!="?"?b:(fil
 function pairKey(x,y){return[x.src[0],y.src[0]].sort(function(u,v){return u-v}).join("|")}
 function noOffer(){var a=P.an;if(P.noTok!=a.token){P.noTok=a.token;P.noPairs={}}return P.noPairs}
 function twinsP(){var a=P.an,out=[],skip=noOffer();if(a.one_color)return out;
- P.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModelP(s))rows.push(i)});
+ P.files.forEach(function(f,fi){var rows=[];f.slots.forEach(function(s,i){if(isModelP(s)&&!s.mix)rows.push(i)});
   rows.forEach(function(j,jj){for(var ii=0;ii<jj;ii++){var i=rows[ii],x=f.slots[i],y=f.slots[j];
-   if(matOfP(a,x)==matOfP(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
+   if(!isComp(f,y)&&matOfP(a,x)==matOfP(a,y)&&near(slotCol(a,x),slotCol(a,y))&&!skip[pairKey(x,y)]){out.push([fi,i,j]);break}}})});return out}
 var MERGE_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v3.2c0 1.7 1.2 3 2.9 3.4L8 9.1l2.1-.5C11.8 8.2 13 6.9 13 5.2V2M8 9.1V14M5.6 11.7 8 14l2.4-2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* bouton « Fusionner » (comme l'onglet) et, ouvert, le choix de la couleur qui prend celle-ci */
-function canMergeP(fi,s){return!P.an.one_color&&isModelP(s)&&P.files[fi].slots.filter(isModelP).length>1}
+function canMergeP(fi,s){var f=P.files[fi];return!P.an.one_color&&isModelP(s)&&!s.mix&&!isComp(f,s)&&f.slots.filter(function(y){return isModelP(y)&&!y.mix}).length>1}
 function mgChooserP(fi,si){var a=P.an,f=P.files[fi],s=f.slots[si],h='<div class="mgc" role="group" aria-label="'+esc(t("grp_merge"))+'"><span>'+esc(t("grp_merge"))+'</span>';
- f.slots.forEach(function(y,j){if(y!==s&&isModelP(y))h+='<button class="mgt" data-f="'+fi+'" data-s="'+si+'" data-t="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</span></button>'});
+ f.slots.forEach(function(y,j){if(y!==s&&isModelP(y)&&!y.mix)h+='<button class="mgt" data-f="'+fi+'" data-s="'+si+'" data-t="'+j+'">'+dot(slotCol(a,y))+'<span>'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</span></button>'});
  return h+'<button class="mgx" data-f="'+fi+'">'+esc(t("cancel"))+'</button></div>'}
-function mergeOptsP(fi,s){if(P.an.one_color||!isModelP(s))return"";var f=P.files[fi],o="";
- f.slots.forEach(function(y,j){if(y!==s&&isModelP(y))o+='<option value="m'+j+'">'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</option>'});
+function mergeOptsP(fi,s){var f=P.files[fi],o="";if(P.an.one_color||!isModelP(s)||s.mix||isComp(f,s))return"";
+ f.slots.forEach(function(y,j){if(y!==s&&isModelP(y)&&!y.mix)o+='<option value="m'+j+'">'+esc((j+1)+" · "+cap1(nameP(fi,y)))+'</option>'});
  return o?'<optgroup label="'+esc(t("grp_merge"))+'">'+o+'</optgroup>':""}
 /* nouvelle analyse du meme 3MF : les couleurs fusionnees le restent (comme l'onglet) */
 function carryMergesP(oa,of,a,nf,keep){var same=oa.files.length==a.files.length;
@@ -13616,20 +14747,40 @@ function fromAnalysis(a){return a.files.map(function(f){return{plates:f.plates,s
 function presetCol(p){return p&&p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
 /* plan de l'onglet -> lignes du panneau (null s'il ne va pas avec cette analyse) */
 function fromPlan(a,files){if(!a||!files||files.length!=a.files.length)return null;var ok=true;
- var out=files.map(function(pf,fi){var mk={},seen={},used=0;a.files[fi].slots.forEach(function(s){if(s.src&&s.src.length)mk[s.src[0]]=s.merged||0});
-  var rows=(pf.slots||[]).map(function(ps){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null;
+ var out=files.map(function(pf,fi){var mk={},seen={},used=0,pm=[];a.files[fi].slots.forEach(function(s){if(s.src&&s.src.length)mk[s.src[0]]=s.merged||0});
+  var rows=(pf.slots||[]).map(function(ps){var src=ps.src||[],c=ps.color?String(ps.color).slice(0,7).toUpperCase():null;pm.push(ps.mix&&(src.length||ps.extra)?ps.mix:null);
    if(src.length){var pt=partsP(a,fi,src);if(!pt){ok=false;return null}pt.forEach(function(x){if(seen[x.home])ok=false;seen[x.home]=1;used++});
     var hc=String(fil(a,src[0]).color||"").slice(0,7).toUpperCase();   /* ligne fusionnee : sa couleur montree n'est pas un choix */
     return{src:src.slice(),base:+ps.base,pick:c&&!(pt.length>1&&c==hc)?c:null,pad:false,extra:false,merged:mk[src[0]]||0}}
    var pc=presetCol(a.profiles[ps.base]);return{src:[],base:+ps.base,pick:c&&c!=String(pc).toUpperCase()?c:null,pad:!ps.extra,extra:!!ps.extra}});
   if(used!=atomsP(a,fi).length)ok=false;
+  if(ok&&!mixLink(rows,pm))ok=false;
   return{plates:pf.plates||a.files[fi].plates,slots:rows}});
  return ok?out:null}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
-function slotCol(a,s){if(s.pick)return s.pick;if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
+function slotCol(a,s){if(s.mix)return s.mixCol||"#808080";if(s.pick)return s.pick;if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
+/* ---- melange (0.10.0) dans le panneau, comme l'onglet ---- */
+var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+function mixRefreshP(){var a=P.an;if(!a)return;P.files.forEach(function(f){f.slots.forEach(function(s){if(!s.mix)return;var rows=mixRowsOf(f,s);s.mixBad=!rows;
+ if(!rows){s.mixCol=s.mixBg="#808080";return}s.base=rows[0].base;var cols=rows.map(function(r){return String(slotCol(a,r)).slice(0,7)});
+ s.mixCol=mixHex(cols,s.mix.r);s.mixBg=mixBg(s.mix,cols)})})}
+function canMixP(fi,s){var a=P.an,f=P.files[fi];if(a.one_color||!(isModelP(s)||s.extra)||s.mix||isComp(f,s))return false;var si=f.slots.indexOf(s),pr=a.printer||{},pos=pr.positions||pr.heads||4;
+ return mixPhys(f).length-1>=2&&f.slots.length+(si<pos?1:0)<=(a.max_filaments||16)}
+function mixNameP(fi,s){return cap1(s.pad?t("pad_name"):s.extra?t("extra_name"):nameP(fi,s))}
+function mixSumP(f,s){var rows=mixRowsOf(f,s);if(!rows)return"";var m=s.mix,ns=rows.map(function(r){return f.slots.indexOf(r)+1});
+ return t("mix_of",m.g&&rows.length==2?(m.d?ns.slice().reverse():ns).join(" → ")+", "+t("mix_grad_s"):ns.join(" + ")+", "+m.r.join(" % / ")+" %")}
+function mixFreeP(a,f){return function(i){if(f.slots[i]&&f.slots[i].extra)f.slots.splice(i,1);else freeAtP(a,f,i)}}
+function mixForP(fi,si,back){var a=P.an,f=P.files[fi],s=f&&f.slots[si];if(!s||!(isModelP(s)||s.extra))return;mixRefreshP();
+ var list=[];f.slots.forEach(function(x,i){if(x.mix||x===s)return;list.push({k:mixId(x),n:i+1,color:String(slotCol(a,x)).slice(0,7),name:mixNameP(fi,x),type:matOfP(a,x)})});
+ if(list.length<2)return;var pr=a.printer||{};
+ var tg=s.extra?s.pick||(a.profiles[s.base]||{}).fill:s.pick||fil(a,s.src[0]).color;
+ mixOpen({title:t("mix_title",mixNameP(fi,s)),target:String(tg||"#808080").slice(0,7),tlabel:s.extra?t("mix_want"):null,list:list,cur:s.mix&&mixRowsOf(f,s)?s.mix:null,purge:(pr.kind||"tools")!="tools",back:back,
+  ok:function(res){if(s.mix)s.mix=res;else mixPut(f,f.slots.indexOf(s),res,mixFreeP(a,f));edited();
+   var e=document.querySelector('#map button.mixsw[data-f="'+fi+'"][data-s="'+f.slots.indexOf(s)+'"]');if(e)e.focus()}})}
+function carryMixesP(of,a,nf){if(!of||of.length!=nf.length)return;nf.forEach(function(f,fi){mixCarry(of[fi],f,function(i,res){mixPut(f,i,res,mixFreeP(a,f))})})}
 /* ---- apercu des couleurs dans le panneau (0.9.0), comme l'onglet : vignettes repeintes, en grand au clic ---- */
 function plateOfP(i){var a=P.an;if(!a)return null;for(var k=0;k<a.plates.length;k++)if(a.plates[k].index==i)return a.plates[k];return null}
-function pvColsP(p){var a=P.an,cols={};P.files.forEach(function(f){if((f.plates||[]).indexOf(p.index)<0)return;f.slots.forEach(function(s){if(!isModelP(s))return;var c=String(slotCol(a,s)).slice(0,7);s.src.forEach(function(i){cols[i]=c})})});return cols}
+function pvColsP(p){var a=P.an,cols={};mixRefreshP();P.files.forEach(function(f){if((f.plates||[]).indexOf(p.index)<0)return;f.slots.forEach(function(s){if(!isModelP(s))return;var c=String(slotCol(a,s)).slice(0,7);s.src.forEach(function(i){cols[i]=c})})});return cols}
 function pvSrcP(p){return pvUrl(P.an,p,P.pvBefore?null:pvColsP(p))}
 function pvChangedP(){var a=P.an;return!!a&&a.plates.some(function(p){return pvHas(p)&&!!pvNew(a,p,pvColsP(p))})}
 function pvToggleP(){var b=!!P.pvBefore;return '<span class="pvt" role="group"><button class="pvo'+(b?' on':'')+'" data-pb="1" aria-pressed="'+b+'">'+esc(t("pv_model"))+'</button><button class="pvo'+(b?'':' on')+'" data-pb="0" aria-pressed="'+!b+'">'+esc(t("pv_mine"))+'</button></span>'}
@@ -13656,8 +14807,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   var nb=(big?$("pvTog2"):$("pvw")).querySelector('button[data-pb="'+(v?1:0)+'"]');if(nb)nb.focus()}}});
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&P.pvOpen!=null){e.stopImmediatePropagation();pvCloseP()}},true);
 /* plan envoye au plugin : exactement celui que l'onglet enverrait */
-function planOf(){var a=P.an;return P.files.map(function(f,fi){return{plates:f.plates,slots:f.slots.map(function(s){
- return{src:s.src,base:s.base,color:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})}})}
+function planOf(){var a=P.an;mixRefreshP();return P.files.map(function(f,fi){return{plates:f.plates,slots:f.slots.map(function(s){var mx=s.mix&&mixPlanOf(f,s);
+ if(mx)return{src:s.src,base:s.base,color:null,extra:!!s.extra,mix:mx};
+ return{src:s.src,base:s.base,color:s.mix?null:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})}})}
 /* couleur en plus : la premiere case de tes reglages pas encore dans le fichier */
 function nextBase(a,f){var used={};f.slots.forEach(function(s){used[s.base]=1});for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].group=="slot"&&!used[i])return i;return f.slots.length?f.slots[f.slots.length-1].base:0}
 /* liste des profils : tes reglages, tes prereglages (tous, comme dans Orca), ceux d'une autre imprimante */
@@ -13672,12 +14824,13 @@ function groupList(groups){var out=[];[["slot","grp_slots"],["user","grp_user"],
   var by={},order=[];l.forEach(function(o){var v=o.p.vendor||"";if(!by[v]){by[v]=[];order.push(v)}by[v].push(o)});
   order.forEach(function(v){out.push([t("grp_system")+(v?" · "+v:""),by[v]])})});return out}
 function range(ns){var seq=ns.every(function(n,i){return!i||n==ns[i-1]+1});return seq&&ns.length>1?ns[0]+"–"+ns[ns.length-1]:ns.join(", ")}
-function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h="";memMergesP();
+function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h="";memMergesP();mixRefreshP();
  P.files.forEach(function(f,fi){var af=a.files[fi]||{},pads=[],at='data-f="'+fi+'" data-s="';
   if(many)h+='<div class="fh">'+esc(t("file_n",fi+1)+(af.name||""))+'</div>';
-  f.slots.forEach(function(s,si){var n=si+1,p=a.profiles[s.base]||{},free=s.pad||s.extra;
+  f.slots.forEach(function(s,si){var n=si+1,p=a.profiles[s.base]||{},free=s.pad||s.extra,us=mixUsers(f,s);
+   if(s.mix){h+=mixRowP(fi,s,si);return}
    /* cases libres gardees telles quelles : une seule ligne « tes bobines », a ouvrir pour les changer */
-   if(s.pad&&!s.pick&&s.base==si&&p.group=="slot"&&!P.padsOpen[fi]){pads.push(n);return}
+   if(s.pad&&!s.pick&&s.base==si&&p.group=="slot"&&!P.padsOpen[fi]&&!us.length){pads.push(n);return}
    var m=free?null:fil(a,s.src[0]),mc=m?String(m.color||"#808080").slice(0,7):"",col=String(slotCol(a,s)).slice(0,7);
    var pt=free?[]:ptsOf(fi,s),wb=[],mem=!free&&memOf(af,s);
    (pt.length?pt:m?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
@@ -13688,12 +14841,14 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
     +(s.pick?'<button class="rst" '+at+si+'" title="'+esc(t(free?"color_reset_prof":"color_reset"))+'" aria-label="'+esc(t(free?"color_reset_prof":"color_reset"))+'">↺</button>':'')
     +'<select '+at+si+'" aria-label="'+esc(t("th_profile"))+' '+n+'">'+profOpts(s.base)+mergeOptsP(fi,s)+'</select>'
     +(canMergeP(fi,s)?'<button class="mgb'+(P.mgOpen==fi+":"+si?' on':'')+'" '+at+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+' '+n+'" aria-expanded="'+(P.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'</button>':'')
-    +(s.extra?'<button class="rmc" '+at+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
+    +(canMixP(fi,s)?'<button class="mxb" '+at+si+'" title="'+esc(t("mix_btn_t"))+'" aria-label="'+esc(t("mix_btn_t"))+' '+n+'">'+MIX_ICON+'</button>':'')
+    +(s.extra&&!us.length?'<button class="rmc" '+at+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'
     +(P.mgOpen==fi+":"+si&&canMergeP(fi,s)?mgChooserP(fi,si):'')
     +pt.slice(1).map(function(x,k){var xm=fil(a,x.src[0]);return '<div class="m mg"><span>+</span>'+dot(xm.color)+'<span>'+esc(cap1(xm.name))+'</span>'
      +(canSplitP(f,x)?'<button class="spl" '+at+si+'" data-k="'+(k+1)+'">'+esc(t("merge_split"))+'</button>':'')+'</div>'}).join("")
     +wb.map(function(b){return '<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",b,p.base))+'</span></div>'}).join("")
-    +(mem?'<div class="m">'+esc(t("mem_used"))+'</div>':'')});
+    +(mem?'<div class="m">'+esc(t("mem_used"))+'</div>':'')
+    +(us.length?'<div class="m">'+esc(t("mix_used",us.map(function(x){return f.slots.indexOf(x)+1}).join(", ")))+'</div>':'')});
   if(pads.length)h+='<button class="r free padg" data-f="'+fi+'" title="'+esc(t("pn_pads_edit"))+'"><span class="num gr">'+esc(range(pads))+'</span><span class="nm">'
    +esc(pads.length>1?t("pn_pads"):t("pad_name"))+'</span><em>'+esc(pads.length>1?t("pn_keep_n"):t("pn_keep_1"))+'</em><i class="chev">›</i></button>';
   var full=f.slots.length>=maxF;
@@ -13701,10 +14856,20 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
  if(a.one_color||(a.printer&&a.printer.kind=="single"&&a.filaments.length>1))h+='<label class="sup"><input type="checkbox" id="oneCol"'+(a.one_color?' checked':'')+'><span>'+esc(t("one_color"))+'<small>'+esc(t("one_color_hint"))+'</small></span></label>';
  var sup=a.supports;if(sup)h+='<label class="sup"><input type="checkbox" id="keepSup"'+(sup.keep?' checked':'')+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>';
  return h}
+/* ligne faite en melange : sa pastille (ou « modifier ») rouvre la fenetre, « defaire » la rend a son filament */
+function mixRowP(fi,s,si){var a=P.an,f=P.files[fi],n=si+1,rows=mixRowsOf(f,s),p=a.profiles[s.base]||{},at='data-f="'+fi+'" data-s="'+si+'"',pt=ptsOf(fi,s),h="";
+ var ts=[];(rows||[]).forEach(function(r){var m=matOfP(a,r);if(m&&m!="?"&&ts.indexOf(m)<0)ts.push(m)});
+ h+='<div class="r mxrow"><span class="num">'+n+'</span><button class="mixsw" '+at+' style="background:'+esc(s.mixBg||"#808080")+'" title="'+esc(t("mix_edit"))+'" aria-label="'+esc(t("mix_title",mixNameP(fi,s))+" : "+t("mix_edit"))+'"></button>'
+  +'<span class="nm">'+esc(mixNameP(fi,s))+'</span><span class="mxsum">'+esc(mixSumP(f,s))+'</span>'
+  +(s.extra?'<button class="rmc" '+at+' title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+' '+n+'">×</button>':'')+'</div>';
+ h+='<div class="m">'+esc(rows?t("mix_prof",f.slots.indexOf(rows[0])+1)+" · "+(p.name||p.type||"?"):"—")+' · <button class="lnk mxe" '+at+'>'+esc(t("mix_edit"))+'</button> · <button class="lnk mxu" '+at+'>'+esc(t("mix_undo"))+'</button></div>';
+ if(!rows)h+='<div class="w"><i class="mk coral"></i><span>'+esc(t("mix_bad"))+'</span></div>';else if(ts.length>1)h+='<div class="w"><i class="mk coral"></i><span>'+esc(t("mix_same",ts.join(" / ")))+'</span></div>';
+ var wb=[];(pt.length?pt:s.src.length?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
+ return h+wb.map(function(b){return '<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",b,p.base))+'</span></div>'}).join("")}
 /* profil repris de la memoire des choix (meme couleur, meme matiere que la derniere fois) */
 function memOf(af,s){var r=null;(af.slots||[]).forEach(function(x){if(x.src&&x.src.length&&s.src.length&&x.src[0]==s.src[0])r=x});return!!(r&&r.mem!=null&&r.mem==s.base)}
 function notesHtml(){var a=P.an,h="",maxf=0,ex=0;
- P.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra}).length);ex+=f.slots.filter(function(s){return s.extra}).length});
+ P.files.forEach(function(f){maxf=Math.max(maxf,f.slots.filter(function(s){return!s.pad&&!s.extra&&!s.mix}).length);ex+=f.slots.filter(function(s){return s.extra}).length});
  h+=capNote(a,maxf);
  twinsP().slice(0,3).forEach(function(w){h+='<div><i class="mk teal"></i><span>'+esc((P.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",w[1]+1,w[2]+1))
   +' <button class="mrg" data-f="'+w[0]+'" data-i="'+w[1]+'" data-j="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
@@ -13751,7 +14916,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;var c=m.command,v=P.v,mine=!
   else if(mine&&(v=="an"||v=="done")){P.text=m.text;view("conv")}}   /* l'onglet convertit ce que montre le panneau */
  else if(c=="analysis"){
   if(m.relabel){if(mine){P.an=m;if(v=="an")render(true)}return}
-  if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa)carryMergesP(oa,of,m,P.files,!!m.kept);P.mgOpen=null;
+  if(m.replay||v=="busy"||mine){var oa=mine&&!m.replay?P.an:null,of=P.files;P.an=m;P.files=fromAnalysis(m);if(oa){carryMergesP(oa,of,m,P.files,!!m.kept);carryMixesP(of,m,P.files)}P.mgOpen=null;
    P.padsOpen={};P.res=null;P.text="";P.tok=m.token;view("an",!!m.replay||(mine&&v=="an"))}}
  else if(c=="preview"){if(mine){pvTake(P.an,m.plates);pvRefreshP()}}
  else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;P.mgOpen=null;if(v=="an")render(true)}}}
@@ -13775,7 +14940,10 @@ $("map").addEventListener("change",function(e){var el=e.target;
  else if(el.classList.contains("pick")){var v=String(el.value).toUpperCase(),was=s.pick;s.pick=null;
   if(v!=String(slotCol(P.an,s)).slice(0,7).toUpperCase())s.pick=v;else if(!was)return;edited()}});
 $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||P.v!="an")return;var fi=+b.getAttribute("data-f"),f=P.files[fi];if(!f)return;
- if(b.classList.contains("addc")){if(f.slots.length>=(P.an.max_filaments||16))return;f.slots.push({src:[],base:nextBase(P.an,f),pick:null,pad:false,extra:true});edited()}
+ if(b.classList.contains("addc")){if(f.slots.length>=(P.an.max_filaments||16))return;f.slots.splice(mixStart(f),0,{src:[],base:nextBase(P.an,f),pick:null,pad:false,extra:true});edited()}
+ else if(b.classList.contains("mxb")||b.classList.contains("mixsw")||b.classList.contains("mxe"))mixForP(fi,+b.getAttribute("data-s"),b);
+ else if(b.classList.contains("mxu")){var si=+b.getAttribute("data-s"),x=f.slots[si],h=0,hb=null;atomsP(P.an,fi).forEach(function(z){if(x&&x.src&&z.src.indexOf(x.src[0])>=0){h=z.home;hb=z.base}});
+  mixOut(f,si,h,hb);edited();var nb=document.querySelector('#map button.mxb[data-f="'+fi+'"][data-s="'+f.slots.indexOf(x)+'"]');if(nb)nb.focus()}
  else if(b.classList.contains("rmc")){f.slots.splice(+b.getAttribute("data-s"),1);edited()}
  else if(b.classList.contains("rst")){var s=slotAt(b);if(s){s.pick=null;edited()}}
  else if(b.classList.contains("spl")){splitP(fi,+b.getAttribute("data-s"),+b.getAttribute("data-k"));edited()}
@@ -13845,7 +15013,8 @@ def _page_part(start, end, keep_end=False):
 def panel_html(lang=None):
     """Page du panneau de Preparer : ses textes dans chaque langue, la U1 et la police de l'onglet."""
     pal_js = _page_part("/* ---- palette (0.9.2) : debut", "/* ---- palette : fin ---- */", True)
-    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js)) & set(TEXTS[DEFAULT_LANG])
+    mix_js = _page_part("/* ---- melange (0.10.0) : debut", "/* ---- melange : fin ---- */", True)
+    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js + mix_js)) & set(TEXTS[DEFAULT_LANG])
     texts = json.dumps({code: {k: v for k, v in t.items() if k in keys} for code, t in TEXTS.items()})
     return (_html_lang(PANEL_PAGE, lang or current_language()).replace("__TEXTS__", texts.replace("</", "<\\/"))
             .replace("__LANG__", lang or current_language())
@@ -13854,7 +15023,9 @@ def panel_html(lang=None):
             .replace("__U1SVG__", _page_part('<template id="u1t">', "</template>", True))
             .replace("__PVJS__", _page_part("/* ---- apercu des couleurs (0.9.0) : debut", "/* ---- apercu des couleurs : fin ---- */", True))
             .replace("__PALCSS__", _page_part("/* palette (0.9.2) : debut */", "/* palette : fin */", True))
-            .replace("__PALJS__", pal_js))
+            .replace("__PALJS__", pal_js)
+            .replace("__MIXCSS__", _page_part("/* melange (0.10.0) : debut */", "/* melange : fin */", True))
+            .replace("__MIXJS__", mix_js))
 
 
 # Icone de l'onglet : la U1 en couleur (ses 4 tetes, un 3MF dans la bouche), dessinee pour les 20 px d'Orca.
