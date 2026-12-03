@@ -50,7 +50,7 @@ def template_3mf_bytes(cfg):
 
 def install(storage, template_cfg, current=None, dock=False):
     orca = types.ModuleType("orca")
-    state = {"windows": [], "panels": [], "notes": [], "perms": [], "caps": [], "exports": 0, "language": "fr_FR", "presets": []}
+    state = {"windows": [], "panels": [], "notes": [], "perms": [], "caps": [], "exports": 0, "language": "fr_FR", "presets": [], "processes": []}
     cur = dict(current or template_cfg)
     def ser(v):
         if isinstance(v, list):
@@ -69,8 +69,15 @@ def install(storage, template_cfg, current=None, dock=False):
         def preset(s, i): return state["presets"][i]
         def find_preset(s, name): return next((p for p in state["presets"] if p.name == name), None)
 
+    class ProcCollection:
+        """Prereglages de traitement (state["processes"], FakePreset) : bundle.prints d'Orca."""
+        def size(s): return len(state["processes"])
+        def preset(s, i): return state["processes"][i]
+        def find_preset(s, name): return next((p for p in state["processes"] if p.name == name), None)
+
     class Bundle:
         filaments = Collection()
+        prints = ProcCollection()
         def current_printer_preset(s): return Preset(state.get("printer") or cur.get("printer_settings_id"), cur)
         def current_process_preset(s): return Preset(cur.get("print_settings_id"), cur)
         def current_filament_preset_names(s): return list(cur.get("filament_settings_id", []))
@@ -146,13 +153,14 @@ def orca_serialize(values, strings):
 class FakePreset:
     """Comme un Preset d'Orca vu par un plugin."""
 
-    def __init__(self, name, values, user=True, embedded=False, compatible=True, system=False, default=False):
+    def __init__(self, name, values, user=True, embedded=False, compatible=True, system=False, default=False, visible=True):
         self.name = name
         self._v = dict(values)
         self.is_project_embedded = embedded
         self.is_compatible = compatible
         self.is_system = system
         self.is_default = default
+        self.is_visible = visible
         self._user = user
 
     def is_user(self):

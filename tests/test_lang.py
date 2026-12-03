@@ -27,7 +27,7 @@ for key in ref:
     for lang in langs:
         text = m.TEXTS[lang].get(key, "")
         got = fields(text)
-        if key == "when_saved":       # jour, mois, annee, heure, minute : chaque langue prend ce qu'elle veut
+        if key in ("when_saved", "when_edited"):   # jour, mois, annee, heure, minute : chaque langue prend ce qu'elle veut
             if not got <= set(range(5)):
                 bad.append((lang, key))
         elif got != want:

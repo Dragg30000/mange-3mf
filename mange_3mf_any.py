@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.10.0"
+# version = "0.11.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -59,7 +59,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -603,6 +603,18 @@ TEXTS = {
         "forget_printer_tt": "Oublier les réglages mémorisés de cette imprimante",
         "printers_hint": "Une autre imprimante ? Choisis-la dans Orca avec tes profils, puis mémorise ses "
                          "réglages : tu passeras de l'une à l'autre ici et dans l'onglet.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Modifier",
+        "edit_tt": "Changer ces réglages ici, sans repasser par Orca",
+        "edit_hint": "Ce que tu changes ici sert à la conversion. Orca n'est pas touché.",
+        "edit_loading": "Je lis tes profils dans Orca…",
+        "edit_save": "Enregistrer",
+        "edit_color": "Couleur de la bobine",
+        "edit_bed": "Plaque",
+        "cap_edited": "Réglages de ta {0} modifiés.",
+        "when_edited": "modifiés le {0:02d}/{1:02d} à {3:02d}:{4:02d}",
+        "err_edit_stale": "tes réglages ont changé entre-temps : clique à nouveau sur « Modifier »",
+        "err_edit_gone": "le profil « {0} » n'est plus dans Orca",
     },
     "en": {
         "lang_name": "English",
@@ -975,6 +987,18 @@ TEXTS = {
         "forget_printer_tt": "Forget the saved settings of this printer",
         "printers_hint": "Another printer? Select it in Orca with your profiles, then save its settings: "
                          "you'll switch between them here and in the tab.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Edit",
+        "edit_tt": "Change these settings here, without going back to Orca",
+        "edit_hint": "What you change here is used for the conversion. Orca itself is not touched.",
+        "edit_loading": "Reading your profiles in Orca…",
+        "edit_save": "Save",
+        "edit_color": "Spool color",
+        "edit_bed": "Plate",
+        "cap_edited": "Settings for your {0} updated.",
+        "when_edited": "edited {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "your settings changed in the meantime: click “Edit” again",
+        "err_edit_gone": "the profile “{0}” is no longer in Orca",
     },
     "de": {
         "lang_name": "Deutsch",
@@ -1348,6 +1372,18 @@ TEXTS = {
         "forget_printer_tt": "Die gespeicherten Einstellungen dieses Druckers vergessen",
         "printers_hint": "Ein anderer Drucker? Wähle ihn in Orca mit deinen Profilen und speichere seine "
                          "Einstellungen: Hier und im Tab wechselst du zwischen ihnen.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Ändern",
+        "edit_tt": "Diese Einstellungen hier ändern, ohne zurück zu Orca",
+        "edit_hint": "Was du hier änderst, gilt für die Umwandlung. Orca selbst bleibt unverändert.",
+        "edit_loading": "Ich lese deine Profile in Orca…",
+        "edit_save": "Speichern",
+        "edit_color": "Farbe der Spule",
+        "edit_bed": "Platte",
+        "cap_edited": "Einstellungen deiner {0} geändert.",
+        "when_edited": "geändert am {0:02d}.{1:02d}. um {3:02d}:{4:02d}",
+        "err_edit_stale": "deine Einstellungen haben sich inzwischen geändert: klick noch einmal auf „Ändern“",
+        "err_edit_gone": "das Profil „{0}“ ist nicht mehr in Orca",
     },
     "es": {
         "lang_name": "Español",
@@ -1722,6 +1758,18 @@ TEXTS = {
         "forget_printer_tt": "Olvidar los ajustes guardados de esta impresora",
         "printers_hint": "¿Otra impresora? Elígela en Orca con tus perfiles y guarda sus ajustes: pasarás de "
                          "una a otra aquí y en la pestaña.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Modificar",
+        "edit_tt": "Cambiar estos ajustes aquí, sin volver a Orca",
+        "edit_hint": "Lo que cambies aquí se usa para la conversión. Orca no se toca.",
+        "edit_loading": "Leyendo tus perfiles en Orca…",
+        "edit_save": "Guardar",
+        "edit_color": "Color de la bobina",
+        "edit_bed": "Placa",
+        "cap_edited": "Ajustes de tu {0} modificados.",
+        "when_edited": "modificados el {0:02d}/{1:02d} a las {3:02d}:{4:02d}",
+        "err_edit_stale": "tus ajustes han cambiado mientras tanto: haz clic de nuevo en “Modificar”",
+        "err_edit_gone": "el perfil “{0}” ya no está en Orca",
     },
     "it": {
         "lang_name": "Italiano",
@@ -2094,6 +2142,18 @@ TEXTS = {
         "forget_printer_tt": "Dimentica le impostazioni salvate di questa stampante",
         "printers_hint": "Un'altra stampante? Sceglila in Orca con i tuoi profili, poi salva le sue "
                          "impostazioni: passerai dall'una all'altra qui e nella scheda.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Modifica",
+        "edit_tt": "Cambia queste impostazioni qui, senza tornare su Orca",
+        "edit_hint": "Quello che cambi qui serve alla conversione. Orca non viene toccato.",
+        "edit_loading": "Leggo i tuoi profili in Orca…",
+        "edit_save": "Salva",
+        "edit_color": "Colore della bobina",
+        "edit_bed": "Piatto",
+        "cap_edited": "Impostazioni della tua {0} modificate.",
+        "when_edited": "modificate il {0:02d}/{1:02d} alle {3:02d}:{4:02d}",
+        "err_edit_stale": "le tue impostazioni sono cambiate nel frattempo: clicca di nuovo su “Modifica”",
+        "err_edit_gone": "il profilo “{0}” non è più in Orca",
     },
     "ca": {
         "lang_name": "Català",
@@ -2473,6 +2533,18 @@ TEXTS = {
         "forget_printer_tt": "Oblida la configuració desada d'aquesta impressora",
         "printers_hint": "Una altra impressora? Tria-la a Orca amb els teus perfils i desa'n la configuració: "
                          "podràs canviar d'una a l'altra aquí i a la pestanya.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Modifica",
+        "edit_tt": "Canvia aquesta configuració aquí, sense tornar a Orca",
+        "edit_hint": "El que canviïs aquí serveix per a la conversió. Orca no es toca.",
+        "edit_loading": "Llegeixo els teus perfils a Orca…",
+        "edit_save": "Desa",
+        "edit_color": "Color de la bobina",
+        "edit_bed": "Base",
+        "cap_edited": "Configuració de la teva {0} modificada.",
+        "when_edited": "modificada el {0:02d}/{1:02d} a les {3:02d}:{4:02d}",
+        "err_edit_stale": "la teva configuració ha canviat mentrestant: torna a fer clic a «Modifica»",
+        "err_edit_gone": "el perfil «{0}» ja no és a Orca",
     },
     "cs": {
         "lang_name": "Čeština",
@@ -2843,6 +2915,18 @@ TEXTS = {
         "forget_printer_tt": "Zapomenout uložené nastavení této tiskárny",
         "printers_hint": "Další tiskárna? Vyber ji v Orca se svými profily a ulož její nastavení: přepínáš "
                          "mezi nimi tady i v kartě.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Upravit",
+        "edit_tt": "Změnit tato nastavení tady, bez návratu do Orca",
+        "edit_hint": "Co tady změníš, použije se pro převod. Orca zůstane beze změny.",
+        "edit_loading": "Čtu tvoje profily v Orca…",
+        "edit_save": "Uložit",
+        "edit_color": "Barva cívky",
+        "edit_bed": "Podložka",
+        "cap_edited": "Nastavení tvé {0} upraveno.",
+        "when_edited": "upraveno {0:02d}.{1:02d}. v {3:02d}:{4:02d}",
+        "err_edit_stale": "tvoje nastavení se mezitím změnilo: klikni znovu na „Upravit“",
+        "err_edit_gone": "profil „{0}“ už v Orca není",
     },
     "eu": {
         "lang_name": "Euskara",
@@ -3227,6 +3311,18 @@ TEXTS = {
         "forget_printer_tt": "Ahaztu inprimagailu honen gordetako ezarpenak",
         "printers_hint": "Beste inprimagailu bat? Aukeratu Orcan zure profilekin, eta gorde bere ezarpenak: "
                          "hemen eta fitxan aldatu ahal izango duzu batetik bestera.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Aldatu",
+        "edit_tt": "Aldatu ezarpen hauek hemen, Orcara itzuli gabe",
+        "edit_hint": "Hemen aldatzen duzuna bihurketarako erabiltzen da. Orca ez da ukitzen.",
+        "edit_loading": "Zure profilak irakurtzen ari naiz Orcan…",
+        "edit_save": "Gorde",
+        "edit_color": "Bobinaren kolorea",
+        "edit_bed": "Plaka",
+        "cap_edited": "Zure {0} inprimagailuaren ezarpenak aldatuta.",
+        "when_edited": "aldatuta: {1:02d}/{0:02d}, {3:02d}:{4:02d}",
+        "err_edit_stale": "zure ezarpenak aldatu egin dira bitartean: egin klik berriro «Aldatu» botoian",
+        "err_edit_gone": "«{0}» profila ez dago jada Orcan",
     },
     "hu": {
         "lang_name": "Magyar",
@@ -3607,6 +3703,18 @@ TEXTS = {
         "forget_printer_tt": "A nyomtató mentett beállításainak elfelejtése",
         "printers_hint": "Másik nyomtató? Válaszd ki az Orcában a profiljaiddal, és mentsd el a beállításait: "
                          "itt és a lapon válthatsz közöttük.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Módosítás",
+        "edit_tt": "Ezeknek a beállításoknak a módosítása itt, az Orcába való visszatérés nélkül",
+        "edit_hint": "Amit itt módosítasz, az átalakításhoz használjuk. Az Orca nem változik.",
+        "edit_loading": "Olvasom a profiljaidat az Orcában…",
+        "edit_save": "Mentés",
+        "edit_color": "Az orsó színe",
+        "edit_bed": "Tálca",
+        "cap_edited": "A(z) {0} nyomtatód beállításai módosítva.",
+        "when_edited": "módosítva: {2:04d}. {1:02d}. {0:02d}. {3:02d}:{4:02d}",
+        "err_edit_stale": "a beállításaid közben megváltoztak: kattints újra a „Módosítás” gombra",
+        "err_edit_gone": "a(z) „{0}” profil már nincs az Orcában",
     },
     "ja": {
         "lang_name": "日本語",
@@ -3980,6 +4088,18 @@ TEXTS = {
         "forget_printer_tt": "このプリンターの保存済み設定を忘れる",
         "printers_hint": "別のプリンター？Orca でそのプリンターとプロファイルを選んで設定を保存すれば、ここで"
                          "もタブでも切り替えられます。",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "編集",
+        "edit_tt": "Orca に戻らずに、ここでこの設定を変更します",
+        "edit_hint": "ここで変更した内容は変換に使われます。Orca 自体は変更されません。",
+        "edit_loading": "Orca のプロファイルを読み込んでいます…",
+        "edit_save": "保存",
+        "edit_color": "スプールの色",
+        "edit_bed": "プレート",
+        "cap_edited": "あなたの {0} の設定を変更しました。",
+        "when_edited": "{2:04d}/{1:02d}/{0:02d} {3:02d}:{4:02d} に変更",
+        "err_edit_stale": "その間に設定が変わりました：もう一度「編集」をクリックしてください",
+        "err_edit_gone": "プロファイル「{0}」は Orca にもうありません",
     },
     "ko": {
         "lang_name": "한국어",
@@ -4348,6 +4468,18 @@ TEXTS = {
         "forget_printer_tt": "이 프린터의 저장된 설정 잊기",
         "printers_hint": "다른 프린터가 있나요? Orca에서 그 프린터와 프로필을 고른 다음 설정을 저장하세요: 여"
                          "기와 탭에서 바꿔 가며 쓸 수 있어요.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "편집",
+        "edit_tt": "Orca로 돌아가지 않고 여기서 이 설정을 바꿉니다",
+        "edit_hint": "여기서 바꾼 내용은 변환에 쓰입니다. Orca 자체는 바뀌지 않습니다.",
+        "edit_loading": "Orca에서 내 프로필을 읽는 중…",
+        "edit_save": "저장",
+        "edit_color": "스풀 색",
+        "edit_bed": "플레이트",
+        "cap_edited": "내 {0}의 설정을 바꿨습니다.",
+        "when_edited": "{2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}에 수정됨",
+        "err_edit_stale": "그사이 설정이 바뀌었습니다: “편집”을 다시 클릭하세요",
+        "err_edit_gone": "프로필 “{0}”이(가) 더 이상 Orca에 없습니다",
     },
     "lt": {
         "lang_name": "Lietuvių",
@@ -4724,6 +4856,18 @@ TEXTS = {
         "forget_printer_tt": "Pamiršti įrašytus šio spausdintuvo nustatymus",
         "printers_hint": "Kitas spausdintuvas? Pasirink jį Orca programoje su savo profiliais ir įrašyk jo "
                          "nustatymus: čia ir skirtuke galėsi juos perjungti.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Keisti",
+        "edit_tt": "Keisti šiuos nustatymus čia, negrįžtant į Orca",
+        "edit_hint": "Tai, ką čia pakeisi, naudojama konvertavimui. Pati Orca nekeičiama.",
+        "edit_loading": "Skaitau tavo profilius Orca programoje…",
+        "edit_save": "Įrašyti",
+        "edit_color": "Ritės spalva",
+        "edit_bed": "Pagrindas",
+        "cap_edited": "Spausdintuvo {0} nustatymai pakeisti.",
+        "when_edited": "pakeista {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "tavo nustatymai tuo metu pasikeitė: dar kartą spustelėk „Keisti“",
+        "err_edit_gone": "profilio „{0}“ Orca programoje nebėra",
     },
     "nl": {
         "lang_name": "Nederlands",
@@ -5102,6 +5246,18 @@ TEXTS = {
         "forget_printer_tt": "De opgeslagen instellingen van deze printer vergeten",
         "printers_hint": "Nog een printer? Kies hem in Orca met je profielen en sla zijn instellingen op: je "
                          "wisselt ertussen hier en in het tabblad.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Wijzigen",
+        "edit_tt": "Deze instellingen hier wijzigen, zonder terug te gaan naar Orca",
+        "edit_hint": "Wat je hier wijzigt, wordt gebruikt voor de omzetting. Orca zelf blijft ongewijzigd.",
+        "edit_loading": "Ik lees je profielen in Orca…",
+        "edit_save": "Opslaan",
+        "edit_color": "Kleur van de spoel",
+        "edit_bed": "Plaat",
+        "cap_edited": "Instellingen voor je {0} gewijzigd.",
+        "when_edited": "gewijzigd op {0:02d}-{1:02d} om {3:02d}:{4:02d}",
+        "err_edit_stale": "je instellingen zijn intussen veranderd: klik opnieuw op “Wijzigen”",
+        "err_edit_gone": "het profiel “{0}” staat niet meer in Orca",
     },
     "pl": {
         "lang_name": "Polski",
@@ -5475,6 +5631,18 @@ TEXTS = {
         "forget_printer_tt": "Zapomnij zapisane ustawienia tej drukarki",
         "printers_hint": "Inna drukarka? Wybierz ją w Orca ze swoimi profilami i zapisz jej ustawienia: "
                          "przełączasz się między nimi tutaj i w karcie.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Zmień",
+        "edit_tt": "Zmień te ustawienia tutaj, bez wracania do Orca",
+        "edit_hint": "To, co tu zmienisz, posłuży do konwersji. Sama Orca się nie zmienia.",
+        "edit_loading": "Czytam twoje profile w Orca…",
+        "edit_save": "Zapisz",
+        "edit_color": "Kolor szpuli",
+        "edit_bed": "Płyta",
+        "cap_edited": "Ustawienia twojej {0} zmienione.",
+        "when_edited": "zmienione {0:02d}.{1:02d}. o {3:02d}:{4:02d}",
+        "err_edit_stale": "twoje ustawienia zmieniły się w międzyczasie: kliknij ponownie „Zmień”",
+        "err_edit_gone": "profilu „{0}” nie ma już w Orca",
     },
     "pt": {
         "lang_name": "Português (Brasil)",
@@ -5849,6 +6017,18 @@ TEXTS = {
         "forget_printer_tt": "Esquecer as configurações salvas desta impressora",
         "printers_hint": "Outra impressora? Escolha-a no Orca com seus perfis e salve as configurações dela: "
                          "você alterna entre elas aqui e na aba.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Alterar",
+        "edit_tt": "Alterar essas configurações aqui, sem voltar ao Orca",
+        "edit_hint": "O que você altera aqui é usado na conversão. O Orca não é alterado.",
+        "edit_loading": "Lendo seus perfis no Orca…",
+        "edit_save": "Salvar",
+        "edit_color": "Cor do carretel",
+        "edit_bed": "Placa",
+        "cap_edited": "Configurações da sua {0} alteradas.",
+        "when_edited": "alteradas em {0:02d}/{1:02d} às {3:02d}:{4:02d}",
+        "err_edit_stale": "suas configurações mudaram nesse meio-tempo: clique de novo em “Alterar”",
+        "err_edit_gone": "o perfil “{0}” não está mais no Orca",
     },
     "ru": {
         "lang_name": "Русский",
@@ -6218,6 +6398,18 @@ TEXTS = {
         "forget_printer_tt": "Забыть сохранённые настройки этого принтера",
         "printers_hint": "Другой принтер? Выбери его в Orca со своими профилями и сохрани его настройки: "
                          "переключаться между ними можно здесь и во вкладке.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Изменить",
+        "edit_tt": "Изменить эти настройки здесь, не возвращаясь в Orca",
+        "edit_hint": "То, что ты меняешь здесь, используется для преобразования. Сама Orca не меняется.",
+        "edit_loading": "Читаю твои профили в Orca…",
+        "edit_save": "Сохранить",
+        "edit_color": "Цвет катушки",
+        "edit_bed": "Пластина",
+        "cap_edited": "Настройки твоего {0} изменены.",
+        "when_edited": "изменены {0:02d}.{1:02d} в {3:02d}:{4:02d}",
+        "err_edit_stale": "твои настройки тем временем изменились: нажми «Изменить» ещё раз",
+        "err_edit_gone": "профиля «{0}» больше нет в Orca",
     },
     "sv": {
         "lang_name": "Svenska",
@@ -6591,6 +6783,18 @@ TEXTS = {
         "forget_printer_tt": "Glöm de sparade inställningarna för den här skrivaren",
         "printers_hint": "En annan skrivare? Välj den i Orca med dina profiler och spara dess inställningar: "
                          "du växlar mellan dem här och i fliken.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Ändra",
+        "edit_tt": "Ändra de här inställningarna här, utan att gå tillbaka till Orca",
+        "edit_hint": "Det du ändrar här används för konverteringen. Själva Orca påverkas inte.",
+        "edit_loading": "Jag läser dina profiler i Orca…",
+        "edit_save": "Spara",
+        "edit_color": "Spolens färg",
+        "edit_bed": "Platta",
+        "cap_edited": "Inställningar för din {0} ändrade.",
+        "when_edited": "ändrade {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "dina inställningar har ändrats under tiden: klicka på ”Ändra” igen",
+        "err_edit_gone": "profilen ”{0}” finns inte längre i Orca",
     },
     "th": {
         "lang_name": "ไทย",
@@ -6946,6 +7150,18 @@ TEXTS = {
         "forget_printer": "ลบ",
         "forget_printer_tt": "ลืมการตั้งค่าที่บันทึกไว้ของเครื่องพิมพ์นี้",
         "printers_hint": "เครื่องพิมพ์อื่น? เลือกใน Orca พร้อมโปรไฟล์ของคุณ แล้วบันทึกการตั้งค่า: คุณจะสลับไปมาได้ที่นี่และในแท็บ",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "แก้ไข",
+        "edit_tt": "เปลี่ยนการตั้งค่าเหล่านี้ที่นี่ โดยไม่ต้องกลับไปที่ Orca",
+        "edit_hint": "สิ่งที่คุณเปลี่ยนที่นี่จะใช้ในการแปลง ตัว Orca เองไม่ถูกเปลี่ยน",
+        "edit_loading": "กำลังอ่านโปรไฟล์ของคุณใน Orca…",
+        "edit_save": "บันทึก",
+        "edit_color": "สีของม้วนเส้น",
+        "edit_bed": "แผ่นพิมพ์",
+        "cap_edited": "แก้ไขการตั้งค่าสำหรับ {0} ของคุณแล้ว",
+        "when_edited": "แก้ไขเมื่อ {0:02d}/{1:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "การตั้งค่าของคุณเปลี่ยนไปในระหว่างนี้: คลิก “แก้ไข” อีกครั้ง",
+        "err_edit_gone": "ไม่มีโปรไฟล์ “{0}” ใน Orca แล้ว",
     },
     "tr": {
         "lang_name": "Türkçe",
@@ -7320,6 +7536,18 @@ TEXTS = {
         "forget_printer_tt": "Bu yazıcının kayıtlı ayarlarını unut",
         "printers_hint": "Başka bir yazıcı mı? Orca'da onu profillerinle seç ve ayarlarını kaydet: burada ve "
                          "sekmede aralarında geçiş yaparsın.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Değiştir",
+        "edit_tt": "Bu ayarları Orca'ya dönmeden burada değiştir",
+        "edit_hint": "Burada değiştirdiklerin dönüştürmede kullanılır. Orca'nın kendisine dokunulmaz.",
+        "edit_loading": "Orca'daki profillerini okuyorum…",
+        "edit_save": "Kaydet",
+        "edit_color": "Makara rengi",
+        "edit_bed": "Plaka",
+        "cap_edited": "{0} yazıcının ayarları değiştirildi.",
+        "when_edited": "{0:02d}.{1:02d} {3:02d}:{4:02d} tarihinde değiştirildi",
+        "err_edit_stale": "ayarların bu arada değişti: “Değiştir”e yeniden tıkla",
+        "err_edit_gone": "“{0}” profili artık Orca'da yok",
     },
     "uk": {
         "lang_name": "Українська",
@@ -7692,6 +7920,18 @@ TEXTS = {
         "forget_printer_tt": "Забути збережені налаштування цього принтера",
         "printers_hint": "Інший принтер? Вибери його в Orca зі своїми профілями і збережи його налаштування: "
                          "перемикатися між ними можна тут і у вкладці.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Змінити",
+        "edit_tt": "Змінити ці налаштування тут, не повертаючись до Orca",
+        "edit_hint": "Те, що ти змінюєш тут, використовується для перетворення. Сама Orca не змінюється.",
+        "edit_loading": "Читаю твої профілі в Orca…",
+        "edit_save": "Зберегти",
+        "edit_color": "Колір котушки",
+        "edit_bed": "Пластина",
+        "cap_edited": "Налаштування твого {0} змінено.",
+        "when_edited": "змінено {0:02d}.{1:02d} о {3:02d}:{4:02d}",
+        "err_edit_stale": "твої налаштування тим часом змінилися: натисни «Змінити» ще раз",
+        "err_edit_gone": "профілю «{0}» більше немає в Orca",
     },
     "vi": {
         "lang_name": "Tiếng Việt",
@@ -8063,6 +8303,18 @@ TEXTS = {
         "forget_printer_tt": "Quên thiết lập đã lưu của máy in này",
         "printers_hint": "Máy in khác? Chọn nó trong Orca với các profile của bạn, rồi lưu thiết lập của nó: "
                          "bạn sẽ chuyển qua lại giữa chúng ở đây và trong tab.",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "Sửa",
+        "edit_tt": "Sửa các thiết lập này ngay tại đây, không cần quay lại Orca",
+        "edit_hint": "Những gì bạn sửa ở đây được dùng cho việc chuyển đổi. Bản thân Orca không bị thay đổi.",
+        "edit_loading": "Mình đang đọc các profile của bạn trong Orca…",
+        "edit_save": "Lưu",
+        "edit_color": "Màu cuộn nhựa",
+        "edit_bed": "Bàn in",
+        "cap_edited": "Đã sửa thiết lập cho {0} của bạn.",
+        "when_edited": "đã sửa lúc {3:02d}:{4:02d} ngày {0:02d}/{1:02d}",
+        "err_edit_stale": "thiết lập của bạn đã thay đổi trong lúc đó: hãy nhấp lại “Sửa”",
+        "err_edit_gone": "profile “{0}” không còn trong Orca",
     },
     "zh_CN": {
         "lang_name": "简体中文",
@@ -8418,6 +8670,18 @@ TEXTS = {
         "forget_printer_tt": "忘记这台打印机已保存的设置",
         "printers_hint": "另一台打印机？在 Orca 中选择它和你的预设，然后保存它的设置：你可以在这里和标签页中切"
                          "换。",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "修改",
+        "edit_tt": "在这里修改这些设置，无需回到 Orca",
+        "edit_hint": "你在这里的修改用于转换，不会改动 Orca 本身。",
+        "edit_loading": "正在读取你在 Orca 中的预设…",
+        "edit_save": "保存",
+        "edit_color": "料卷颜色",
+        "edit_bed": "打印板",
+        "cap_edited": "你的 {0} 的设置已修改。",
+        "when_edited": "修改于 {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "你的设置在此期间已更改：请再次点击“修改”",
+        "err_edit_gone": "预设“{0}”已不在 Orca 中",
     },
     "zh_TW": {
         "lang_name": "繁體中文",
@@ -8773,6 +9037,18 @@ TEXTS = {
         "forget_printer_tt": "忘記這台印表機已儲存的設定",
         "printers_hint": "另一台印表機？在 Orca 中選擇它和你的預設，然後儲存它的設定：你可以在這裡和分頁中切換"
                          "。",
+        # 0.11.0 : reglages modifies dans la fenetre
+        "edit_btn": "修改",
+        "edit_tt": "在這裡修改這些設定，不必回到 Orca",
+        "edit_hint": "你在這裡的修改用於轉換，不會改動 Orca 本身。",
+        "edit_loading": "正在讀取你在 Orca 中的預設…",
+        "edit_save": "儲存",
+        "edit_color": "線軸顏色",
+        "edit_bed": "列印板",
+        "cap_edited": "你的 {0} 的設定已修改。",
+        "when_edited": "修改於 {2:04d}-{1:02d}-{0:02d} {3:02d}:{4:02d}",
+        "err_edit_stale": "你的設定在這段期間已變更：請再點一次「修改」",
+        "err_edit_gone": "預設「{0}」已不在 Orca 中",
     },
 }
 DEFAULT_LANG = "en"
@@ -10317,6 +10593,7 @@ class Template:
         self.application = application
         self.orca_tag = orca_tag
         self.captured_at = captured_at or time.time()
+        self.edited_at = None       # modifies dans la fenetre des reglages (0.11.0)
         self.source = source
         self.presets = []           # prereglages de l'utilisateur proposes en plus des cases
         self.slot_presets = {}      # case -> prereglage d'Orca du meme nom (valeurs a jour)
@@ -10409,12 +10686,20 @@ class Template:
         return cls(cfg, app, tag or None, source=source)
 
     def to_json(self):
-        return {"config": self.config, "application": self.application, "orca_tag": self.orca_tag,
-                "captured_at": self.captured_at, "source": self.source}
+        d = {"config": self.config, "application": self.application, "orca_tag": self.orca_tag,
+             "captured_at": self.captured_at, "source": self.source}
+        if self.edited_at:
+            d["edited_at"] = self.edited_at
+        return d
 
     @classmethod
     def from_json(cls, d):
-        return cls(d["config"], d.get("application", ""), d.get("orca_tag"), d.get("captured_at"), d.get("source", ""))
+        t = cls(d["config"], d.get("application", ""), d.get("orca_tag"), d.get("captured_at"), d.get("source", ""))
+        try:
+            t.edited_at = float(d["edited_at"]) if d.get("edited_at") else None
+        except (TypeError, ValueError):
+            t.edited_at = None
+        return t
 
     @property
     def filament_total(self):
@@ -13071,6 +13356,283 @@ def capture_current_template():
     return Template.from_3mf_bytes(data, source="orca")
 
 
+# --------------------------------------------------------------------------- reglages modifies dans Munch-3MF (0.11.0)
+# Les reglages memorises d'une imprimante se changent aussi dans la fenetre des reglages, sans repasser par
+# Orca : filament (profil et couleur) de chaque tete ou emplacement, buse (Standard, High Flow...), profil
+# d'impression et plaque. Seuls les reglages memorises changent : la selection d'Orca n'est pas touchee.
+# Les listes sont lues dans Orca (orca.host.preset_bundle(), fil de l'interface) ; les valeurs sont ecrites
+# comme Orca les met dans un projet, donc la conversion n'a rien de nouveau a savoir.
+
+# Types de buse d'Orca 2.5 (NozzleVolumeType, nombre ecrit dans filament_volume_map).
+NOZZLE_VOLUMES = {"Standard": 0, "High Flow": 1, "Hybrid": 2, "TPU High Flow": 3, "E3D High Flow": 5,
+                  "Extra High Flow": 6}
+# Plaques d'Orca (curr_bed_type), dans l'ordre de sa liste.
+BED_TYPES = ("Cool Plate", "Engineering Plate", "High Temp Plate", "Textured PEI Plate", "Textured Cool Plate",
+             "Supertack Plate")
+# Reglages d'un prereglage de traitement qui ne vont pas tels quels dans le projet.
+PROCESS_SKIP = frozenset("""
+    compatible_printers compatible_printers_condition compatible_prints compatible_prints_condition inherits
+    print_settings_id printer_settings_id filament_settings_id name from version setting_id instantiation
+    is_custom_defined different_settings_to_system inherits_group print_compatible_printers
+    compatible_machine_expression_group compatible_process_expression_group filament_ids
+""".split())
+
+
+def volume_of(variant):
+    """« Direct Drive High Flow » -> « High Flow » (type de buse d'une variante d'Orca), None s'il n'y en a pas."""
+    v = (variant or "").strip().strip('"').strip().lower()
+    for name in sorted(NOZZLE_VOLUMES, key=len, reverse=True):
+        if v == name.lower() or v.endswith(" " + name.lower()):
+            return name
+    return None
+
+
+def nozzle_choices(cfg):
+    """Types de buse proposes pour chaque buse de l'imprimante des reglages, d'apres ses variantes
+    (extruder_variant_list, sinon printer_extruder_variant) : [["Standard", "High Flow"], ...]. Liste vide pour
+    une buse qui n'a qu'un type. Le type actuel est toujours dans la liste."""
+    n = len(_cfg_list(cfg, "nozzle_diameter")) or 1
+    out = [[] for _ in range(n)]
+
+    def add(i, name):
+        if 0 <= i < n and name and name != "Hybrid" and name not in out[i]:
+            out[i].append(name)
+    lists = _cfg_list(cfg, "extruder_variant_list")
+    if lists:
+        for i in range(n):
+            for v in (lists[i] if i < len(lists) else lists[-1]).split(","):
+                add(i, volume_of(v))
+    else:
+        ids, variants = _cfg_list(cfg, "printer_extruder_id"), _cfg_list(cfg, "printer_extruder_variant")
+        if len(ids) != len(variants):
+            ids = ["1"] * len(variants) if n == 1 else []
+        for e, v in zip(ids, variants):
+            add(_int(e, 0) - 1, volume_of(v))
+    types = nozzle_types(cfg)
+    for i in range(n):
+        if len(out[i]) < 2:
+            out[i] = []
+        elif i < len(types) and types[i] and types[i] not in out[i]:
+            out[i].append(types[i])
+    return out
+
+
+def nozzle_types(cfg):
+    """Type de chaque buse dans les reglages (nozzle_volume_type, sinon celui par defaut de l'imprimante)."""
+    n = len(_cfg_list(cfg, "nozzle_diameter")) or 1
+    types, default = _cfg_list(cfg, "nozzle_volume_type"), _cfg_list(cfg, "default_nozzle_volume_type")
+    return [types[i] if i < len(types) and types[i] else (default[i] if i < len(default) else "Standard") for i in range(n)]
+
+
+def _looks_text(values):
+    return any(isinstance(x, str) and ("," in x or " " in x or "\n" in x or ";" in x) for x in values)
+
+
+class ProcessPreset:
+    """Un prereglage de traitement d'Orca lu en entier : nom, valeurs telles qu'Orca les ecrit, systeme ou non."""
+
+    def __init__(self, name, raw, system=False):
+        self.name = name
+        self.raw = dict(raw)
+        self.system = system
+
+    @classmethod
+    def read(cls, preset):
+        raw = {}
+        for key in preset.config_keys():
+            try:
+                value = preset.config_value(key)
+            except Exception:
+                continue
+            if value is not None:
+                raw[key] = str(value)
+        return cls(preset.name, raw, bool(getattr(preset, "is_system", False)))
+
+
+def _apply_process(cfg, process):
+    """Met le prereglage de traitement dans les reglages, comme Orca l'ecrit dans un projet : ses valeurs (pour
+    les reglages que le projet a deja), son nom, son parent et sa condition, sans ecart note."""
+    for key, value in process.raw.items():
+        if key in PROCESS_SKIP or key not in cfg:
+            continue
+        cur = cfg[key]
+        if isinstance(cur, list):
+            cfg[key] = split_serialized(value, key in STRING_VECTOR_KEYS or _looks_text(cur))
+        elif isinstance(cur, str):
+            cfg[key] = _unescape_cstyle(value)
+    cfg["print_settings_id"] = process.name
+    firsts = {"inherits_group": "" if process.system else _unescape_cstyle(process.raw.get("inherits") or ""),
+              "different_settings_to_system": "",
+              "compatible_machine_expression_group": _unescape_cstyle(process.raw.get("compatible_printers_condition") or "")}
+    total = len(_cfg_list(cfg, "filament_colour"))
+    for key, first in firsts.items():
+        v = cfg.get(key)
+        if isinstance(v, list) and len(v) in (total + 1, total + 2) and v:
+            cfg[key] = [first] + list(v[1:])
+    compat = split_serialized(process.raw.get("compatible_printers") or "", True)
+    if compat or isinstance(cfg.get("print_compatible_printers"), list):
+        cfg["print_compatible_printers"] = compat
+
+
+def edited_config(template, heads=None, flows=None, bed=None, process=None):
+    """Reglages memorises modifies (une copie). heads : une entree par case des reglages, None pour une case
+    qui ne change pas, sinon {"base": case dont viennent les valeurs, "preset": FilamentPreset lu en entier ou
+    None (valeurs de la case de base), "color": "#RRGGBB" ou None}. flows : {buse (0, 1...): type de buse}.
+    bed : plaque (BED_TYPES). process : ProcessPreset."""
+    k = template.slot_count
+    heads = list(heads or [])[:k]
+    if any(heads):
+        slots = []
+        for i in range(k):
+            h = heads[i] if i < len(heads) else None
+            slots.append({"base": _int(h.get("base"), i), "preset": h.get("preset"), "color": h.get("color")}
+                         if h else {"base": i, "preset": None, "color": None})
+        cfg = build_project_config(template, slots)
+    else:
+        cfg = json.loads(json.dumps(template.config))
+    if flows:
+        n = len(_cfg_list(cfg, "nozzle_diameter")) or 1
+        types = nozzle_types(cfg)
+        for i, v in flows.items():
+            i = _int(i, -1)
+            if 0 <= i < n and v in NOZZLE_VOLUMES:
+                types[i] = v
+        cfg["nozzle_volume_type"] = types
+        # type de buse de chaque filament (Orca ne le lit que pour une buse Hybrid) : sur un changeur d'outils, le
+        # filament s est sur la tete s (filament_map vaut souvent 1 partout en mode Auto) ; sinon filament_map
+        vm, fm, tools = cfg.get("filament_volume_map"), _cfg_list(cfg, "filament_map"), template.kind == "tools"
+
+        def head(s):
+            return s if tools and s < n else min(max(0, _int(fm[s] if s < len(fm) else 1, 1) - 1), n - 1)
+        if isinstance(vm, list):
+            cfg["filament_volume_map"] = [str(NOZZLE_VOLUMES.get(types[head(s)], 0)) for s in range(len(vm))]
+    if bed:
+        cfg["curr_bed_type"] = bed
+    if process is not None:
+        _apply_process(cfg, process)
+    return cfg
+
+
+def edited_template(template, heads=None, flows=None, bed=None, process=None):
+    """Nouveau Template avec les reglages modifies : meme imprimante, date de modification notee."""
+    t = Template(edited_config(template, heads, flows, bed, process), template.application, template.orca_tag,
+                 template.captured_at, template.source)
+    t.edited_at = time.time()
+    return t
+
+
+def _process_fits(p, template, same_printer, printers):
+    """Prereglage de traitement prevu pour l'imprimante des reglages ?"""
+    if same_printer:
+        return bool(getattr(p, "is_compatible", True))
+    listed = split_serialized(p.config_value("compatible_printers") or "", True)
+    if listed:
+        return bool(printers & {strip_project_suffix(x) for x in listed})
+    cond = (p.config_value("compatible_printers_condition") or "").strip()
+    if cond in ("", '""'):
+        return True
+    return _for_printer(p.name, template) or _for_printer(p.config_value("inherits") or "", template)
+
+
+def read_process_presets(template):
+    """Profils d'impression proposes pour les reglages (fil de l'interface) : les tiens d'abord, puis ceux d'Orca
+    pour cette imprimante, puis les tiens prevus pour une autre. [{"name", "group", "layer"}]."""
+    out = []
+    try:
+        bundle = orca.host.preset_bundle()
+        coll = bundle.prints
+        count = coll.size()
+    except Exception:
+        return out
+    try:
+        same_printer = bundle.current_printer_preset().name == _cfg_str(template.config, "printer_settings_id")
+    except Exception:
+        same_printer = False
+    printers = _printer_names(template)
+    for i in range(count):
+        try:
+            p = coll.preset(i)
+            if p.is_default or p.is_project_embedded:
+                continue
+            system = bool(getattr(p, "is_system", False))
+            fits = _process_fits(p, template, same_printer, printers)
+            if system and not (fits and getattr(p, "is_visible", True)):
+                continue
+            out.append({"name": p.name, "group": "system" if system else ("user" if fits else "other"),
+                        "layer": (p.config_value("layer_height") or "").strip()})
+        except Exception as e:
+            log_error("profil d'impression %d : %s" % (i, e))
+    order = {"user": 0, "system": 1, "other": 2}
+
+    def layer(x):
+        try:
+            return float(x["layer"])
+        except ValueError:
+            return 99.0
+    out.sort(key=lambda x: (order[x["group"]], layer(x) if x["group"] == "system" else 0, x["name"].lower()))
+    return out
+
+
+def edit_choices(template):
+    """Ce que la fenetre des reglages propose pour modifier les reglages memorises (fil de l'interface) : les
+    profils de filament (comme pour les couleurs du modele, avec les prereglages systeme qu'Orca montre), les
+    types de buse, les profils d'impression et les plaques."""
+    template.attach(read_filament_presets(template))
+    template.add_system(set())
+    cfg = template.config
+    types = nozzle_types(cfg)
+    choices = nozzle_choices(cfg)
+    process = _cfg_str(cfg, "print_settings_id")
+    processes = read_process_presets(template)
+    if process and not any(p["name"] == process for p in processes):
+        processes.insert(0, {"name": process, "group": "slot", "layer": ""})
+    bed = _cfg_str(cfg, "curr_bed_type").strip('"')
+    return {"key": template.key, "kind": template.kind, "u1": is_u1(template.model), "heads": template.nozzle_count,
+            "profiles": template.profiles, "maps": _cfg_list(cfg, "filament_map")[:template.slot_count],
+            "flows": types, "flow_choices": choices,
+            "process": process, "processes": processes,
+            "bed": bed, "beds": list(BED_TYPES) + ([bed] if bed and bed not in BED_TYPES else [])}
+
+
+def edit_heads(template, picks):
+    """Cases changees dans la fenetre -> entrees heads de edited_config (fil de l'interface : un prereglage
+    systeme est relu en entier). picks : [{"i": case, "pick": numero dans template.profiles, "color": "#..."}]."""
+    k = template.slot_count
+    heads = [None] * k
+    coll = None
+    for p in picks or []:
+        i = _int(p.get("i"), -1)
+        if not 0 <= i < k:
+            continue
+        pick = _int(p.get("pick"), i)
+        color = norm_color(p.get("color") or "") or None
+        if pick < k:
+            heads[i] = {"base": pick, "preset": None, "color": color}
+            continue
+        if pick - k >= len(template.presets):
+            raise ConvertError(tr("err_edit_stale"))
+        preset = template.presets[pick - k]
+        if preset.light:
+            if coll is None:
+                coll = orca.host.preset_bundle().filaments
+            q = coll.find_preset(preset.name)
+            if q is None:
+                raise ConvertError(tr("err_edit_gone", preset.name))
+            full = FilamentPreset.read(q)
+            full.system = True
+            preset = full
+        heads[i] = {"base": i, "preset": preset, "color": color or preset.color}
+    return heads
+
+
+def read_process(name):
+    """Prereglage de traitement d'Orca lu en entier (fil de l'interface)."""
+    p = orca.host.preset_bundle().prints.find_preset(name)
+    if p is None:
+        raise ConvertError(tr("err_edit_gone", name))
+    return ProcessPreset.read(p)
+
+
 def log_error(text):
     try:
         with open(os.path.join(storage_dir(), "erreurs.log"), "a", encoding="utf-8") as f:
@@ -13246,6 +13808,17 @@ main{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr)
 .tc.ex{background:transparent;border-style:dashed;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12.5px;height:calc(100% - 12px)}
 .kv{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px;color:var(--muted)}.kv b{color:var(--fg);font-weight:600}
 .bus{display:grid;gap:10px}.bus .tc .t{font-size:18px}
+/* reglages modifies dans la fenetre (0.11.0) */
+#dlgRig.edok [data-ek]{cursor:pointer;transition:border-color .15s,background .15s}
+#dlgRig.edok .tc[data-ek]:hover,#dlgRig.edok .tc[data-ek]:focus-visible{border-color:var(--teal)}
+#dlgRig.edok .sp[data-ek]:hover .n1,#dlgRig.edok .kv [data-ek]:hover{color:var(--teal)}#dlgRig.edok .kv [data-ek]:hover b{color:var(--teal)}
+.edf{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}
+.eg{display:grid;grid-template-columns:34px 22px minmax(0,1fr);gap:7px 10px;align-items:center}.eg.n{grid-template-columns:34px 22px minmax(0,1fr) minmax(0,140px)}
+.eg .eh{color:var(--muted);font-size:12.5px}.eg .el{font-family:"M3D",system-ui;font-weight:800;font-size:17px;line-height:1}
+.edf select{width:100%;height:34px}
+.ex2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--edge)}
+.ex2 label{color:var(--muted);font-size:13px;white-space:nowrap}
+.eft{display:flex;align-items:center;gap:8px;margin-top:12px}.eft .grow{flex:1;min-width:0}.eft button.go{height:36px;padding:0 18px;font-size:14px}
 .prn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}#prnAn{flex:none;max-width:45%}.sec .prn{margin:0;justify-content:flex-end}
 .prn span{color:var(--muted);font-size:12.5px;margin-right:2px}
 .prn button{height:28px;padding:0 12px;font-size:12.5px;border-radius:999px}
@@ -13489,7 +14062,7 @@ body[data-v=home] .vh.grd,body[data-v=busy] .vb.grd,body[data-v=an] .va.grd,body
     <div class="row"><input type="text" id="outDir" data-tp="out_ph"><button id="outOk" data-t="out_ok"></button></div>
     <span id="outMsg" class="muted small"></span></div>
   </div>
-  <div class="col"><div class="sec"><div><h2 id="dlgRigTitle" style="font-size:17px"></h2><p id="rigSubDlg"></p></div></div><div id="dlgRig"></div>
+  <div class="col"><div class="sec"><div><h2 id="dlgRigTitle" style="font-size:17px"></h2><p id="rigSubDlg"></p></div><button id="editTpl" class="hidden" data-t="edit_btn" data-tt="edit_tt"></button></div><div id="dlgRig"></div><div id="tplEdit" class="hidden"></div>
    <div class="sec" style="margin-top:8px"><h2 data-t="pn_h" style="font-size:17px"></h2></div>
    <div class="out">
     <label><input type="radio" name="pmode" value="panel"><span data-t="pn_mode_panel"></span></label>
@@ -14040,11 +14613,11 @@ function rigHtml(x){if(!x)return '<div class="msg info"><i class="mk teal"></i><
  var sl=x.slots||[],k=x.kind||"tools",tools=k=="tools",heads=Math.max(1,x.heads||(x.nozzles||[]).length||4);
  var cols=Math.max(1,Math.min(tools?heads:sl.length,5)),shown=sl.slice(0,cols),extra=sl.slice(cols),over=tools&&heads>cols;
  var gc=' style="grid-template-columns:repeat('+cols+',minmax(0,1fr)) minmax(0,.85fr)"',h='<div class="rig">';
- h+='<div class="rg"'+gc+'>'+shown.map(function(s,i){return '<div class="sp"><div class="n1">'+esc(s.name||s.type)+'</div><div class="n2">'+esc(t("filament_n",i+1))+'</div>'+spool(s.color)+'</div>'}).join("");
- h+=extra.length?'<div class="sp"><div class="n1">'+esc(extra[0].name||extra[0].type)+'</div><div class="n2">'+esc(extra.length>1?t("filament_more",cols+1,cols+extra.length):t("filament_n",cols+1))+'</div>'+spool(extra[0].color)+'</div>':'<div></div>';
+ h+='<div class="rg"'+gc+'>'+shown.map(function(s,i){return '<div class="sp" data-ek="f'+i+'"><div class="n1">'+esc(s.name||s.type)+'</div><div class="n2">'+esc(t("filament_n",i+1))+'</div>'+spool(s.color)+'</div>'}).join("");
+ h+=extra.length?'<div class="sp" data-ek="f'+cols+'"><div class="n1">'+esc(extra[0].name||extra[0].type)+'</div><div class="n2">'+esc(extra.length>1?t("filament_more",cols+1,cols+extra.length):t("filament_n",cols+1))+'</div>'+spool(extra[0].color)+'</div>':'<div></div>';
  h+='</div><div class="rg"'+gc+'>';
  if(tools){
-  h+=shown.map(function(s,i){var c=String(s.color||"#808080").slice(0,7);return '<div>'+wireOf(c)+'<div class="tc"><div class="t">T'+(i+1)+'</div><div class="z">'+esc(nozTxt(x,i))+'</div><div class="f">'+dot(c)+esc(cap1(s.cname||s.type||""))+'</div></div></div>'}).join("");
+  h+=shown.map(function(s,i){var c=String(s.color||"#808080").slice(0,7);return '<div>'+wireOf(c)+'<div class="tc" data-ek="h'+i+'" tabindex="-1"><div class="t">T'+(i+1)+'</div><div class="z">'+esc(nozTxt(x,i))+'</div><div class="f">'+dot(c)+esc(cap1(s.cname||s.type||""))+'</div></div></div>'}).join("");
   /* plus de filaments que de tetes : via multiACE sur la U1 */
   h+=over?'<div>'+DASH+'<div class="tc ex">'+esc(t("heads_more",cols+1,heads))+'</div></div>':extra.length?'<div>'+DASH+'<div class="tc ex">'+esc(t(x.u1?"via_ace":"via_more"))+'</div></div>':'<div></div>';
   h+='</div>'}
@@ -14055,10 +14628,10 @@ function rigHtml(x){if(!x)return '<div class="msg info"><i class="mk teal"></i><
   h+='<div class="bus" style="grid-template-columns:repeat('+(show+(nb>show?1:0))+',minmax(0,1fr))">';
   for(var i=0;i<show;i++){var nm=nb==1?t("nozzle_card"):nb==2?t(i?"nozzle_right":"nozzle_left"):t("nozzle_n",i+1),
     fed=nb==1?sl.length:maps.filter(function(m){return +m==i+1}).length;
-   h+='<div class="tc"><div class="t">'+esc(nm)+'</div><div class="z">'+esc(nozTxt(x,i))+'</div>'+(fed?'<div class="f">'+esc(fils(fed))+'</div>':'')+'</div>'}
+   h+='<div class="tc" data-ek="n'+i+'"><div class="t">'+esc(nm)+'</div><div class="z">'+esc(nozTxt(x,i))+'</div>'+(fed?'<div class="f">'+esc(fils(fed))+'</div>':'')+'</div>'}
   if(nb>show)h+='<div class="tc ex">'+esc(t("nozzles_more",show+1,nb))+'</div>';
   h+='</div>'}
- h+='<div class="kv"><span>'+esc(t("k_printer"))+' <b>'+esc(x.printer||"")+'</b></span><span>'+esc(kindText(x))+'</span>'+(x.process?'<span>'+esc(t("k_process"))+' <b>'+esc(x.process)+'</b></span>':'')+(bed(x)?'<span><b>'+esc(cap1(bed(x)))+'</b></span>':'')+'</div></div>';return h}
+ h+='<div class="kv"><span>'+esc(t("k_printer"))+' <b>'+esc(x.printer||"")+'</b></span><span>'+esc(kindText(x))+'</span>'+(x.process?'<span data-ek="p">'+esc(t("k_process"))+' <b>'+esc(x.process)+'</b></span>':'')+(bed(x)?'<span data-ek="b"><b>'+esc(cap1(bed(x)))+'</b></span>':'')+'</div></div>';return h}
 function badges(x){return x&&x.foreign?'<span class="badge"><i class="mk"></i>'+esc(t("badge_foreign"))+'</span>':''}
 function renderTpl(){var x=tplOf(),h="",ps=S.printers||[];
  $("rig").innerHTML=rigHtml(x);$("rigSub").innerHTML=x?(x===S.tpl?esc(cap1(S.tpl.when))+stop():esc(t("tpl_current"))+stop())+esc(t("rig_used"))+badges(x===S.cur?x:null):'';
@@ -14074,7 +14647,8 @@ function renderTpl(){var x=tplOf(),h="",ps=S.printers||[];
   if(v.indexOf("saved:")==0){S.choice="saved";send({command:"target",key:v.slice(6),token:S.token||""})}
   else{S.choice=v;renderTpl();if(S.token)send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer})}}});
  each("button[data-fk]",function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();send({command:"forget_printer",key:b.getAttribute("data-fk"),token:S.token||""})}});
- each("button[data-pk]",function(b){b.onclick=function(){if(b.classList.contains("on")||S.busy)return;S.choice="saved";send({command:"target",key:b.getAttribute("data-pk"),token:S.token||""})}})}
+ each("button[data-pk]",function(b){b.onclick=function(){if(b.classList.contains("on")||S.busy)return;S.choice="saved";send({command:"target",key:b.getAttribute("data-pk"),token:S.token||""})}});
+ renderEdit()}
 /* pour qui convertir, quand tu as memorise plusieurs imprimantes (accueil et analyse) */
 function pickerHtml(){var ps=S.printers||[];if(ps.length<2)return"";
  return '<div class="prn" role="group" aria-label="'+esc(t("pick_printer"))+'"><span>'+esc(t("pick_printer"))+'</span>'+ps.map(function(p){var on=S.choice=="saved"&&p.target;
@@ -14396,12 +14970,88 @@ function renderOut(){var o=S.out||{mode:"beside",dir:"",msg:""};each('input[name
  if(document.activeElement!==$("outDir"))$("outDir").value=o.dir||"";$("outMsg").textContent=o.msg||"";$("outMsg").className=o.error?"err small":"muted small";
  var w=o.mode=="folder"&&o.dir?o.dir:o.mode=="downloads"?t("out_downloads"):t("out_beside");$("fHome").innerHTML=esc(t("out_title"))+' <b>'+esc(w)+'</b>'}
 function sendOut(mode){send({command:"outdir",mode:mode,dir:$("outDir").value.trim().replace(/^"|"$/g,"")})}
+/* ---- reglages modifies dans la fenetre (0.11.0) : debut ----
+   « Modifier » (ou un clic sur une tete, une bobine, le profil ou la plaque) : les reglages memorises de l'imprimante
+   choisie se changent ici, sans repasser par Orca : filament et couleur de chaque tete ou emplacement, buse, profil
+   d'impression, plaque. Seuls les reglages memorises changent, pas la selection d'Orca. E : la modification en cours
+   ({wait, d : listes envoyees par le plugin, sel : choix, init : choix de depart, focus, err, saving}). */
+var E=null;
+function editable(){var x=tplOf();return!!(x&&x===S.tpl&&S.choice=="saved")}
+function editOpen(focus){if(!editable())return;if(E&&E.d){editFocus(focus);return}
+ E={wait:true,focus:focus||""};renderEdit();send({command:"edit_open"})}
+function editClose(){if(!E)return;E=null;palClose(false);renderEdit()}
+function editSlots(d){return d.profiles.filter(function(p){return p.group=="slot"})}
+function editLabel(d,i){return (d.kind=="tools"&&i<d.heads)?"T"+(i+1):String(i+1)}
+function editNozName(d,i){var nb=d.flows.length;return d.kind=="tools"?"T"+(i+1):nb==1?t("nozzle_card"):nb==2?t(i?"nozzle_right":"nozzle_left"):t("nozzle_n",i+1)}
+function editInit(d){var sel={heads:{},flows:{},process:d.process||"",bed:d.bed||""};
+ editSlots(d).forEach(function(p,i){sel.heads[i]={pick:i,color:String(p.color||"#808080").slice(0,7).toUpperCase()}});
+ d.flows.forEach(function(f,i){sel.flows[i]=f||""});return sel}
+function flowOpts(d,i,cur){return d.flow_choices[i].map(function(c){return '<option value="'+esc(c)+'"'+(c==cur?' selected':'')+'>'+esc(flow(c))+'</option>'}).join("")}
+function editProfOpts(d,i,cur){var groups={slot:[],user:[],system:[],other:[]};
+ d.profiles.forEach(function(p,j){var g=groups[p.group||"slot"]||groups.slot;g.push({p:p,i:j,on:j==cur})});
+ return groupList(groups).map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(o){
+  var p=o.p,lab=(p.group=="slot"?editLabel(d,o.i)+' · ':'')+(p.name||p.type)+(p.type&&p.type!="?"&&p.type!=p.name?' · '+p.type:'');
+  return '<option value="'+o.i+'"'+(o.on?' selected':'')+'>'+esc(lab)+'</option>'}).join("")+'</optgroup>'}).join("")}
+function processOpts(d,cur){var groups={slot:[],user:[],system:[],other:[]};
+ d.processes.forEach(function(p,j){(groups[p.group]||groups.user).push({p:p,i:j,on:p.name==cur})});
+ return groupList(groups).map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(o){
+  return '<option value="'+esc(o.p.name)+'"'+(o.on?' selected':'')+'>'+esc(o.p.name)+'</option>'}).join("")+'</optgroup>'}).join("")}
+function bedOpts(d,cur){return d.beds.map(function(b){return '<option value="'+esc(b)+'"'+(b==cur?' selected':'')+'>'+esc(cap1(BEDS[b]?t(BEDS[b]):b))+'</option>'}).join("")}
+function renderEdit(){var ed=$("tplEdit"),rig=$("dlgRig"),btn=$("editTpl");if(!ed)return;
+ var can=editable();if(E&&(!can||(E.d&&S.tpl&&E.d.key!=S.tpl.key))){E=null;palClose(false)}
+ btn.classList.toggle("hidden",!can||!!E);rig.classList.toggle("hidden",!!(E&&(E.d||E.wait)));rig.classList.toggle("edok",can&&!E);
+ ed.classList.toggle("hidden",!E);if(!E){ed.innerHTML="";return}
+ if(!E.d){ed.innerHTML='<div class="edf">'+(E.err?'<div class="msg err"><i class="mk coral"></i><div class="grow">'+esc(E.err)+'</div></div>'
+   :'<div class="muted small">'+esc(t("edit_loading"))+'</div>')+'<div class="eft"><span class="grow"></span><button id="edCancel">'+esc(t("cancel"))+'</button></div></div>';
+  $("edCancel").onclick=editClose;return}
+ var d=E.d,sel=E.sel,slots=editSlots(d),tools=d.kind=="tools",noz=tools&&d.flow_choices.some(function(c){return c.length}),
+  h='<div class="edf"><div class="eg'+(noz?' n':'')+'"><span></span><span></span><span class="eh">'+esc(t("th_profile"))+'</span>'+(noz?'<span class="eh">'+esc(t("nozzle_card"))+'</span>':'');
+ slots.forEach(function(p,i){var s=sel.heads[i];
+  h+='<span class="el">'+esc(editLabel(d,i))+'</span><input type="color" class="pick" data-eh="'+i+'" value="'+esc(s.color)+'" aria-label="'+esc(t("edit_color")+" "+editLabel(d,i))+'" title="'+esc(t("edit_color"))+'">'
+   +'<select data-ep="'+i+'" aria-label="'+esc(t("th_profile")+" "+editLabel(d,i))+'">'+editProfOpts(d,i,s.pick)+'</select>';
+  if(noz)h+=(i<d.flow_choices.length&&d.flow_choices[i].length)?'<select data-ef="'+i+'" aria-label="'+esc(t("nozzle_card")+" "+editLabel(d,i))+'">'+flowOpts(d,i,sel.flows[i])+'</select>':'<span></span>'});
+ h+='</div><div class="ex2">';
+ if(!tools)d.flow_choices.forEach(function(c,i){if(c.length)h+='<label for="edF'+i+'">'+esc(editNozName(d,i))+'</label><select id="edF'+i+'" data-ef="'+i+'">'+flowOpts(d,i,sel.flows[i])+'</select>'});
+ h+='<label for="edProc">'+esc(t("k_process"))+'</label><select id="edProc">'+processOpts(d,sel.process)+'</select>';
+ h+='<label for="edBed">'+esc(t("edit_bed"))+'</label><select id="edBed">'+bedOpts(d,sel.bed)+'</select></div>';
+ h+='<div class="eft"><span class="muted small grow">'+esc(E.err||t("edit_hint"))+'</span><button id="edCancel">'+esc(t("cancel"))+'</button><button class="go" id="edSave">'+esc(E.saving?"…":t("edit_save"))+'</button></div></div>';
+ ed.innerHTML=h;if(E.err)ed.querySelector(".eft .grow").className="err small grow";
+ each("#tplEdit input.pick",function(inp){inp.onchange=function(){sel.heads[+inp.getAttribute("data-eh")].color=String(inp.value).toUpperCase()}});
+ each("#tplEdit select[data-ep]",function(s){s.onchange=function(){var i=+s.getAttribute("data-ep"),p=d.profiles[+s.value];sel.heads[i].pick=+s.value;
+  /* comme Orca : un profil choisi donne sa couleur a la bobine (sauf un profil sans couleur) */
+  if(p&&p.color){sel.heads[i].color=String(p.color).slice(0,7).toUpperCase();var c=document.querySelector('#tplEdit input.pick[data-eh="'+i+'"]');if(c)c.value=sel.heads[i].color}}});
+ each("#tplEdit select[data-ef]",function(s){s.onchange=function(){sel.flows[+s.getAttribute("data-ef")]=s.value}});
+ $("edProc").onchange=function(){sel.process=$("edProc").value};$("edBed").onchange=function(){sel.bed=$("edBed").value};
+ $("edCancel").onclick=editClose;$("edSave").onclick=editSave;
+ each("#tplEdit button,#tplEdit select,#tplEdit input",function(x){x.disabled=!!E.saving})}
+function editFocus(k){var q=k.charAt(0),i=k.slice(1),el=null;
+ if(q=="h")el=document.querySelector('#tplEdit select[data-ef="'+i+'"]')||document.querySelector('#tplEdit select[data-ep="'+i+'"]');
+ else if(q=="f")el=document.querySelector('#tplEdit select[data-ep="'+i+'"]');
+ else if(q=="n")el=document.querySelector('#tplEdit select[data-ef="'+i+'"]');
+ else if(q=="p")el=$("edProc");else if(q=="b")el=$("edBed");
+ el=el||document.querySelector("#tplEdit select");if(el)try{el.focus()}catch(e){}}
+/* ce qui a change, pour le plugin ; rien : la fenetre se referme simplement */
+function editSave(){if(!E||!E.d||E.saving)return;var d=E.d,a=E.sel,b=E.init,heads=[],flows={},any=false;
+ Object.keys(a.heads).forEach(function(i){var x=a.heads[i],y=b.heads[i];if(x.pick!=y.pick||x.color!=y.color){heads.push({i:+i,pick:x.pick,color:x.color});any=true}});
+ Object.keys(a.flows).forEach(function(i){if(a.flows[i]!=b.flows[i]){flows[i]=a.flows[i];any=true}});
+ var m={command:"edit_apply",key:d.key,heads:heads,flows:flows,token:S.token||""};
+ if(a.process!=b.process){m.process=a.process;any=true}if(a.bed!=b.bed){m.bed=a.bed;any=true}
+ if(!any){editClose();return}
+ E.saving=true;E.err="";renderEdit();send(m)}
+function editMsg(m){if(m.command=="edit"){if(!E||!E.wait)return;var f=E.focus;E.wait=false;E.d=m;E.sel=editInit(m);E.init=editInit(m);renderEdit();editFocus(f||"x")}
+ else if(m.command=="edit_error"){if(!E)return;E.wait=false;E.saving=false;E.err=m.text;renderEdit()}
+ else if(m.command=="edit_done"){E=null;renderEdit()}}
+/* un clic sur une tete, une bobine, le profil ou la plaque ouvre la modification sur cette ligne */
+$("dlgRig").addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-ek]");if(!el||!editable())return;editOpen(el.getAttribute("data-ek"))});
+$("dlgRig").addEventListener("keydown",function(e){if(e.key!="Enter"&&e.key!=" ")return;var el=e.target.closest&&e.target.closest("[data-ek]");if(!el||!editable())return;e.preventDefault();editOpen(el.getAttribute("data-ek"))});
+$("editTpl").onclick=function(){editOpen("")};
+/* ---- reglages modifies dans la fenetre : fin ---- */
 /* ---- settings window ---- */
 function openSet(){S.memForgot=false;renderMem();$("dlg").classList.remove("hidden");var r=document.querySelector('#tplChoices input:checked')||$("capture");if(r)r.focus()}
-function closeSet(){$("dlg").classList.add("hidden")}
+function closeSet(){editClose();$("dlg").classList.add("hidden")}
 $("openSet").onclick=openSet;$("editSet").onclick=openSet;$("dlgClose").onclick=closeSet;$("dlgX").onclick=closeSet;
 $("dlg").onclick=function(e){if(e.target===$("dlg"))closeSet()};
-document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!$("dlg").classList.contains("hidden"))closeSet();
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!$("dlg").classList.contains("hidden")){if(E){editClose();var b=$("editTpl");if(b)b.focus()}else closeSet()}
  else if(e.key=="Escape"&&S.mgOpen&&S.an){var k=S.mgOpen.split(":");S.mgOpen=null;renderAnalysis(S.an);
   var o=document.querySelector('button.mgb[data-mf="'+k[0]+'"][data-ms="'+k[1]+'"]');if(o)o.focus()}});
 function renderPmode(){each('input[name=pmode]',function(r){r.checked=r.value==S.pmode})}
@@ -14414,6 +15064,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
+ else if(m.command=="edit"||m.command=="edit_error"||m.command=="edit_done")editMsg(m)
  else if(m.command=="choices"){S.choices=m.n;renderMem()}
  else if(m.command=="preview"){if(S.an&&S.an.token==m.token){pvTake(S.an,m.plates);renderPlates(S.an);pvRefresh();renderHead()}}
  else if(m.command=="analysis"){(m.files||[]).forEach(initAtoms);S.mgOpen=null;
@@ -15069,6 +15720,7 @@ class Converter:
         self.out_key = ""       # dernier message du choix de dossier (cle de TEXTS)
         self.out_arg = ""
         self.panel = None       # la U1 dans le panneau de Preparer (Panel, plus bas)
+        self.edit = None        # reglages memorises en cours de modification dans la fenetre (0.11.0)
 
     def attach(self, page):
         if page is not None:
@@ -15220,6 +15872,8 @@ class Converter:
                     self.cap_key, self.cap_args = "", ()
                 self.send_state(choice="saved")
                 self.after_switch(msg)
+            elif cmd in ("edit_open", "edit_apply"):
+                self.edit_message(cmd, msg)
             elif cmd == "forget_printer":
                 forget_printer(str(msg.get("key") or ""))
                 self.cap_key, self.cap_args = "", ()
@@ -15262,8 +15916,8 @@ class Converter:
         s = t.summary()
         when = ""
         if t.source != "current":
-            lt = time.localtime(t.captured_at)
-            when = tr("when_saved", lt.tm_mday, lt.tm_mon, lt.tm_year, lt.tm_hour, lt.tm_min)
+            lt = time.localtime(t.edited_at or t.captured_at)
+            when = tr("when_edited" if t.edited_at else "when_saved", lt.tm_mday, lt.tm_mon, lt.tm_year, lt.tm_hour, lt.tm_min)
         s["when"] = when
         s["u1"] = is_u1(s.get("model") or s.get("printer_model") or s.get("printer"))
         return s
@@ -15308,6 +15962,53 @@ class Converter:
                    "lang": current_language(), "lang_choice": self.language_choice(), "panel": panel_mode(),
                    "choices": len(load_choices()),
                    "out": {"mode": mode, "dir": folder, "msg": out_msg, "error": self.out_key == "err_out_dir"}})
+
+    # ---- reglages memorises modifies dans la fenetre (0.11.0)
+    def edit_message(self, cmd, msg):
+        """« Modifier » dans la fenetre des reglages : listes a choisir (edit_open), puis changements a garder
+        (edit_apply). Une erreur s'affiche dans la fenetre (edit_error), pas sous l'analyse."""
+        try:
+            if cmd == "edit_open":
+                self.open_edit()
+            else:
+                self.apply_edit(msg)
+        except ConvertError as e:
+            self._send({"command": "edit_error", "text": message_of(e)})
+        except Exception as e:
+            import traceback
+            log_error(traceback.format_exc())
+            self._send({"command": "edit_error", "text": tr("err_generic", e)})
+
+    def open_edit(self):
+        """Reglages memorises de l'imprimante choisie et ce qu'on peut y mettre (fil de l'interface)."""
+        t = load_saved_template()
+        if t is None:
+            raise ConvertError(tr("need_tpl"))
+        data = edit_choices(t)
+        self.edit = t
+        data["command"] = "edit"
+        self._send(data)
+
+    def apply_edit(self, msg):
+        """Garde les changements faits dans la fenetre : les reglages memorises de cette imprimante sont
+        remplaces, l'analyse en cours est refaite avec eux."""
+        t = self.edit
+        saved = load_saved_template(t.key) if t is not None else None
+        if (t is None or saved is None or t.key != str(msg.get("key") or "") or saved.captured_at != t.captured_at
+                or saved.edited_at != t.edited_at):
+            raise ConvertError(tr("err_edit_stale"))
+        heads = edit_heads(t, msg.get("heads"))
+        flows = {_int(i, -1): v for i, v in (msg.get("flows") or {}).items() if v in NOZZLE_VOLUMES}
+        bed = msg.get("bed") if msg.get("bed") in BED_TYPES else None
+        name = str(msg.get("process") or "")
+        process = read_process(name) if name and name != _cfg_str(t.config, "print_settings_id") else None
+        new = edited_template(t, heads, flows, bed, process)
+        save_template(new)
+        self.edit = None
+        self.cap_key, self.cap_args = "cap_edited", (new.short,)
+        self._send({"command": "edit_done"})
+        self.send_state(choice="saved")
+        self.after_switch(msg)
 
     def list_recent(self):
         folder = downloads_dir()

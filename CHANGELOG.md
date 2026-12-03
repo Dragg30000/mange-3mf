@@ -1,5 +1,13 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.11.0 — 04/12/2026
+
+- **Réglages modifiés directement dans la fenêtre Réglages** (demandé par Dragg : « faudrait pouvoir faire les réglages directement ») : bouton **Modifier** à côté de « Réglages mémorisés », ou un clic sur une tête, une bobine, le profil ou la plaque. Sans repasser par Orca puis « Mémoriser les réglages actuels d'Orca », tu changes, pour chaque tête (ou chaque emplacement de ta boîte), le **profil de filament** (ceux de tes autres têtes, tes préréglages, les préréglages système qu'Orca montre pour ton imprimante, par marque) et la **couleur de la bobine** (palette), la **buse** (Standard / High flow, et les autres types que ton imprimante connaît, comme E3D High Flow sur une H2D), puis le **profil d'impression** (les tiens, ceux d'Orca pour ton imprimante rangés par hauteur de couche, ceux d'une autre imprimante à la fin) et la **plaque**. **Enregistrer** garde les changements ; **Annuler** ou Échap les oublie.
+- Seuls les réglages mémorisés changent : la sélection d'Orca n'est pas touchée. Les valeurs sont écrites comme Orca les met dans un projet (profil de filament avec ses variantes de buse, son nom, son parent et son identifiant ; profil d'impression avec toutes ses valeurs, son parent et ses imprimantes ; type de buse de chaque tête, avec `filament_volume_map` qui suit), donc la conversion n'a rien de nouveau à savoir et Orca reconnaît tes profils à l'ouverture. Comme dans Orca, choisir un profil donne sa couleur à la bobine (tu peux la changer ensuite).
+- La carte de l'imprimante dit « Modifiés le … » ; une analyse à l'écran est refaite avec les nouveaux réglages. Un profil disparu d'Orca entre-temps donne un message clair dans la fenêtre. « Mémoriser les réglages actuels d'Orca » remplace toujours tout. Rien à modifier pour « Réglages actuels d'Orca » (ce sont ceux d'Orca).
+- 11 textes de plus dans les 23 langues.
+- Tests : 1050 vérifications, dont `test_edit.py` (nouveau) ; dans Chrome, `check_0110.py` (nouveau) modifie les réglages d'une U1 (et d'une P1S) avec les vrais messages du plugin ; les autres vérifications dans Chrome passent toujours. Captures `17_modifier` et `18_modifies` nouvelles.
+
 ## 0.10.0 — 03/12/2026
 
 - **Mélange de filaments** (demandé par Dragg : « juste avoir la possibilité de le rajouter si on n'a pas la couleur, un bouton mélange comme sur Orca avec les mêmes options ») : sur chaque couleur du modèle, le bouton **Mélange** (deux ronds, à côté de « Fusionner ») fait cette couleur avec 2 ou 3 de tes filaments, en couches qui alternent : les filaments mélangés d'OrcaSlicer 2.5 (`filament_is_mixed`, `filament_mixed_components`…), écrits dans le projet converti.
