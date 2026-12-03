@@ -14,7 +14,8 @@ fs.copyFileSync(require.resolve('@fontsource-variable/bricolage-grotesque/files/
 for (const f of ['1_reglages_et_fichiers.png', '2_analyse.png', '3_resultat.png', '5_reglages.png', '6_panneau.png',
                  '7a_prusa.png', '7b_profils.png', '7c_supports.png',                       // 7* : check_060.py
                  '9_reglages_imprimantes.png', '11_carte_u1.png', '11_carte_p1s.png', '11_carte_h2d.png',
-                 '11_carte_xl.png', '11_carte_mini.png'])                                   // 9, 11 : check_070.py
+                 '11_carte_xl.png', '11_carte_mini.png',                                    // 9, 11 : check_070.py
+                 '16_melange_fenetre.png', '16_melange_lignes.png'])                        // 16 : make_mix_visual.py
   fs.copyFileSync(path.join(ROOT, 'docs', 'captures', 'en', f), path.join(HERE, 'assets', f));
 fs.copyFileSync(path.join(ROOT, 'docs', 'captures', '1_reglages_et_fichiers.png'), path.join(HERE, 'assets', 'fr_1_reglages_et_fichiers.png'));
 
@@ -141,7 +142,7 @@ function crop(file, x, y, w, h, width) {   // morceau d'une capture, affiche a l
   return `<div class="crop" style="width:${width}px;height:${Math.round(h * s)}px;overflow:hidden;position:relative">
 <img src="assets/${file}" style="position:absolute;left:${-x * s}px;top:${-y * s}px;width:${imgW[file] * s}px;max-width:none"></div>`;
 }
-const imgW = { '1_reglages_et_fichiers.png': 1920, 'fr_1_reglages_et_fichiers.png': 1920, '2_analyse.png': 1920, '3_resultat.png': 1920, '5_reglages.png': 1920,
+const imgW = { '16_melange_lignes.png': 1247, '1_reglages_et_fichiers.png': 1920, 'fr_1_reglages_et_fichiers.png': 1920, '2_analyse.png': 1920, '3_resultat.png': 1920, '5_reglages.png': 1920,
                '6_panneau.png': 2236, '9_reglages_imprimantes.png': 1920 };
 
 function colorsPage() {
@@ -209,6 +210,21 @@ ${card('A single spool', 'All in one color', '11_carte_mini.png')}</div>`,
 .shot img{display:block;width:100%}`);
 }
 
+// ---- 8. melange de filaments (0.10.0, captures de make_mix_visual.py)
+function mixPage() {
+  const step = (n, label, inner, w) => `<div class="col" style="width:${w}px"><p class="lab"><b>${n}</b>${label}</p><div class="shot">${inner}</div></div>`;
+  return shot('Missing a color? Mix it.',
+    'Click Mix next to a color: two or three of your filaments with their share, or a gradient from bottom to top, like OrcaSlicer 2.5’s mixed filaments.',
+    `<div class="cols">${step(1, 'Orange from red + yellow', '<img src="assets/16_melange_fenetre.png">', 500)}
+${step(2, 'Mixes go last, like in Orca', crop('16_melange_lignes.png', 0, 0, 680, 593, 590), 590)}</div>`,
+    `.right{left:700px;right:70px}
+.cols{display:flex;gap:30px;align-items:flex-start}
+.lab{display:flex;align-items:center;gap:11px;margin:0 0 16px 2px;font-size:24px;font-weight:650;color:#dfe5ee;white-space:nowrap}
+.lab b{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:8px;background:#22b3a5;color:#0c2e2a;font-size:20px;font-weight:800}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #2c3747;background:#1c1d20;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%}`);
+}
+
 // ---- GitHub : banniere du README et apercu social
 function banner(w, h) {
   const sz = h >= 600 ? 78 : 118;
@@ -244,6 +260,7 @@ ${big ? '<p class="foot">Free plugin for OrcaSlicer 2.5:<br>Snapmaker U1, Bambu 
     ['05_prepare', preparePage(), 1920, 1080, 'jpeg'],
     ['06_new', newPage(), 1920, 1080, 'jpeg'],
     ['07_printers', printersPage(), 1920, 1080, 'jpeg'],
+    ['08_mix', mixPage(), 1920, 1080, 'jpeg'],
     ['github_banner', banner(1760, 520), 1760, 520, 'png'],
     ['github_social_preview', banner(1280, 640), 1280, 640, 'png'],
   ];
